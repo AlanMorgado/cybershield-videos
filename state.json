@@ -5,7 +5,7 @@
       "videos": {
         "1": {
           "index": 1,
-          "status": "GENERADO",
+          "status": "PENDIENTE_APROBACION",
           "seriesId": "alerta",
           "series": "Alerta de la semana",
           "pillar": "Seguridad Informática",
@@ -554,6 +554,15 @@
             "tiktok": {
               "status": "NO_SUBIDO"
             }
+          },
+          "fileId": "BAACAgEAAxkDAANTazL0DNrfK4DTudDtqkHXJQwbox8AAvcHAAKMiJhFByOIXukt9qg9BA",
+          "approval": {
+            "messageId": 83,
+            "chatId": "9182694273",
+            "sentMark": 29974656.033333335,
+            "lastReminderMark": 29974656.033333335,
+            "reminders": 0,
+            "reminderMessageIds": []
           }
         }
       },
