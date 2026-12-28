@@ -154,7 +154,7 @@ video:
 # La voz elegida en voice-lab se guarda en la rama estado (state.voiceProfile) y manda sobre voice.profile.
 # fallback_profile: si la voz elegida falla en la nube (p. ej. edge-tts), se usa esta sin preguntar.
 voice:
-  profile: G
+  profile: J
   fallback_profile: G
   rate: "-5%"            # entre -3% y -8%
   pitch: "+0Hz"
@@ -169,7 +169,7 @@ voice:
   profiles:
     G: { label: "Piper claude high (mujer, local)", engine: piper, model: es_MX-claude-high.onnx, lexicon: true, pauses: true, postprocess: true }
     H: { label: "Piper ald medium (hombre, local)", engine: piper, model: es_MX-ald-medium.onnx, lexicon: true, pauses: true, postprocess: true }
-    J: { label: "Gemini TTS (Kore)", engine: gemini, model: gemini-3.8-flash-lite-tts, voiceName: Kore, lexicon: true, pauses: false, postprocess: true }  # cuota gratuita agotada (HTTP 429); requiere plan de pago
+    J: { label: "Gemini TTS (Kore)", engine: gemini, model: gemini-3.8-flash-lite-tts, voiceName: Kore, lexicon: true, pauses: false, postprocess: true }  # gratis: una sola peticion por video con reintentos
     C: { label: "Dalia con lexico, pausas y posproceso", es: es-MX-DaliaNeural, lexicon: true, pauses: true, postprocess: true }
     D: { label: "Jorge con lexico, pausas y posproceso", es: es-MX-JorgeNeural, lexicon: true, pauses: true, postprocess: true }
 
@@ -187,7 +187,7 @@ escenas:
 # El secreto LLM_MODEL manda sobre llm.model; el respaldo es un Flash-Lite gratuito.
 llm:
   base_url: "https://generativelanguage.googleapis.com/v1beta/openai"
-  model: gemma-4-26b-a4b-it
+  model: gemini-3.5-flash-lite
   fallback_model: gemini-3.5-flash-lite
   max_tokens: 900
   temperature: 1.0

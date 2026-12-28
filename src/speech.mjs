@@ -125,6 +125,33 @@ export function planParts({ cfg, parts, profile }) {
   const narration = parts.join(' ');
   const signature = `${profile.letter}|${profile.rate}|${profile.pitch}|${profile.lexicon ? lexicon.fingerprint : 'x'}`;
 
+  // Gemini TTS: una sola peticion por video (la cuota gratuita limita peticiones por minuto).
+  if (profile.engine === 'gemini') {
+    let orig = 0;
+    const words = [];
+    for (const part of parts) for (const word of splitWords(part)) words.push({ word, orig: orig++ });
+    const matches = profile.lexicon ? findMatches(words, terms) : new Map();
+    const tokens = [];
+    for (let i = 0; i < words.length; i += 1) {
+      const term = matches.get(i);
+      if (term) {
+        const taken = words.slice(i, i + term.keys.length);
+        tokens.push(...spokenTokensFor(term, taken.map((w) => w.orig)));
+        i += term.keys.length - 1;
+        continue;
+      }
+      tokens.push({ text: words[i].word, orig: words[i].orig });
+    }
+    const text = tokens.map((t) => t.text).join(' ');
+    return {
+      narration,
+      signature,
+      profile,
+      utterances: [{ lang: 'es', voice: profile.voiceName ?? profile.es, text, tokens }],
+      joins: [],
+    };
+  }
+
   // Perfil "directo" (sin lexico, pausas ni hibrido): un solo bloque, como antes.
   if (!profile.lexicon && !profile.pauses) {
     let orig = 0;

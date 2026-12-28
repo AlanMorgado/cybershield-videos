@@ -15,6 +15,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 import unicodedata
 import urllib.error
 import urllib.request
@@ -272,20 +273,31 @@ def gemini_synth(utterances, model, voice_name, rate, ffmpeg, work):
                 "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice_name or "Kore"}}},
             },
         }
-        request = urllib.request.Request(
-            url,
-            data=json.dumps(body).encode("utf-8"),
-            headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
-            method="POST",
-        )
-        try:
-            with urllib.request.urlopen(request, timeout=120) as response:
-                payload = json.loads(response.read().decode("utf-8"))
-        except urllib.error.HTTPError as exc:
-            detail = exc.read().decode("utf-8", "ignore")[:180].replace("\n", " ")
-            raise RuntimeError(f"Gemini TTS HTTP {exc.code} ({model}): {detail}") from exc
-        except urllib.error.URLError as exc:
-            raise RuntimeError(f"Gemini TTS sin conexion: {exc.reason}") from exc
+        payload = None
+        for attempt in range(1, 5):
+            request = urllib.request.Request(
+                url,
+                data=json.dumps(body).encode("utf-8"),
+                headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
+                method="POST",
+            )
+            try:
+                with urllib.request.urlopen(request, timeout=120) as response:
+                    payload = json.loads(response.read().decode("utf-8"))
+                break
+            except urllib.error.HTTPError as exc:
+                detail = exc.read().decode("utf-8", "ignore")[:180].replace("\n", " ")
+                if exc.code in (429, 500, 502, 503, 504) and attempt < 4:
+                    time.sleep(15 * attempt)
+                    continue
+                raise RuntimeError(f"Gemini TTS HTTP {exc.code} ({model}): {detail}") from exc
+            except urllib.error.URLError as exc:
+                if attempt < 4:
+                    time.sleep(5 * attempt)
+                    continue
+                raise RuntimeError(f"Gemini TTS sin conexion: {exc.reason}") from exc
+        if payload is None:
+            raise RuntimeError("Gemini TTS no respondio")
         raw = b""
         try:
             parts = payload["candidates"][0]["content"]["parts"]
