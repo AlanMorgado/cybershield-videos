@@ -51,7 +51,7 @@ function voiceLetterFromState(cfg, state) {
   return chosen && cfg.voice?.profiles?.[chosen] ? chosen : null;
 }
 
-async function prepareVoz({ cfg, spec, script, workVideoDir, state }) {
+async function prepareVoz({ cfg, spec, script, workVideoDir, state, dryRun = false }) {
   const mp3Path = path.join(workVideoDir, 'voice.mp3');
   const wordsPath = path.join(workVideoDir, 'words.json');
   let speech = buildSpeechPlan({ cfg, script, letter: voiceLetterFromState(cfg, state) });
@@ -69,9 +69,11 @@ async function prepareVoz({ cfg, spec, script, workVideoDir, state }) {
     const fallback = profileFor(cfg, cfg.voice?.fallback_profile ?? 'G');
     if (speech.profile.engine === 'piper' || fallback.letter === speech.profile.letter) throw err;
     log.warn(`voz: fallo ${voiceLabel(speech.profile)} (${err.message}); se usa el respaldo ${voiceLabel(fallback)}.`);
-    await sendTelegram(
-      `[cybershield-videos] La voz ${voiceLabel(speech.profile)} fallo: ${err.message}\nSe uso el respaldo automatico ${voiceLabel(fallback)}.`,
-    );
+    if (!dryRun) {
+      await sendTelegram(
+        `[cybershield-videos] La voz ${voiceLabel(speech.profile)} fallo: ${err.message}\nSe uso el respaldo automatico ${voiceLabel(fallback)}.`,
+      );
+    }
     speech = buildSpeechPlan({ cfg, script, letter: fallback.letter });
     synth = await synthesize({ speech, cfg, mp3Path, wordsPath });
   }
@@ -80,7 +82,7 @@ async function prepareVoz({ cfg, spec, script, workVideoDir, state }) {
   return { narration, ttsWords: words, profile: speech.profile, voiceStats: stats };
 }
 
-async function prepareGuion({ cfg, dateStr, spec, workVideoDir, forceRegenerate = false, state = null }) {
+async function prepareGuion({ cfg, dateStr, spec, workVideoDir, forceRegenerate = false, state = null, dryRun = false }) {
   const cacheFile = path.join(workVideoDir, 'script.json');
   const cacheKey = `${dateStr}|${spec.seriesId}|${spec.pillar}`;
   const cached = cfg.llm.script_cache && !forceRegenerate ? readJson(cacheFile) : null;
@@ -144,7 +146,7 @@ async function prepareGuion({ cfg, dateStr, spec, workVideoDir, forceRegenerate 
     }
 
     const startedVoice = Date.now();
-    const { narration, ttsWords, profile: voiceProfile, voiceStats } = await prepareVoz({ cfg, spec, script, workVideoDir, state });
+    const { narration, ttsWords, profile: voiceProfile, voiceStats } = await prepareVoz({ cfg, spec, script, workVideoDir, state, dryRun });
     const voiceSeconds = secondsSince(startedVoice);
     const timeline = buildTimeline(script, cfg, ttsWords);
     const minNarration = cfg.video.min_seconds - cfg.video.hold_seconds - 0.3;
@@ -299,6 +301,7 @@ export async function runGenerate({ dryRun = false, fechaSimulada = null, forceR
     workVideoDir,
     forceRegenerate,
     state,
+    dryRun,
   });
   const scriptSeconds = secondsSince(startedScript);
   log.info(
