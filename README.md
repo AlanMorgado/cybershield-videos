@@ -1,80 +1,66 @@
 # cybershield-videos
 
-Genera un video vertical de ciberseguridad B2B (CyberShield TI) por día, **los días que marca `config.calendar`** (sáb, dom, lun, mar y mié; jueves y viernes son descanso), lo envía a Telegram para aprobación y lo programa en LinkedIn, Facebook, Instagram, YouTube y TikTok solo si se aprueba. Todo el material visual es propio y generado por código (motor de escenas `CybershieldEscenas`).
+Proyecto **100 % en la nube y gratis** (GitHub Actions + Telegram + Google AI Studio + Buffer + Zernio). No necesita laptop, Ollama, Node ni Python locales: todo corre en `github.com/AlanMorgado/cybershield-videos` (repositorio privado) y se controla desde el celular.
 
-**Estado actual:** portado a Linux/GitHub Actions (Fase 1). `publish_mode: draft`.
+Genera un video vertical de ciberseguridad B2B (CyberShield TI) por día según `config.calendar` (sáb, dom, lun, mar y mié; jueves y viernes descanso), lo manda a Telegram para aprobación y lo programa en LinkedIn, Facebook, Instagram, YouTube y TikTok solo si lo apruebas.
 
-## Requisitos (solo para pruebas locales; en la nube lo instalan los workflows)
+## Uso diario desde el celular
 
-- Node.js 20 o superior.
-- Python 3.10 o superior con `pip install -r requirements.txt` (edge-tts, numpy, soundfile, pillow, piper-tts[alignment]).
-- Sin modelos locales de LLM: los guiones los escribe **Google AI Studio** (Gemma 4 con respaldo Flash-Lite).
-- Fuentes y efectos ya incluidos en `assets/fuentes` y `assets/efectos`.
+1. **08:00 (hora de México)**: llega a Telegram el video con botones **Aprobar / Rechazar / Regenerar**, la hoja de fotogramas y el storyboard. Recordatorios cada 10 min (máx. 4).
+2. **Toca Aprobar**: en ≤5 min se sube a Buffer (borrador o programado según `publish_mode`) y a Zernio; te llega el resumen por red. Si el horario de una red ya pasó, se recorre al siguiente múltiplo de 30 min; pasadas las 20:00 esa red queda OMITIDA y te avisa.
+3. **09:30**: si no aprobaste, el video queda OMITIDO y te llega el aviso.
+4. **Vigilante**: cada 30 min (10:00–21:00) revisa Buffer y Zernio; si algo no se publicó o falló te avisa por Telegram con el enlace al panel, hasta 8 veces por post.
+5. **Domingo**: llega el resumen del consumo mensual de minutos de GitHub Actions.
 
-## Secretos (solo en GitHub > Settings > Secrets and variables > Actions)
+## Lanzar un video o flujo a mano (app de GitHub)
 
-| Secreto | Uso |
+En la app de GitHub → repo → pestaña **Actions** → elige el flujo → **Run workflow**:
+
+| Flujo | Para qué |
 | --- | --- |
-| `BUFFER_API_KEY` | Buffer (LinkedIn, Facebook Page, Instagram Reels) |
-| `ZERNIO_API_KEY` | Zernio API v2 (YouTube, TikTok) |
-| `TELEGRAM_BOT_TOKEN` | Bot de Telegram (token de @BotFather) |
-| `TELEGRAM_CHAT_ID` | Chat autorizado (solo este chat recibe y controla el bot) |
-| `GOOGLE_AI_STUDIO_API_KEY` | Llave gratuita de Google AI Studio (guiones) |
+| `Generar video del dia` | Generar el video de hoy y mandarlo a Telegram. Opciones: `fecha_simulada` (`"AAAA-MM-DD HH:MM"`, hora de México) y `dry_run` (`true` = no manda Telegram ni publica) |
+| `Aprobar y publicar` | Leer botones de Telegram y publicar (normalmente corre solo cada 5 min de 08:05 a 09:35; si apruebas fuera de ese horario, ejecútalo a mano) |
+| `Vigilante de publicaciones` | Revisar Buffer/Zernio ahora (`simular = 1` manda un aviso de prueba) |
+| `Laboratorio de voz` | Probar voces por Telegram (G Piper, J Gemini TTS, D edge-tts) |
 
-Opcional: `LLM_MODEL` (por defecto `gemma-4-26b-a4b-it`; respaldo `gemini-3.5-flash-lite`). Cambiar de modelo = editar solo ese secreto. En la nube no existe `.env`.
+## Cambiar configuración desde el celular
 
-## Estado en la rama `estado`
+Abre `config.yaml` en la app/web de GitHub → lápiz **Edit** → cambia el valor → **Commit changes**.
 
-Sin `state.json` local en la nube: el estado (días, videos, redes, `file_id` de Telegram, offset del bot, pendientes y voz elegida) vive en la **rama huérfana `estado`** del mismo repositorio. `src/state-branch.mjs` la lee y la guarda con un worktree temporal; los flujos comparten `concurrency: cybershield-estado` para no escribir a la vez. En local (sin `GITHUB_ACTIONS`) se usa `state.json` y `state.sim.json` para pruebas.
+- **Programación real**: `publish_mode: draft` → `publish_mode: schedule` (draft = borradores en Buffer/Zernio, no se publica).
+- **Horarios**: `slots.weekend` (sáb/dom) y `slots.weekday` (lun–mié).
+- **Voz**: `voice.profile` (`J` = Gemini TTS Kore, gratis, una petición por video; `G` = Piper local de respaldo; `D` = edge-tts).
+- **Calendario/series**: `calendar`, `series`, `pillars`.
+- **Modelo de guiones**: secreto `LLM_MODEL` en GitHub (por defecto `gemini-3.5-flash-lite`, gratis).
 
-## Configuración (`config.yaml`)
+## Secretos (solo en GitHub)
 
-Todo lo ajustable vive ahí: zona horaria, `publish_mode`, `calendar`, `pillars`, `series`, `slots`, `session` (08:00 a 09:30, sin apagado de laptop), `reminders_in_session`, `watcher`, `audio`, `video` (incluye `max_megabytes: 18` para Telegram), `voice`, `escenas`, `llm` y `publish`.
+**Settings → Secrets and variables → Actions**: `BUFFER_API_KEY`, `ZERNIO_API_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `GOOGLE_AI_STUDIO_API_KEY`, `LLM_MODEL` (`gemini-3.5-flash-lite`). Para rotar una llave: **Update** en ese secreto. No hay `.env` ni secretos en el repositorio.
 
-## Comandos
+## Estado
 
-```
-node src/cli.mjs generar [--dry-run] [--fecha-simulada "AAAA-MM-DD HH:MM"] [--forzar]
-node src/cli.mjs aprobar [--dry-run] [--fecha-simulada "AAAA-MM-DD HH:MM"]
-node src/cli.mjs generate [--dry-run] [--fecha-simulada "AAAA-MM-DD HH:MM"]
-node src/cli.mjs voice-lab [--timeout-min 15] [--variants G,J,D]
-node src/cli.mjs channels
-```
+Vive en la **rama huérfana `estado`** (`state.json`): días, videos, redes, `file_id` de Telegram, offset del bot, pendientes y voz elegida. No la edites a mano. Los flujos comparten `concurrency: cybershield-estado`.
 
-- `generar`: si el día está en el calendario, genera guion + storyboard + voz + audio + video, envía a Telegram el video con botones (Aprobar / Rechazar / Regenerar), la hoja de fotogramas y el storyboard, y guarda el `file_id` en la rama `estado`. Antes revisa pendientes (resumen + botones Publicar / Ya está publicado / Descartar). Jueves y viernes no genera nada.
-- `aprobar`: lee los botones con `getUpdates` (offset en `estado`), publica en Buffer/Zernio al aprobar (descarga el video por `file_id`), aplica la hora límite 09:30 (OMITIDO + aviso) y manda recordatorios cada 10 min (máx. 4).
-- `voice-lab`: sintetiza la misma muestra con **G Piper** (perfil actual), **J Gemini TTS** (solo si la cuenta tiene acceso) y **D edge-tts**, las manda como audios con botones y guarda la elegida en `estado` (`voiceProfile`). Respaldo automático a Piper (`voice.fallback_profile`).
-- `--dry-run`: no llama a Buffer ni Zernio; en `generar` tampoco envía Telegram ni escribe estado.
-- `--fecha-simulada "AAAA-MM-DD HH:MM"`: prueba cualquier día y hora. Jueves/viernes = descanso.
+## Costos y límites gratuitos
 
-## Voz
+- GitHub Actions (repo privado): 2,000 min/mes. Uso proyectado ≈ **1.200 min/mes**; si pasa de 1,500 el reporte dominical lo avisa y sugiere bajar la frecuencia de `Aprobar` a 10 min o hacer público el repo.
+- Google AI Studio: `gemini-3.5-flash-lite` (guiones) y `gemini-3.8-flash-lite-tts` (voz) gratis.
+- Buffer gratis: 3 canales y 10 publicaciones en cola por canal. Zernio gratis: 2 cuentas.
+- Sin tarjeta, sin suscripciones, sin marca de agua.
 
-- Perfil por defecto: **G** (Piper `es_MX-claude-high`, local, sin costo). Modelos en `tools/piper/voices` (se bajan con `node scripts/fetch-piper.mjs`).
-- Léxico (`lexicon.yaml`): términos en inglés con su forma hablada o sintetizados con voz inglesa.
-- Posproceso: pasa-altos 80 Hz, compresión suave y normalización; subtítulos por palabra con las marcas de tiempo del motor.
-- Respaldo automático a Piper si otra voz falla en la nube.
+## Funcionamiento técnico (resumen)
 
-## Motor de escenas
+1. Guion JSON (hook, 3 puntos, CTA, descripciones por red, hashtags, título) con `gemini-3.5-flash-lite`; validación por código (claims.json, reglas de marca, storyboard congruente).
+2. Voz: Gemini TTS Kore (1 petición, +30 % de ritmo) con léxico (`lexicon.yaml`) y respaldo automático a Piper `es_MX-claude-high`.
+3. Música/efectos con licencia en `assets/audio/catalog.json`; mezcla a −14 LUFS.
+4. Render Remotion 1080×1920 (motor de escenas propio: 12 escenas, `remotion/escenas`, `src/escenas`), hoja de fotogramas y contraste automático.
+5. Aprobación y publicación vía Telegram + Buffer + Zernio; artefacto del video por 3 días.
 
-12 escenas propias (`remotion/escenas/` + `src/escenas/`), storyboard con LLM y reglas + control de congruencia (máx. 30% genéricas), montaje con cambios cada 1.5–3 s, zona segura 220/450/120/140, contraste automático y efectos de sonido propios. Muestras y scripts auxiliares en `scripts/escenas/`.
+## Estructura
 
-## Workflows (GitHub Actions)
-
-| Workflow | Cuándo corre (hora de México, UTC-6 todo el año) | Qué hace |
-| --- | --- | --- |
-| `generar.yml` | 08:00 de sábado a miércoles (`0 14 * * 0,1,2,3,6` UTC) y manual | Genera el video del día, envía a Telegram video + hoja de fotogramas + storyboard con botones, guarda `file_id` y artefacto 3 días. `timeout-minutes: 40` |
-| `aprobar.yml` | Cada 5 min de 08:05 a 09:35 en días de sesión y manual | Lee botones, publica en Buffer/Zernio al aprobar (baja el video por `file_id`), regenera (máx. 2), aplica la hora límite 09:30 y manda recordatorios |
-| `vigilante.yml` | Cada 30 min de 10:00 a 21:00 todos los días | Consulta Buffer y Zernio (`watcher/watcher.mjs`, mismo código del vigilante original) y avisa por Telegram lo atrasado o con error |
-| `voz-lab.yml` | Manual | Prueba de voces por Telegram (G Piper, J Gemini TTS, D edge-tts) |
-
-Los flujos comparten `concurrency: cybershield-estado` para no escribir el estado a la vez. Cachés: npm, pip, voces Piper (`tools/piper/voices`), navegador de Remotion (`node_modules/.remotion`). El domingo, `generar.yml` manda por Telegram el consumo de minutos de los últimos 7 días y la proyección mensual (avisa si pasa de 1,500 de los 2,000 gratuitos de repo privado).
-
-## Flujo de trabajo
-
-1. **Pruebas locales**: `node src/cli.mjs generar --dry-run --fecha-simulada "2026-12-26 08:00"`.
-2. **Threads** no forma parte del proyecto.
-
-## Archivos clave
-
-- `src/flujo.mjs` (`generar` / `aprobar`), `src/generate.mjs` (pipeline), `src/llm.mjs` (Google AI Studio), `src/tts.py`/`src/tts.mjs` (voz), `src/state-branch.mjs` (rama `estado`), `src/telegram.mjs`, `src/publish.mjs` + `buffer.mjs` + `zernio.mjs`, `src/escenas/`, `remotion/escenas/`.
-
+- `.github/workflows/`: `generar.yml`, `aprobar.yml`, `vigilante.yml`, `voz-lab.yml`.
+- `src/`: `flujo.mjs` (generar/aprobar), `generate.mjs`, `llm.mjs`, `tts.py`, `speech.mjs`, `state-branch.mjs`, `minutos.mjs`, `publish.mjs`, `buffer.mjs`, `zernio.mjs`, `escenas/`.
+- `remotion/escenas/`: composición y escenas.
+- `watcher/`: vigilante (código original sin cambios).
+- `assets/`: logo, fuentes, música con licencias, efectos, sonido de marca.
+- `config.yaml`, `lexicon.yaml`, `claims.json`, `style-guide.md`.
