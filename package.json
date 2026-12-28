@@ -1,0 +1,27 @@
+{
+  "name": "cybershield-videos",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Genera un video vertical de ciberseguridad B2B por dia (sabado a miercoles) con motor de escenas, lo envia a Telegram para aprobacion y lo programa en redes solo si se aprueba.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "generate": "node src/cli.mjs generate"
+  },
+  "dependencies": {
+    "@remotion/bundler": "^4.0.551",
+    "@remotion/media-parser": "^4.0.551",
+    "@remotion/renderer": "^4.0.551",
+    "js-yaml": "^5.6.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.551"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.1.2"
+  }
+}

@@ -1,0 +1,14 @@
+node_modules/
+tools/
+.env
+env.txt
+state.json
+state.sim.json
+out/
+logs/
+*.log
+__pycache__/
+*.pyc
+.estado-wt/
+Thumbs.db
+.DS_Store

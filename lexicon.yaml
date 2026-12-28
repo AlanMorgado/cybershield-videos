@@ -1,0 +1,135 @@
+# Lexico de pronunciacion para la voz (editable).
+# Cada termino de TI se dice con la voz en espanol de Mexico usando "say"
+# (como lo diria un profesional mexicano, escrito como se pronuncia).
+# La clave es el termino tal como puede aparecer en el guion (sin distinguir
+# mayusculas ni acentos). Los plurales simples (s / es) se detectan solos.
+terms:
+  firewall:
+    say: "fáierbol"
+    mode: natural
+  firewalls:
+    say: "fáierbols"
+    mode: natural
+  phishing:
+    say: "físhing"
+    mode: natural
+  ransomware:
+    say: "ránsomgüer"
+    mode: natural
+  backup:
+    say: "bákap"
+    mode: natural
+  backups:
+    say: "bákaps"
+    mode: natural
+  Wi-Fi:
+    say: "guáifai"
+    mode: natural
+  Zero Trust:
+    say: "síro trast"
+    mode: natural
+  multi-factor authentication:
+    say: "autenticación multifactor"
+    mode: natural
+  two-factor authentication:
+    say: "autenticación de dos factores"
+    mode: natural
+  cloud:
+    say: "claud"
+    mode: natural
+  endpoint:
+    say: "éndpoint"
+    mode: natural
+  endpoints:
+    say: "éndpoints"
+    mode: natural
+  malware:
+    say: "málware"
+    mode: natural
+  spyware:
+    say: "espáiware"
+    mode: natural
+  adware:
+    say: "ádware"
+    mode: natural
+  keylogger:
+    say: "kíloguer"
+    mode: natural
+  botnet:
+    say: "bótnet"
+    mode: natural
+  hacker:
+    say: "jáker"
+    mode: natural
+  hackers:
+    say: "jákers"
+    mode: natural
+  hacking:
+    say: "jáking"
+    mode: natural
+  spoofing:
+    say: "spúfin"
+    mode: natural
+  sniffing:
+    say: "esnífin"
+    mode: natural
+  brute force:
+    say: "brut fórs"
+    mode: natural
+  dark web:
+    say: "dárk güeb"
+    mode: natural
+  password:
+    say: "pásgüord"
+    mode: natural
+  passwords:
+    say: "pásgüords"
+    mode: natural
+  token:
+    say: "tóken"
+    mode: natural
+  VPN:
+    say: "ve pe ene"
+    mode: natural
+  URL:
+    say: "u erre ele"
+    mode: natural
+  DNS:
+    say: "de ene ese"
+    mode: natural
+  SSL:
+    say: "ese ese ele"
+    mode: natural
+  TI:
+    say: "te i"
+    mode: natural
+  PYME:
+    say: "pime"
+    mode: natural
+  CEO:
+    say: "sí i o"
+    mode: natural
+  IA:
+    say: "i a"
+    mode: natural
+  NDA:
+    say: "ene de a"
+    mode: natural
+  DRP:
+    say: "de erre pe"
+    mode: natural
+  KPI:
+    say: "ka pe i"
+    mode: natural
+  KPIs:
+    say: "ka pe is"
+    mode: natural
+  VLAN:
+    say: "ve lan"
+    mode: natural
+  IDS:
+    say: "i de ese"
+    mode: natural
+  IPS:
+    say: "i pe ese"
+    mode: natural

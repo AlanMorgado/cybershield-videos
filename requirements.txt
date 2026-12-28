@@ -1,0 +1,9 @@
+edge-tts==7.4.2
+numpy
+soundfile
+pillow
+# Opcional para el perfil H (Piper local): piper-tts[alignment]
+
+# Piper local (perfiles G y H), gratuito y sin internet al sintetizar.
+piper-tts[alignment]
+

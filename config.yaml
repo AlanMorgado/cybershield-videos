@@ -1,0 +1,242 @@
+timezone: America/Mexico_City
+
+# draft: sube los videos como borrador (Buffer saveToDraft, Zernio isDraft).
+# schedule: programa de verdad segun los slots de abajo.
+publish_mode: draft
+
+brand:
+  name: CyberShield TI
+  site: cybershieldti.net
+  tagline: "Tu información, nuestra prioridad"
+  cta: "Agenda tu diagnóstico gratuito"
+  # Si se llena, el guion se rechaza cuando aparece este nombre (consultor).
+  consultant_name: ""
+
+# Un solo video por dia. Jueves y viernes no existen aqui: son descanso.
+# series: una serie o [serie en semana ISO impar, serie en semana ISO par].
+# pillar: texto fijo o "rotate" (usa la lista pillars en orden y avanza en state.json).
+calendar:
+  sat:
+    label: SABADO
+    series: [mito_realidad, pregunta_semana]
+    pillar: rotate
+  sun:
+    label: DOMINGO
+    series: diagnostico
+    pillar: "Soporte y Consultoría"
+  mon:
+    label: LUNES
+    series: alerta
+    pillar: "Seguridad Informática"
+  tue:
+    label: MARTES
+    series: tip
+    pillar: "Soluciones en la Nube"
+  wed:
+    label: MIERCOLES
+    series: red_asistida
+    pillar: "Infraestructura de TI"
+
+pillars:
+  - Seguridad Informática
+  - Soluciones en la Nube
+  - Infraestructura de TI
+  - Soporte y Consultoría
+
+series:
+  alerta:
+    theme: "Alerta de la semana"
+    mood: tenso
+    angle: "Explica un riesgo real y frecuente para empresas en México y una acción concreta. Usa un ejemplo hipotético con «imagina» y cita claims.json. Sin precios ni cifras inventadas."
+  tip:
+    theme: "Tip práctico"
+    mood: ligero
+    angle: "Da un tip que una empresa pueda aplicar esta semana en la nube (respaldo, control de accesos, correo empresarial, carpetas compartidas). Ejemplo hipotético y claims.json."
+  red_asistida:
+    theme: "Así funciona Red Asistida"
+    mood: futurista
+    angle: "Explica cómo funciona Red Asistida con IA: revisión con IA y criterio humano, hallazgos por prioridad, autorización por escrito, dos modalidades (sobre la infraestructura del cliente o a distancia desde México) y sin comprar equipo. Claims R01 a R13."
+  diagnostico:
+    theme: "Diagnóstico gratuito"
+    mood: confiable
+    angle: "Invita al diagnóstico gratuito: revisamos tu operación sin tocar nada, respuesta en un máximo de un día hábil y propuesta con alcance y precio por escrito, sin compromiso. Claims B04, B05, B06, G01, B18 a B21."
+  mito_realidad:
+    theme: "Mito o realidad"
+    mood: ligero
+    angle: "Desmiente un mito común de ciberseguridad para dueños de empresa con un ejemplo hipotético, sin cifras ni estadísticas. Claims B12 a B17."
+  pregunta_semana:
+    theme: "Pregunta de la semana"
+    mood: ligero
+    angle: "Responde una duda frecuente de un dueño de negocio (respaldos, correos falsos, contraseñas, planes). Ejemplo hipotético y claims.json."
+
+# Horas locales por red. Cada grupo aplica a los dias de "days".
+slots:
+  weekend:
+    days: [sat, sun]
+    times:
+      linkedin: "10:00"
+      facebook: "10:30"
+      instagram: "10:30"
+      youtube: "11:00"
+      tiktok: "11:00"
+  weekday:
+    days: [mon, tue, wed]
+    times:
+      linkedin: "10:00"
+      facebook: "13:00"
+      instagram: "13:00"
+      youtube: "19:00"
+      tiktok: "19:00"
+
+session:
+  start: "08:00"
+  approval_deadline: "09:30"
+  lead_days: 0
+  # Si el horario de una red ya paso al aprobar, se mueve al siguiente multiplo de 30 min.
+  # Si con el movimiento se pasa de esta hora, la red queda OMITIDO.
+  late_cutoff: "20:00"
+
+reminders_in_session:
+  every_min: 10
+  max: 4
+
+watcher:
+  every_min: 30
+  window: "10:00-21:00"
+  max_alerts_per_post: 8
+
+audio:
+  catalog: assets/audio/catalog.json
+  music_gain_db: -20
+  music_pause_gain_db: -8
+  sfx_gain_db: -12
+  target_lufs: -14
+  true_peak_db: -1.5
+  no_repeat_last: 4
+  music_start_seconds: 0.3
+  music_fade_in_seconds: 0.25
+  music_fade_out_seconds: 1.0
+  cuts_beats: 4
+
+video:
+  width: 1080
+  height: 1920
+  fps: 30
+  crf: 20
+  jpeg_quality: 90
+  # null = concurrencia por defecto de Remotion (mitad de hilos, maximo 8).
+  concurrency: null
+  hold_seconds: 0.7
+  min_seconds: 20
+  max_seconds: 35
+  contact_sheet:
+    times: [0.5, 3, 8, 14, 20]
+    cell_width: 360
+    cell_height: 640
+    quality: 82
+  contrast:
+    min_ratio: 4.5
+    samples: [3, 8, 14, 20]
+  render_warn_seconds: 720   # si un video tarda mas, se avisa y se proponen mejoras
+  max_megabytes: 18          # limite del MP4 para poder descargarlo con la API de Telegram (getFile)
+
+# Voz (Fase 3 del rediseno). Se elige con: node src/cli.mjs voice-lab (C, D o H).
+# lexicon: reemplaza terminos en ingles por su forma hablada en espanol de Mexico.
+# pauses: sintetiza por frase y une con silencios (sentence_pause_ms / idea_pause_ms).
+# postprocess: pasa-altos, compresion suave y normalizacion lineal (sin efectos metalicos).
+# Medicion en esta CPU (s por cada 30 s de audio): C 12.1, D 12.2, H 10.1.
+# Chatterbox Multilingual (MIT) no se pudo medir: exige una grabacion de referencia propia
+# de 10 a 15 s con consentimiento por escrito (no se usan voces de terceros).
+# La voz elegida en voice-lab se guarda en la rama estado (state.voiceProfile) y manda sobre voice.profile.
+# fallback_profile: si la voz elegida falla en la nube (p. ej. edge-tts), se usa esta sin preguntar.
+voice:
+  profile: G
+  fallback_profile: G
+  rate: "-5%"            # entre -3% y -8%
+  pitch: "+0Hz"
+  sentence_pause_ms: 220
+  idea_pause_ms: 450
+  highpass_hz: 80
+  target_lufs: -16
+  lexicon: lexicon.yaml
+  # Piper local (GPL-3.0 en la herramienta, sin costo, sin internet). Modelos en tools/piper/voices (se bajan con scripts/fetch-piper.mjs).
+  piper:
+    model_dir: tools/piper/voices
+  profiles:
+    G: { label: "Piper claude high (mujer, local)", engine: piper, model: es_MX-claude-high.onnx, lexicon: true, pauses: true, postprocess: true }
+    H: { label: "Piper ald medium (hombre, local)", engine: piper, model: es_MX-ald-medium.onnx, lexicon: true, pauses: true, postprocess: true }
+    J: { label: "Gemini TTS (Kore)", engine: gemini, model: gemini-3.8-flash-lite-tts, voiceName: Kore, lexicon: true, pauses: false, postprocess: true }
+    C: { label: "Dalia con lexico, pausas y posproceso", es: es-MX-DaliaNeural, lexicon: true, pauses: true, postprocess: true }
+    D: { label: "Jorge con lexico, pausas y posproceso", es: es-MX-JorgeNeural, lexicon: true, pauses: true, postprocess: true }
+
+# Motor de escenas (rediseno 2): cada frase del guion se simula con una escena del catalogo.
+# El catalogo vive en src/escenas/catalogo.mjs (12 escenas, todas propias y animadas por codigo).
+escenas:
+  catalogo: src/escenas/catalogo.mjs
+  efectos_dir: assets/efectos      # bucles pre-renderizados: grano.mp4 y destello.mp4
+  fuentes_dir: assets/fuentes      # Inter y JetBrains Mono (OFL)
+  max_cambio_visual_seconds: 3     # ningun plano dura mas de 3 s sin cambiar de angulo
+  min_cambio_visual_seconds: 1.5   # los planos muy cortos se unen al anterior
+  max_genericas_ratio: 0.3         # si mas del 30% cae en escenas genericas, se regenera el guion
+
+# Guiones: Google AI Studio (API gratuita, endpoint compatible con OpenAI).
+# El secreto LLM_MODEL manda sobre llm.model; el respaldo es un Flash-Lite gratuito.
+llm:
+  base_url: "https://generativelanguage.googleapis.com/v1beta/openai"
+  model: gemma-4-26b-a4b-it
+  fallback_model: gemini-3.5-flash-lite
+  max_tokens: 900
+  temperature: 1.0
+  retry_temperature: 0.5
+  top_p: 0.95
+  timeout_seconds: 120
+  request_attempts: 3
+  retry_base_seconds: 2
+  retry_max_seconds: 20
+  script_retries: 2
+  script_cache: true
+  json_mode: true
+  min_tokens_per_second: 3
+
+telegram:
+  poll_timeout_seconds: 30
+  regenerate_max: 2
+
+# Fase 3: subida y programacion con Buffer (LinkedIn, Facebook Page, Instagram Reels)
+# y Zernio API v2 (YouTube, TikTok). Los IDs de canal/cuenta se obtienen por API y se
+# guardan en state.json (publishChannels).
+publish:
+  retry:
+    attempts: 4
+    base_seconds: 2
+    max_seconds: 30
+  buffer:
+    # servicio de Buffer que corresponde a cada red (se busca el canal por este valor)
+    services:
+      linkedin: linkedin
+      facebook: facebook
+      instagram: instagram
+    # vacio = se toma la primera organizacion de la cuenta por API
+    organization_id: ""
+    # gratis: 3 canales y 10 publicaciones en cola por canal
+  zernio:
+    platforms:
+      youtube: youtube
+      tiktok: tiktok
+    # gratis: 2 cuentas conectadas
+    youtube:
+      visibility: public            # public | unlisted | private
+      made_for_kids: false          # COPPA: el contenido no es para ninos
+      contains_synthetic_media: true  # etiqueta de contenido con IA (voz sintetica)
+      notify_subscribers: true
+      default_language: es-MX
+      default_audio_language: es-MX
+    tiktok:
+      privacy_level: ""             # vacio = valor por defecto de la cuenta (ej. PUBLIC_TO_EVERYONE)
+      allow_comment: true
+      allow_duet: true
+      allow_stitch: true
+      commercial_content_type: brand_organic   # none | brand_organic | brand_content
+      content_preview_confirmed: true   # consentimiento: el video se reviso en Telegram
+      express_consent_given: true       # consentimiento expreso al aprobar en Telegram
+      video_made_with_ai: true          # etiqueta de contenido con IA
