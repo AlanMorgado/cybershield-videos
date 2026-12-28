@@ -1,0 +1,55 @@
+name: Vigilante de publicaciones
+
+# Cron en UTC. Mexico no tiene horario de verano: CDMX es UTC-6 todo el ano.
+#   16:00-23:30 UTC  = 10:00-17:30 CDMX  (cada 30 minutos)
+#   00:00-03:00 UTC  = 18:00-21:00 CDMX  (cada 30 minutos)
+on:
+  schedule:
+    - cron: '0,30 16-23 * * *'
+    - cron: '0 0-3 * * *'
+  workflow_dispatch:
+    inputs:
+      simular:
+        description: 'Prueba: numero de posts falsos a fallar (0 = normal)'
+        required: false
+        default: '0'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cybershield-vigilante
+  cancel-in-progress: false
+
+jobs:
+  vigilar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Descargar el codigo
+        uses: actions/checkout@v4
+
+      - name: Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - name: Dependencias
+        run: npm ci --omit=dev --no-audit --no-fund
+
+      - name: Restaurar contadores de avisos
+        uses: actions/cache@v4
+        with:
+          path: watcher/.watcher-state
+          key: watcher-state-${{ github.run_id }}
+          restore-keys: |
+            watcher-state-
+
+      - name: Revisar Buffer y Zernio
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: node watcher/watcher.mjs ${{ inputs.simular != '' && inputs.simular != '0' && format('--simular {0}', inputs.simular) || '' }}

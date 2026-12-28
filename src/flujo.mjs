@@ -3,7 +3,6 @@ import path from 'node:path';
 import { abs, loadConfig } from './config.mjs';
 import { resolveDay } from './calendar.mjs';
 import { dateInTz, dayKeyOfDateStr, minutesOfTime, resolveNow, timeOfMinutes, weekdayName } from './dates.mjs';
-import { runGenerate } from './generate.mjs';
 import { buildInventory, ensureRecord, formatCreatedAt, isDayBusy } from './inventory.mjs';
 import { createLogger } from './logger.mjs';
 import { isCloud } from './osutil.mjs';
@@ -448,9 +447,11 @@ async function regenerateToday(ctx, cb, dateStr) {
   log.info(`regeneracion ${attempt}/${max} solicitada.`);
   await sendMessage(ctx.chatId, `Regenerando el video (${attempt}/${max}). Guion, voz y render; puede tardar varios minutos.`);
   try {
-    const meta = await runGenerate({ fechaSimulada: null, forceRegenerate: true, stateFile: null });
+    const { runGenerate } = await import('./generate.mjs');
+    const simulated = ctx.now.simulated ? `${ctx.now.dateStr} ${ctx.now.timeStr}` : null;
+    const meta = await runGenerate({ dryRun: ctx.dryRun, fechaSimulada: simulated, forceRegenerate: true, stateFile: ctx.stateFile });
     if (!meta) throw new Error('No se genero el video.');
-    const freshState = readState(null);
+    const freshState = readState(ctx.stateFile);
     ctx.state = freshState;
     const fresh = ctx.state.days?.[dateStr]?.videos?.[String(INDEX)];
     if (!fresh) throw new Error('No se encontro el video regenerado en el estado.');
@@ -712,6 +713,7 @@ export async function runGenerar({ dryRun = false, fechaSimulada = null, forzar 
     return null;
   }
   const started = Date.now();
+  const { runGenerate } = await import('./generate.mjs');
   const meta = await runGenerate({ dryRun, fechaSimulada, stateFile });
   if (!meta) {
     log.info('no se genero video.');
@@ -724,6 +726,14 @@ export async function runGenerar({ dryRun = false, fechaSimulada = null, forzar 
   ctx.state = readState(stateFile);
   await sendApproval(ctx, meta);
   log.info(`generacion completa en ${((Date.now() - started) / 1000).toFixed(1)} s; esperando aprobacion en Telegram.`);
+  if (isCloud() && (cfg.minutos?.report_day ?? 'sun') === now.dayKey) {
+    try {
+      const { reportConsumo } = await import('./minutos.mjs');
+      await reportConsumo();
+    } catch (err) {
+      log.warn(`no se pudo calcular el consumo: ${err.message}`);
+    }
+  }
   return meta;
 }
 

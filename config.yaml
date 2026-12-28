@@ -105,6 +105,10 @@ watcher:
   window: "10:00-21:00"
   max_alerts_per_post: 8
 
+# Resumen semanal de consumo de minutos de GitHub Actions (se manda por Telegram ese dia).
+minutos:
+  report_day: sun
+
 audio:
   catalog: assets/audio/catalog.json
   music_gain_db: -20

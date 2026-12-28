@@ -58,11 +58,21 @@ node src/cli.mjs channels
 
 12 escenas propias (`remotion/escenas/` + `src/escenas/`), storyboard con LLM y reglas + control de congruencia (máx. 30% genéricas), montaje con cambios cada 1.5–3 s, zona segura 220/450/120/140, contraste automático y efectos de sonido propios. Muestras y scripts auxiliares en `scripts/escenas/`.
 
+## Workflows (GitHub Actions)
+
+| Workflow | Cuándo corre (hora de México, UTC-6 todo el año) | Qué hace |
+| --- | --- | --- |
+| `generar.yml` | 08:00 de sábado a miércoles (`0 14 * * 0,1,2,3,6` UTC) y manual | Genera el video del día, envía a Telegram video + hoja de fotogramas + storyboard con botones, guarda `file_id` y artefacto 3 días. `timeout-minutes: 40` |
+| `aprobar.yml` | Cada 5 min de 08:05 a 09:35 en días de sesión y manual | Lee botones, publica en Buffer/Zernio al aprobar (baja el video por `file_id`), regenera (máx. 2), aplica la hora límite 09:30 y manda recordatorios |
+| `vigilante.yml` | Cada 30 min de 10:00 a 21:00 todos los días | Consulta Buffer y Zernio (`watcher/watcher.mjs`, mismo código del vigilante original) y avisa por Telegram lo atrasado o con error |
+| `voz-lab.yml` | Manual | Prueba de voces por Telegram (G Piper, J Gemini TTS, D edge-tts) |
+
+Los flujos comparten `concurrency: cybershield-estado` para no escribir el estado a la vez. Cachés: npm, pip, voces Piper (`tools/piper/voices`), navegador de Remotion (`node_modules/.remotion`). El domingo, `generar.yml` manda por Telegram el consumo de minutos de los últimos 7 días y la proyección mensual (avisa si pasa de 1,500 de los 2,000 gratuitos de repo privado).
+
 ## Flujo de trabajo
 
-1. **Workflows** (Fases 2 y 4): `generar.yml`, `aprobar.yml`, `vigilante.yml` y `voz-lab.yml` (manual).
-2. **Pruebas locales**: `node src/cli.mjs generar --dry-run --fecha-simulada "2026-12-26 08:00"`.
-3. **Threads** no forma parte del proyecto.
+1. **Pruebas locales**: `node src/cli.mjs generar --dry-run --fecha-simulada "2026-12-26 08:00"`.
+2. **Threads** no forma parte del proyecto.
 
 ## Archivos clave
 

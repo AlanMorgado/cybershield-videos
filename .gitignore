@@ -10,5 +10,6 @@ logs/
 __pycache__/
 *.pyc
 .estado-wt/
+watcher/.watcher-state/
 Thumbs.db
 .DS_Store
