@@ -4,13 +4,5 @@
   "saturdayPillarIndex": 0,
   "musicLastUsed": [],
   "telegramOffset": 869161237,
-  "voiceLab": {
-    "activeUntil": "2026-12-28T22:39:33.227Z",
-    "letters": [
-      "G",
-      "J",
-      "D"
-    ],
-    "messageId": 78
-  }
+  "voiceProfile": "J"
 }
