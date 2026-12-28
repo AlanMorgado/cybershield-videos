@@ -1,12 +1,8 @@
 {
-    "version":  2,
-    "days":  {
-
-             },
-    "saturdayPillarIndex":  0,
-    "musicLastUsed":  [
-
-                      ],
-    "telegramOffset":  869161237,
-    "voiceProfile":  "G"
+  "version": 2,
+  "days": {},
+  "saturdayPillarIndex": 0,
+  "musicLastUsed": [],
+  "telegramOffset": 869161237,
+  "voiceProfile": "G"
 }
