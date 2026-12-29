@@ -37,6 +37,7 @@ function parseArgs(argv) {
     comando: null,
     accion: null,
     max: null,
+    musica: null,
     bufferIds: [],
     zernioIds: [],
     dia: null,
@@ -52,6 +53,7 @@ function parseArgs(argv) {
     else if (arg === '--simular') opts.simular = Number(valueOf(rest, ++i, arg));
     else if (arg === '--comando') opts.comando = valueOf(rest, ++i, arg);
     else if (arg === '--accion') opts.accion = valueOf(rest, ++i, arg);
+    else if (arg === '--musica') opts.musica = valueOf(rest, ++i, arg);
     else if (arg === '--buffer') opts.bufferIds = valueOf(rest, ++i, arg).split(',').map((v) => v.trim()).filter(Boolean);
     else if (arg === '--zernio') opts.zernioIds = valueOf(rest, ++i, arg).split(',').map((v) => v.trim()).filter(Boolean);
     else if (arg === '--dia') opts.dia = valueOf(rest, ++i, arg);
@@ -77,11 +79,6 @@ async function main() {
   if (command === 'aprobar') {
     const { runAprobar } = await import('./flujo.mjs');
     await runAprobar(opts);
-    return;
-  }
-  if (command === 'vigilar') {
-    const { runVigilante } = await import('./vigilante.mjs');
-    await runVigilante(opts);
     return;
   }
   if (command === 'generate') {

@@ -9,11 +9,11 @@ import { createLogger } from './logger.mjs';
 import { isCloud } from './osutil.mjs';
 import { storyboardResumen } from './escenas/storyboard.mjs';
 import { planLine, reportLines } from './lines.mjs';
-import { handlePendingAction, pendingItems, sendAllPending, sendDailyPendingSummary, sendPendingItem } from './pendientes.mjs';
+import { handlePendingAction, pendingItems, remindPending, sendAllPending, sendDailyPendingSummary } from './pendientes.mjs';
 import { PUBLISH_MODE, publishNetworks } from './publish.mjs';
-import { planApproval, publishTimeLabel } from './schedule.mjs';
+import { planApproval, publishDelayMinutes, publishTimeLabel } from './schedule.mjs';
 import { refreshNetworkStatuses } from './status.mjs';
-import { NETWORKS, NETWORK_STATUS, VIDEO_STATUS, getDay, readState, saveState } from './state.mjs';
+import { NETWORKS, NETWORK_STATUS, VIDEO_STATUS, readState, saveState } from './state.mjs';
 import {
   answerCallback,
   clearKeyboard,
@@ -113,7 +113,7 @@ function audioLine(meta) {
 export function approvalCaption(meta, cfg) {
   const lines = [
     `Vista previa · ${meta.weekdayLabel} ${meta.date} · ${meta.series} / ${meta.pillar}`,
-    `Se publica a las ${publishTimeLabel(cfg)} en las 5 redes.`,
+    `Toca ✅ Publicar: se programa en las 5 redes (${publishDelayMinutes(cfg)} min después).`,
     '',
     meta.youtubeTitle,
     '',
@@ -130,22 +130,15 @@ function approvalSummaryText(cfg, video, plan, report, dryRun) {
     report?.publishMode === 'draft' && report?.done?.length
       ? 'Guardado como borrador (publish_mode: draft; la publicación real se activa con publish_mode: schedule).'
       : null;
-  const when = plan?.moved
-    ? `El horario de hoy ya pasó; queda para ${weekdayName(plan.targetDate)} ${plan.targetDate} a las ${publishTimeLabel(cfg)} (hora de ${cfg.timezone}).`
-    : `Se publica hoy a las ${publishTimeLabel(cfg)} en las 5 redes (hora de ${cfg.timezone}).`;
+  const time = video.networks?.linkedin?.plannedTime ?? plan?.plan?.linkedin?.time ?? '';
+  const date = video.networks?.linkedin?.plannedDate ?? plan?.targetDate ?? '';
+  const when = `Programado en las 5 redes para ${weekdayName(date)} ${date} a las ${time} (hora de ${cfg.timezone}).`;
   return [
     `Aprobado: ${video.title}`,
     when,
     ...NETWORKS.map((network) => planLine(network, video.networks?.[network])),
     ...(draftNote ? ['', draftNote] : []),
     ...reportLines(report, dryRun),
-  ].join('\n');
-}
-
-function deadlineOmitText(cfg) {
-  return [
-    `No aprobaste antes de las ${cfg.session.approval_deadline}: el video de hoy pasa a pendientes (no se publica solo).`,
-    `Te mando los botones: Publicar ahora, Programar mañana ${publishTimeLabel(cfg)} o Descartar.`,
   ].join('\n');
 }
 
@@ -168,19 +161,6 @@ async function clearKeys(ctx, messageIds) {
     } catch (err) {
       log.warn(`no se pudo quitar los botones del mensaje ${messageId}: ${err.message}`);
     }
-  }
-}
-
-async function initOffset(ctx) {
-  if (ctx.state.telegramOffset !== null && ctx.state.telegramOffset !== undefined) return;
-  try {
-    const updates = await getUpdates({ offset: undefined, timeoutSeconds: 0 });
-    const last = (updates ?? []).reduce((max, u) => Math.max(max, u.update_id), -1);
-    ctx.state.telegramOffset = last + 1;
-    ctx.save();
-    log.info(`offset de Telegram inicializado en ${ctx.state.telegramOffset} (se ignoran mensajes viejos).`);
-  } catch (err) {
-    log.warn(`no se pudo inicializar el offset de Telegram: ${err.message}`);
   }
 }
 
@@ -230,36 +210,11 @@ async function sendApproval(ctx, meta) {
   log.info(`video enviado a Telegram para aprobación (mensaje ${message.message_id}, file_id ${video.fileId ?? 'n/d'}).`);
 }
 
-async function passToPending(ctx, cb, video, dateStr) {
-  const { cfg } = ctx;
-  const at = new Date().toISOString();
-  video.status = VIDEO_STATUS.OMITIDO;
-  video.decision = { action: 'deadline', at };
-  for (const network of NETWORKS) {
-    video.networks[network] = { status: NETWORK_STATUS.OMITIDO, reason: 'no aprobado a tiempo' };
-  }
-  ctx.save();
-  await clearKeys(ctx, [video.approval?.messageId, ...(video.approval?.reminderMessageIds ?? [])]);
-  log.info(`sin aprobación a las ${cfg.session.approval_deadline}: el video pasa a pendientes.`);
-  if (cb?.id) await answerCallback(cb.id, `Pasó la hora límite (${cfg.session.approval_deadline}): pasa a pendientes.`);
-  await sendMessage(ctx.chatId, deadlineOmitText(cfg));
-  const item = pendingItems(ctx).find((it) => it.dateStr === dateStr && it.index === INDEX);
-  if (item) await sendPendingItem(ctx, item);
-}
-
 async function approveToday(ctx, cb, dateStr) {
   const { cfg } = ctx;
-  if (dateStr !== ctx.now.dateStr) {
-    await answerCallback(cb.id, 'Ese botón es de otro día.');
-    return;
-  }
   const video = ctx.state.days?.[dateStr]?.videos?.[String(INDEX)];
   if (!video || video.status !== VIDEO_STATUS.PENDIENTE_APROBACION) {
     await answerCallback(cb.id, 'Este video ya no está pendiente.');
-    return;
-  }
-  if (ctx.now.minutes >= minutesOfTime(cfg.session.approval_deadline)) {
-    await passToPending(ctx, cb, video, dateStr);
     return;
   }
   const plan = planApproval(cfg, ctx.now);
@@ -267,7 +222,7 @@ async function approveToday(ctx, cb, dateStr) {
     await answerCallback(cb.id, 'No hay día de publicación disponible.', { alert: true });
     return;
   }
-  await answerCallback(cb.id, 'Aprobado');
+  await answerCallback(cb.id, `Publicando: ${plan.plan.linkedin.time}`);
   const at = new Date().toISOString();
   video.status = VIDEO_STATUS.APROBADO;
   video.decision = { action: 'aprobar', at, targetDate: plan.targetDate };
@@ -277,13 +232,12 @@ async function approveToday(ctx, cb, dateStr) {
       plannedAt: entry.at,
       plannedDate: entry.dateStr,
       plannedTime: entry.time,
-      moved: plan.moved,
+      moved: false,
     };
   }
-  if (plan.moved) getDay(ctx.state, plan.targetDate).reserved = { sourceDate: dateStr, sourceIndex: INDEX, createdAt: at };
   ctx.save();
   await clearKeys(ctx, [video.approval?.messageId, ...(video.approval?.reminderMessageIds ?? [])]);
-  log.info(`video APROBADO; se programa ${plan.targetDate} ${publishTimeLabel(cfg)} en las 5 redes${plan.moved ? ' (siguiente día de publicación)' : ''}.`);
+  log.info(`video APROBADO; se programa ${plan.targetDate} ${plan.plan.linkedin.time} en las 5 redes.`);
   let report = null;
   try {
     const meta = metadataOfVideo(video);
@@ -354,27 +308,13 @@ async function regenerateToday(ctx, cb, dateStr) {
   video.regenerations = attempt;
   ctx.save();
   log.info(`regeneración ${attempt}/${max} solicitada.`);
-  await sendMessage(ctx.chatId, `Regenerando el video (${attempt}/${max}). Guion, voz y render; puede tardar varios minutos.`);
+  await sendMessage(ctx.chatId, `Regenerando el video (${attempt}/${max}). Se dispara el flujo "Generar video del dia"; la vista previa nueva llega en unos minutos.`);
   try {
-    const { runGenerate } = await import('./generate.mjs');
-    const simulated = ctx.now.simulated ? `${ctx.now.dateStr} ${ctx.now.timeStr}` : null;
-    const meta = await runGenerate({ dryRun: ctx.dryRun, fechaSimulada: simulated, forceRegenerate: true, stateFile: ctx.stateFile });
-    if (!meta) throw new Error('No se generó el video.');
-    ctx.state = readState(ctx.stateFile);
-    const fresh = ctx.state.days?.[dateStr]?.videos?.[String(INDEX)];
-    if (!fresh) throw new Error('No se encontró el video regenerado en el estado.');
-    fresh.regenerations = attempt;
-    ctx.save();
-    await sendApproval(ctx, meta);
+    const { dispatchGenerar } = await import('./despacho.mjs');
+    await dispatchGenerar({ forzar: true });
   } catch (err) {
-    const current = ctx.state.days?.[dateStr]?.videos?.[String(INDEX)];
-    if (current) {
-      current.status = VIDEO_STATUS.ERROR;
-      current.error = err.message;
-      ctx.save();
-    }
-    log.error(`regeneración falló: ${err.message}`);
-    await sendMessage(ctx.chatId, `La regeneración falló: ${err.message}\nEl video queda en ERROR; puedes rechazarlo.`);
+    log.error(`no se pudo disparar la regeneración: ${err.message}`);
+    await sendMessage(ctx.chatId, `No se pudo disparar la regeneración: ${err.message}`);
   }
 }
 
@@ -518,33 +458,13 @@ async function changeMusic(ctx, cb, dateStr) {
   await answerCallback(cb.id, `Música: ${track.title ?? track.file}`);
   await clearKeys(ctx, [video.approval?.messageId, ...(video.approval?.reminderMessageIds ?? []), video.edit?.menuMessageId, video.edit?.optionsMessageId]);
   log.info(`cambio de música solicitado: ${track.file}`);
-  await sendMessage(ctx.chatId, `Cambiando la música a "${track.title ?? track.file}" y regenerando la vista previa (unos minutos)...`);
+  await sendMessage(ctx.chatId, `Cambiando la música a "${track.title ?? track.file}" y regenerando la vista previa (se dispara el flujo "Generar video del dia"; llega en unos minutos).`);
   try {
-    const { runGenerate } = await import('./generate.mjs');
-    const simulated = ctx.now.simulated ? `${ctx.now.dateStr} ${ctx.now.timeStr}` : null;
-    const freshMeta = await runGenerate({
-      dryRun: ctx.dryRun,
-      fechaSimulada: simulated,
-      forceRegenerate: true,
-      stateFile: ctx.stateFile,
-      musicOverride: track.file,
-    });
-    if (!freshMeta) throw new Error('No se generó el video.');
-    ctx.state = readState(ctx.stateFile);
-    const fresh = ctx.state.days?.[dateStr]?.videos?.[String(INDEX)];
-    if (!fresh) throw new Error('No se encontró el video regenerado en el estado.');
-    delete fresh.edit;
-    ctx.save();
-    await sendApproval(ctx, freshMeta);
+    const { dispatchGenerar } = await import('./despacho.mjs');
+    await dispatchGenerar({ forzar: true, musica: track.file });
   } catch (err) {
-    const current = ctx.state.days?.[dateStr]?.videos?.[String(INDEX)];
-    if (current) {
-      current.status = VIDEO_STATUS.ERROR;
-      current.error = err.message;
-      ctx.save();
-    }
     log.error(`cambio de música falló: ${err.message}`);
-    await sendMessage(ctx.chatId, `No se pudo cambiar la música: ${err.message}\nEl video queda en ERROR; puedes rechazarlo.`);
+    await sendMessage(ctx.chatId, `No se pudo cambiar la música: ${err.message}`);
   }
 }
 
@@ -563,7 +483,7 @@ export async function estadoText(ctx) {
   for (const item of pending) {
     lines.push(`• ${item.dateStr} ${item.title}: ${item.pendientes.map((p) => `${p.network} (${p.reason})`).join(', ')}`);
   }
-  lines.push('', `Hora de publicación: ${publishTimeLabel(cfg)} en las 5 redes. Aprobación hasta las ${cfg.session.approval_deadline}.`);
+  lines.push('', `Al tocar ✅ Publicar se programa en las 5 redes (${publishDelayMinutes(cfg)} min después). Programar mañana usa ${publishTimeLabel(cfg)}.`);
   try {
     const { computeConsumo } = await import('./minutos.mjs');
     const consumo = await computeConsumo();
@@ -663,15 +583,10 @@ async function refreshStatuses(ctx) {
 }
 
 async function checkDeadline(ctx) {
-  const { cfg, now } = ctx;
-  const video = ctx.state.days?.[now.dateStr]?.videos?.[String(INDEX)];
-  if (!video || video.status !== VIDEO_STATUS.PENDIENTE_APROBACION) return;
-  if (now.minutes >= minutesOfTime(cfg.session.approval_deadline)) {
-    await passToPending(ctx, null, video, now.dateStr);
-  }
+  void ctx;
 }
 
-export async function runGenerar({ dryRun = false, fechaSimulada = null, forzar = false } = {}) {
+export async function runGenerar({ dryRun = false, fechaSimulada = null, forzar = false, musica = null } = {}) {
   const cfg = loadConfig();
   const stateFile = stateFileFor(fechaSimulada);
   const ctx = makeCtx({ cfg, stateFile, fechaSimulada, dryRun });
@@ -685,7 +600,6 @@ export async function runGenerar({ dryRun = false, fechaSimulada = null, forzar 
   if (!ctx.chatId && !dryRun) throw new Error('Falta TELEGRAM_CHAT_ID en los secretos.');
   log.info(`${stamp}: generar${dryRun ? ' [dry-run]' : ''} · ${spec.theme} / ${spec.pillar}`);
   if (!dryRun) {
-    await initOffset(ctx);
     await refreshStatuses(ctx);
   }
   const reserved = state.days?.[now.dateStr]?.reserved;
@@ -711,7 +625,7 @@ export async function runGenerar({ dryRun = false, fechaSimulada = null, forzar 
   if (forzar && !dryRun && existing?.approval?.messageId) {
     await clearKeys(ctx, [existing.approval.messageId, ...(existing.approval.reminderMessageIds ?? [])]);
   }
-  const meta = await runGenerate({ dryRun, fechaSimulada, stateFile, forceRegenerate: Boolean(forzar) });
+  const meta = await runGenerate({ dryRun, fechaSimulada, stateFile, forceRegenerate: Boolean(forzar), musicOverride: musica });
   if (!meta) {
     log.info('no se generó video.');
     return null;
@@ -736,7 +650,6 @@ export async function runGenerar({ dryRun = false, fechaSimulada = null, forzar 
 
 /** Lee Telegram (botones y comandos) y confirma por API el estado real de las redes. */
 export async function procesarTelegram(ctx, { refresh = true } = {}) {
-  await initOffset(ctx);
   if (refresh) await refreshStatuses(ctx);
   let updates = [];
   try {
@@ -764,12 +677,12 @@ export async function runAprobar({ dryRun = false, fechaSimulada = null, accion 
       callback_query: { id: 'sim', data: accion, from: { id: chat }, message: { chat: { id: chat }, message_id: null } },
     });
   }
-  await checkDeadline(ctx);
   if (!dryRun) {
     try {
       await sendDailyPendingSummary(ctx);
+      await remindPending(ctx);
     } catch (err) {
-      log.warn(`resumen diario de pendientes: ${err.message}`);
+      log.warn(`pendientes/recordatorios: ${err.message}`);
     }
   }
   ctx.save();

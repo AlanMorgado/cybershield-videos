@@ -1,5 +1,5 @@
 import { localToIso, minutesOfTime, weekdayName } from './dates.mjs';
-import { buildPendingItems, ensureRecord, isDayBusy } from './inventory.mjs';
+import { buildPendingItems, ensureRecord } from './inventory.mjs';
 import { planLine, reportLines } from './lines.mjs';
 import { createLogger } from './logger.mjs';
 import { PUBLISH_MODE, publishNetworks } from './publish.mjs';
@@ -35,10 +35,10 @@ function itemHead(item, cfg) {
 export function pendingCaption(item, cfg) {
   const lines = [itemHead(item, cfg), item.title];
   if (item.previousFormat) lines.push('Formato anterior (sin audio de marca)');
-  lines.push(`Hora de publicación: ${publishTimeLabel(cfg)} en las 5 redes.`);
+  lines.push(`📤 Publicar ahora lo programa en las 5 redes (unos ${Number(cfg.publish_delay_minutes ?? 10)} min después).`);
   lines.push('Pendiente en:');
   for (const p of item.pendientes) lines.push(`• ${p.network}: ${p.reason}`);
-  lines.push('', 'Publicar ahora reintenta solo las redes que faltan. Programar mañana lo pasa al siguiente día de publicación.');
+  lines.push('', `🗓 Programar mañana lo pasa al siguiente día de publicación a las ${publishTimeLabel(cfg)}. 🗑 Descartar lo quita de la lista.`);
   const text = lines.join('\n');
   return text.length > 1024 ? `${text.slice(0, 1023)}…` : text;
 }
@@ -156,9 +156,10 @@ async function publishPending(ctx, item, target) {
 }
 
 function pendingPublishedText(cfg, item, video, target, report, dryRun) {
+  const time = video.networks?.linkedin?.plannedTime ?? publishTimeLabel(cfg);
   const lines = [
     `Pendiente publicado: ${item.title}`,
-    `Programado para ${weekdayName(target.targetDate)} ${target.targetDate} a las ${publishTimeLabel(cfg)} (hora de ${cfg.timezone}).`,
+    `Programado en las 5 redes para ${weekdayName(target.targetDate)} ${target.targetDate} a las ${time} (hora de ${cfg.timezone}).`,
     ...NETWORKS.map((network) => planLine(network, video.networks?.[network])),
   ];
   if (!target.sameDay) lines.push('', 'Ese día ya no se generará un video nuevo.');
@@ -206,13 +207,7 @@ export async function handlePendingAction(ctx, cb, parts) {
     await answerCallback(cb.id, 'Boton no reconocido.');
     return;
   }
-  const target =
-    action === 'now'
-      ? planPendingNow(cfg, {
-          now: ctx.now,
-          todayBusy: item.dateStr === ctx.now.dateStr ? false : isDayBusy(ctx.state, ctx.now.dateStr),
-        })
-      : planPendingNext(cfg, ctx.now);
+  const target = action === 'now' ? planPendingNow(cfg, { now: ctx.now }) : planPendingNext(cfg, ctx.now);
   if (!target) {
     await answerCallback(cb.id, 'No hay día de publicación disponible.', { alert: true });
     return;

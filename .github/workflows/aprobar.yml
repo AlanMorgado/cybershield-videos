@@ -1,12 +1,16 @@
 name: Aprobar y publicar
 
-# Cada 10 minutos de 08:10 a 11:00 hora de Mexico (UTC-6), martes a sabado.
-# 08:10-11:00 CDMX = 14:10-17:00 UTC. Si no hay botones ni vencimientos, termina en segundos.
+# Sondeo de Telegram cada 15 minutos de 08:00 a 21:00 hora de Mexico (UTC-6), todos los dias.
+#   14:00-23:45 UTC = 08:00-17:45 CDMX
+#   00:00-02:45 UTC = 18:00-20:45 CDMX
+#   03:00 UTC       = 21:00 CDMX
+# Procesa botones (Publicar publica en las 5 redes a los pocos minutos), comandos (/pendientes, /estado)
+# y recordatorios de pendientes. Si no hay nada, termina en segundos.
 on:
   schedule:
-    - cron: '10,20,30,40,50 14 * * 2,3,4,5,6'
-    - cron: '*/10 15,16 * * 2,3,4,5,6'
-    - cron: '0 17 * * 2,3,4,5,6'
+    - cron: '*/15 14-23 * * *'
+    - cron: '*/15 0-2 * * *'
+    - cron: '0 3 * * *'
   workflow_dispatch:
     inputs:
       fecha_simulada:
@@ -24,7 +28,7 @@ on:
 
 permissions:
   contents: write
-  actions: read
+  actions: write
 
 concurrency:
   group: cybershield-estado
@@ -33,7 +37,7 @@ concurrency:
 jobs:
   aprobar:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 
@@ -43,53 +47,18 @@ jobs:
           node-version: 20
           cache: npm
 
-      - name: Python 3.12
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-          cache: pip
-
-      - name: Cache de voces Piper
-        uses: actions/cache@v4
-        with:
-          path: tools/piper/voices
-          key: piper-es-mx-v1
-
-      - name: Cache de la biblioteca de stock (solo si hay que regenerar)
-        uses: actions/cache@v4
-        with:
-          path: tools/stock-cache
-          key: stock-cache-aprobar-v1-${{ github.run_id }}
-          restore-keys: |
-            stock-cache-v1-
-
-      - name: Dependencias del sistema (solo si hay que regenerar)
-        run: |
-          set +e
-          sudo timeout 60 apt-get update -qq
-          PKGS=""
-          for p in ffmpeg libsndfile1 espeak-ng libasound2t64 libasound2 libatk1.0-0t64 libatk1.0-0 libatk-bridge2.0-0t64 libatk-bridge2.0-0 libcups2t64 libcups2 libgbm1 libgtk-3-0t64 libgtk-3-0 libnss3 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libpango-1.0-0 libcairo2; do
-            if apt-cache policy "$p" 2>/dev/null | grep -q 'Candidate: [^(]'; then PKGS="$PKGS $p"; fi
-          done
-          sudo timeout 120 apt-get install -y -qq --no-install-recommends $PKGS > /dev/null 2>&1 || true
-          exit 0
-
-      - name: Cache de node_modules (incluye el navegador de Remotion)
+      - name: Cache de node_modules
         id: node-modules
         uses: actions/cache@v4
         with:
           path: node_modules
-          key: node-modules-v1-${{ hashFiles('package-lock.json') }}
+          key: node-modules-aprobar-v1-${{ hashFiles('package-lock.json') }}
           restore-keys: |
             node-modules-v1-
 
-      - name: Dependencias Node y Python
+      - name: Dependencias Node
         run: |
           if [ "${{ steps.node-modules.outputs.cache-hit }}" != "true" ]; then npm ci --no-audit --no-fund; fi
-          pip install -q -r requirements.txt
-
-      - name: Voces Piper
-        run: node scripts/fetch-piper.mjs
 
       - name: Leer botones y publicar
         env:
@@ -98,8 +67,6 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GOOGLE_AI_STUDIO_API_KEY: ${{ secrets.GOOGLE_AI_STUDIO_API_KEY }}
-          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
-          COVERR_API_KEY: ${{ secrets.COVERR_API_KEY }}
           LLM_MODEL: ${{ secrets.LLM_MODEL }}
           STATE_BACKEND: git
         run: |

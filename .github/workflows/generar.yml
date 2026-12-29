@@ -19,6 +19,10 @@ on:
         description: 'true = regenerar aunque ya exista vista previa hoy'
         required: false
         default: 'false'
+      musica:
+        description: 'Opcional: archivo de pista del catalogo para forzar la musica'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -108,6 +112,7 @@ jobs:
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS+=(--dry-run); fi
           if [ "${{ inputs.forzar }}" = "true" ]; then ARGS+=(--forzar); fi
           if [ -n "${{ inputs.fecha_simulada }}" ]; then ARGS+=(--fecha-simulada "${{ inputs.fecha_simulada }}"); fi
+          if [ -n "${{ inputs.musica }}" ]; then ARGS+=(--musica "${{ inputs.musica }}"); fi
           node src/cli.mjs generar "${ARGS[@]}"
 
       - name: Guardar video como artefacto (3 dias)
