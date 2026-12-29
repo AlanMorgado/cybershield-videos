@@ -27,11 +27,11 @@ export function cameraTransform(camera: CameraMove, p: number, seed = 1): { tran
     }
     case 'whip_pan': {
       const e = easeInOut(p);
-      return { transform: `translateX(${(15 - 30 * e).toFixed(2)}%) scale(1.16)`, blur: Math.sin(Math.PI * p) * 7, opacity: 1 };
+      return { transform: `translateX(${(10 - 20 * e).toFixed(2)}%) scale(1.13)`, blur: Math.sin(Math.PI * p) * 4, opacity: 1 };
     }
     case 'push_through': {
-      const s = 1 + 1.15 * Math.pow(p, 3.1);
-      return { transform: `scale(${s.toFixed(3)})`, blur: 0, opacity: p > 0.92 ? 1 - ((p - 0.92) / 0.08) * 0.75 : 1 };
+      const s = 1 + 0.8 * Math.pow(p, 3.1);
+      return { transform: `scale(${s.toFixed(3)})`, blur: 0, opacity: p > 0.92 ? 1 - ((p - 0.92) / 0.08) * 0.6 : 1 };
     }
     case 'rack_focus': {
       const focus = easeOutExpo(Math.min(1, p * 1.7));
@@ -44,42 +44,41 @@ export function cameraTransform(camera: CameraMove, p: number, seed = 1): { tran
     case 'shake':
     default: {
       const decay = Math.exp(-p * 7);
-      const dx = Math.sin((p * 40 + seed) * 6.28) * 10 * decay + Math.sin(p * 12) * 2;
-      const dy = Math.cos((p * 37 + seed) * 6.28) * 8 * decay + Math.cos(p * 9) * 1.5;
-      const rot = Math.sin((p * 33 + seed) * 6.28) * 0.9 * decay;
+      const dx = Math.sin((p * 40 + seed) * 6.28) * 6 * decay + Math.sin(p * 12) * 1.4;
+      const dy = Math.cos((p * 37 + seed) * 6.28) * 5 * decay + Math.cos(p * 9) * 1;
+      const rot = Math.sin((p * 33 + seed) * 6.28) * 0.5 * decay;
       return { transform: `translate(${dx.toFixed(2)}px, ${dy.toFixed(2)}px) rotate(${rot.toFixed(2)}deg) scale(${(1.06 + 0.05 * p).toFixed(3)})`, blur: 0, opacity: 1 };
     }
   }
 }
 
-/** Capa de lente: luz volumetrica, bloom, destello anamorfico, aberracion cromatica, vinneta y bucles pre-renderizados. */
+/** Capa de lente sobria: una luz suave, destello fino, vinneta profunda, grano de cine y destello tenue. */
 export const LensLayer: FC<{ color: string; p: number; seed?: number; loops?: { grano: string; destello: string } | null }> = ({ color, p, seed = 1, loops }) => {
-  const flareX = 50 + Math.sin((p + seed * 0.13) * 6.28) * 8;
+  const flareX = 50 + Math.sin((p + seed * 0.13) * 6.28) * 6;
   return (
     <>
-      <AbsoluteFill style={{ background: `radial-gradient(58% 38% at ${flareX - 20}% 20%, ${rgba(color, 0.2)} 0%, transparent 64%)`, mixBlendMode: 'screen' }} />
-      <AbsoluteFill style={{ background: `linear-gradient(180deg, ${rgba(color, 0.07)} 0%, transparent 30%, rgba(0,0,0,0.24) 70%, ${rgba(color, 0.06)} 100%)`, mixBlendMode: 'soft-light' }} />
+      <AbsoluteFill style={{ background: `radial-gradient(60% 40% at ${flareX}% 14%, ${rgba(color, 0.10)} 0%, transparent 64%)`, mixBlendMode: 'screen' }} />
       <div
         style={{
           position: 'absolute',
-          top: `${36 + Math.sin(p * 6.28) * 2}%`,
-          left: `${flareX - 46}%`,
-          width: '92%',
-          height: 3,
-          background: `linear-gradient(90deg, transparent 0%, ${rgba(color, 0.45)} 44%, rgba(255,255,255,0.6) 50%, ${rgba(color, 0.45)} 56%, transparent 100%)`,
-          boxShadow: `0 0 26px ${rgba(color, 0.42)}`,
-          opacity: 0.48,
-          transform: `translateX(${(p - 0.5) * 26}px)`,
+          top: `${31 + Math.sin(p * 6.28) * 1.5}%`,
+          left: `${flareX - 34}%`,
+          width: '68%',
+          height: 2,
+          background: `linear-gradient(90deg, transparent 0%, ${rgba(color, 0.28)} 44%, rgba(255,255,255,0.45) 50%, ${rgba(color, 0.28)} 56%, transparent 100%)`,
+          opacity: 0.2,
+          transform: `translateX(${(p - 0.5) * 16}px)`,
         }}
       />
-      <AbsoluteFill style={{ boxShadow: 'inset 7px 0 14px -7px rgba(255,40,70,0.3), inset -7px 0 14px -7px rgba(0,190,255,0.3)' }} />
-      <AbsoluteFill style={{ background: 'radial-gradient(ellipse at 50% 46%, transparent 48%, rgba(0,0,0,0.62) 100%)' }} />
+      <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(0,0,0,0.06) 0%, rgba(0,0,0,0) 26%, rgba(0,0,0,0.26) 70%, rgba(0,0,0,0.58) 100%)' }} />
+      <AbsoluteFill style={{ boxShadow: 'inset 6px 0 12px -6px rgba(255,60,80,0.10), inset -6px 0 12px -6px rgba(0,170,255,0.10)' }} />
+      <AbsoluteFill style={{ background: 'radial-gradient(ellipse at 50% 46%, transparent 50%, rgba(0,0,0,0.72) 100%)' }} />
       {loops?.destello ? (
         <Loop durationInFrames={120}>
           <OffthreadVideo
             src={staticFile(loops.destello)}
             muted
-            style={{ position: 'absolute', inset: 0, width: W, height: H, objectFit: 'cover', mixBlendMode: 'screen', opacity: 0.5 }}
+            style={{ position: 'absolute', inset: 0, width: W, height: H, objectFit: 'cover', mixBlendMode: 'screen', opacity: 0.14 }}
           />
         </Loop>
       ) : null}
@@ -88,7 +87,7 @@ export const LensLayer: FC<{ color: string; p: number; seed?: number; loops?: { 
           <OffthreadVideo
             src={staticFile(loops.grano)}
             muted
-            style={{ position: 'absolute', inset: 0, width: W, height: H, objectFit: 'cover', mixBlendMode: 'overlay', opacity: 0.5 }}
+            style={{ position: 'absolute', inset: 0, width: W, height: H, objectFit: 'cover', mixBlendMode: 'overlay', opacity: 0.2 }}
           />
         </Loop>
       ) : null}

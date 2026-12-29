@@ -6,8 +6,9 @@ Genera un video vertical de ciberseguridad B2B (CyberShield TI) por día según 
 
 ## Uso diario desde el celular
 
-1. **08:00 (hora de México)**: llega a Telegram el video con botones **Aprobar / Rechazar / Regenerar**, la hoja de fotogramas y el storyboard. Recordatorios cada 10 min (máx. 4).
-2. **Toca Aprobar**: en ≤5 min se sube a Buffer (borrador o programado según `publish_mode`) y a Zernio; te llega el resumen por red. Si el horario de una red ya pasó, se recorre al siguiente múltiplo de 30 min; pasadas las 20:00 esa red queda OMITIDA y te avisa.
+1. **08:00 (hora de México)**: llega a Telegram la **vista previa** con botones **✅ Publicar / ✏️ Editar / 🔄 Regenerar / 🗑 Rechazar**, la hoja de fotogramas y el storyboard. Recordatorios cada 10 min (máx. 4).
+2. **✏️ Editar** abre opciones sin salir de Telegram: **Título** (3 opciones del LLM), **Descripción** (3 juegos para todas las redes), **Música** (cambia la pista y regenera) y **Volver**.
+3. **Toca ✅ Publicar**: en ≤5 min se sube a Buffer (borrador o programado según `publish_mode`) y a Zernio; te llega el resumen por red. Si el horario de una red ya pasó, se recorre al siguiente múltiplo de 30 min; pasadas las 20:00 esa red queda OMITIDA y te avisa. (Fuera de 08:05–09:35 ejecuta `Aprobar y publicar` a mano desde la app.)
 3. **09:30**: si no aprobaste, el video queda OMITIDO y te llega el aviso.
 4. **Vigilante**: cada 30 min (10:00–21:00) revisa Buffer y Zernio; si algo no se publicó o falló te avisa por Telegram con el enlace al panel, hasta 8 veces por post.
 5. **Domingo**: llega el resumen del consumo mensual de minutos de GitHub Actions.

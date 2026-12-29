@@ -86,6 +86,16 @@ export function clearKeyboard(chatId, messageId) {
   return call('editMessageReplyMarkup', { body: { chat_id: chatId, message_id: messageId, reply_markup: { inline_keyboard: [] } } });
 }
 
+export function editKeyboard(chatId, messageId, keyboard) {
+  return call('editMessageReplyMarkup', { body: { chat_id: chatId, message_id: messageId, reply_markup: keyboard } });
+}
+
+export function editCaption(chatId, messageId, caption, keyboard = null) {
+  const body = { chat_id: chatId, message_id: messageId, caption: String(caption).slice(0, 1024) };
+  if (keyboard) body.reply_markup = keyboard;
+  return call('editMessageCaption', { body });
+}
+
 /** Descarga un archivo de Telegram por file_id (limite de la Bot API: 20 MB). */
 export async function downloadFile(fileId, destPath) {
   const info = await call('getFile', { body: { file_id: fileId } });

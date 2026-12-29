@@ -261,7 +261,7 @@ function ensureMaxSize({ cfg, filePath, log }) {
   }
 }
 
-export async function runGenerate({ dryRun = false, fechaSimulada = null, forceRegenerate = false, stateFile = null } = {}) {
+export async function runGenerate({ dryRun = false, fechaSimulada = null, forceRegenerate = false, stateFile = null, musicOverride = null } = {}) {
   const cfg = loadConfig();
   const now = resolveNow(cfg, fechaSimulada);
   const state = readState(stateFile);
@@ -317,11 +317,17 @@ export async function runGenerate({ dryRun = false, fechaSimulada = null, forceR
   }
 
   const catalog = loadCatalog(cfg);
-  const { track: music, note: musicNote } = pickTrack(catalog, {
-    mood: spec.mood,
-    lastUsed: state.musicLastUsed,
-    noRepeat: cfg.audio.no_repeat_last,
-  });
+  let music = musicOverride ? catalog.tracks.find((t) => t.file === musicOverride) ?? null : null;
+  let musicNote = music ? 'pista elegida por edicion' : null;
+  if (!music) {
+    const picked = pickTrack(catalog, {
+      mood: spec.mood,
+      lastUsed: state.musicLastUsed,
+      noRepeat: cfg.audio.no_repeat_last,
+    });
+    music = picked.track;
+    musicNote = picked.note;
+  }
   if (musicNote) log.warn(`audio: ${musicNote}`);
   log.info(`audio: pista ${music.file} (${music.mood}, ${music.bpm} bpm, ${music.outOfRange ? 'fuera de rango' : 'en rango'})`);
 

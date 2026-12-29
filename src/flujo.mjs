@@ -3,6 +3,8 @@ import path from 'node:path';
 import { abs, loadConfig } from './config.mjs';
 import { resolveDay } from './calendar.mjs';
 import { dateInTz, dayKeyOfDateStr, minutesOfTime, resolveNow, timeOfMinutes, weekdayName } from './dates.mjs';
+import { loadCatalog, pickTrack } from './audio/catalog.mjs';
+import { suggestDescriptions, suggestTitles } from './edit.mjs';
 import { buildInventory, ensureRecord, formatCreatedAt, isDayBusy } from './inventory.mjs';
 import { createLogger } from './logger.mjs';
 import { isCloud } from './osutil.mjs';
@@ -15,6 +17,8 @@ import {
   answerCallback,
   clearKeyboard,
   downloadFile,
+  editCaption,
+  editKeyboard,
   getUpdates,
   inlineKeyboard,
   ownerChatId,
@@ -61,11 +65,35 @@ function stateFileFor(fechaSimulada) {
 function kbApproval(dateStr) {
   return inlineKeyboard([
     [
-      { text: 'Aprobar', data: `ok|${dateStr}` },
-      { text: 'Rechazar', data: `no|${dateStr}` },
+      { text: '✅ Publicar', data: `ok|${dateStr}` },
+      { text: '✏️ Editar', data: `ed|${dateStr}` },
     ],
-    [{ text: 'Regenerar', data: `rg|${dateStr}` }],
+    [
+      { text: '🔄 Regenerar', data: `rg|${dateStr}` },
+      { text: '🗑 Rechazar', data: `no|${dateStr}` },
+    ],
   ]);
+}
+
+function kbEdit(dateStr) {
+  return inlineKeyboard([
+    [
+      { text: 'Título', data: `et|${dateStr}` },
+      { text: 'Descripción', data: `es|${dateStr}` },
+    ],
+    [
+      { text: 'Música', data: `em|${dateStr}` },
+      { text: 'Regenerar video', data: `rg|${dateStr}` },
+    ],
+    [{ text: 'Volver', data: `eb|${dateStr}` }],
+  ]);
+}
+
+function kbChoices(dateStr, prefix, count) {
+  const rows = [];
+  for (let i = 0; i < count; i += 1) rows.push([{ text: `Opción ${i + 1}`, data: `${prefix}|${i}|${dateStr}` }]);
+  rows.push([{ text: 'Volver', data: `eb|${dateStr}` }]);
+  return inlineKeyboard(rows);
 }
 
 function kbPending(dateStr, index) {
@@ -79,7 +107,7 @@ function kbPending(dateStr, index) {
 }
 
 function approvalCaption(meta) {
-  const head = `${meta.weekdayLabel} ${meta.date} · ${meta.series} / ${meta.pillar}`;
+  const head = `Vista previa · ${meta.weekdayLabel} ${meta.date} · ${meta.series} / ${meta.pillar}`;
   const caption = [head, '', meta.youtubeTitle, '', meta.descriptions?.linkedin ?? meta.hook].join('\n');
   return caption.length > 1024 ? `${caption.slice(0, 1023)}…` : caption;
 }
@@ -572,6 +600,169 @@ async function onPendingAction(ctx, cb, parts) {
   await sendMessage(ctx.chatId, pendingPublishedText(cfg, video, targetDate, report, ctx.dryRun, sameDay));
 }
 
+function approvalVideo(ctx, dateStr) {
+  if (dateStr !== ctx.now.dateStr) return { error: 'Ese boton es de otro dia.' };
+  const video = ctx.state.days?.[dateStr]?.videos?.[String(INDEX)];
+  if (!video || video.status !== VIDEO_STATUS.PENDIENTE_APROBACION) return { error: 'Este video ya no esta pendiente.' };
+  return { video };
+}
+
+async function openEditMenu(ctx, cb, dateStr) {
+  const { video, error } = approvalVideo(ctx, dateStr);
+  if (error) {
+    await answerCallback(cb.id, error);
+    return;
+  }
+  await answerCallback(cb.id, 'Editar vista previa');
+  const menu = await sendMessage(ctx.chatId, '¿Qué quieres editar de la vista previa?', { keyboard: kbEdit(dateStr) });
+  if (!video.edit) video.edit = {};
+  video.edit.menuMessageId = menu.message_id;
+  save(ctx);
+}
+
+async function backToApproval(ctx, cb, dateStr) {
+  const { video, error } = approvalVideo(ctx, dateStr);
+  if (error) {
+    await answerCallback(cb.id, error);
+    return;
+  }
+  await answerCallback(cb.id, 'Volver');
+  await clearKeys(ctx, [video.edit?.menuMessageId, video.edit?.optionsMessageId]);
+  if (video.approval?.messageId) {
+    try {
+      await editKeyboard(ctx.chatId, video.approval.messageId, kbApproval(dateStr));
+    } catch (err) {
+      log.warn(`no se pudo restaurar los botones: ${err.message}`);
+    }
+  }
+}
+
+async function editTitleOptions(ctx, cb, dateStr) {
+  const { video, error } = approvalVideo(ctx, dateStr);
+  if (error) {
+    await answerCallback(cb.id, error);
+    return;
+  }
+  await answerCallback(cb.id, 'Generando titulos...');
+  const options = await suggestTitles(ctx.cfg, metadataOfVideo(video));
+  if (!video.edit) video.edit = {};
+  video.edit.titleOptions = options;
+  save(ctx);
+  const text = ['Elige un título:', ...options.map((t, i) => `${i + 1}. ${t}`)].join('\n');
+  const sent = await sendMessage(ctx.chatId, text, { keyboard: kbChoices(dateStr, 'ct', options.length) });
+  video.edit.optionsMessageId = sent.message_id;
+  save(ctx);
+}
+
+async function editDescriptionOptions(ctx, cb, dateStr) {
+  const { video, error } = approvalVideo(ctx, dateStr);
+  if (error) {
+    await answerCallback(cb.id, error);
+    return;
+  }
+  await answerCallback(cb.id, 'Generando descripciones...');
+  const options = await suggestDescriptions(ctx.cfg, metadataOfVideo(video));
+  if (!video.edit) video.edit = {};
+  video.edit.descriptionOptions = options;
+  save(ctx);
+  const text = ['Elige una descripción (se aplica a todas las redes):', ...options.map((o, i) => `${i + 1}. ${o.linkedin}`)].join('\n\n');
+  const sent = await sendMessage(ctx.chatId, text.slice(0, 4000), { keyboard: kbChoices(dateStr, 'cs', options.length) });
+  video.edit.optionsMessageId = sent.message_id;
+  save(ctx);
+}
+
+async function applyEdit(ctx, cb, parts) {
+  const dateStr = parts[2];
+  const { video, error } = approvalVideo(ctx, dateStr);
+  if (error) {
+    await answerCallback(cb.id, error);
+    return;
+  }
+  const meta = metadataOfVideo(video);
+  if (!meta) {
+    await answerCallback(cb.id, 'No hay metadata para editar.');
+    return;
+  }
+  const prefix = parts[0];
+  const optionIndex = Number(parts[1]);
+  if (prefix === 'ct') {
+    const title = video.edit?.titleOptions?.[optionIndex];
+    if (!title) {
+      await answerCallback(cb.id, 'Opcion no disponible; genera titulos otra vez.');
+      return;
+    }
+    meta.title = title;
+    meta.youtubeTitle = title;
+    video.title = title;
+    video.meta = meta;
+    save(ctx);
+    await answerCallback(cb.id, 'Titulo actualizado');
+  } else {
+    const option = video.edit?.descriptionOptions?.[optionIndex];
+    if (!option) {
+      await answerCallback(cb.id, 'Opcion no disponible; genera descripciones otra vez.');
+      return;
+    }
+    meta.descriptions = { ...(meta.descriptions ?? {}), ...option };
+    video.meta = meta;
+    save(ctx);
+    await answerCallback(cb.id, 'Descripcion actualizada');
+  }
+  await clearKeys(ctx, [video.edit?.menuMessageId, video.edit?.optionsMessageId]);
+  if (video.approval?.messageId) {
+    try {
+      await editCaption(ctx.chatId, video.approval.messageId, approvalCaption(meta), kbApproval(dateStr));
+    } catch (err) {
+      log.warn(`no se pudo actualizar el caption: ${err.message}`);
+    }
+  }
+  const confirmation = prefix === 'ct' ? `Título actualizado:\n${meta.title}` : `Descripción actualizada para todas las redes.\n\n${meta.descriptions?.linkedin ?? ''}`;
+  await sendMessage(ctx.chatId, confirmation.slice(0, 4000));
+}
+
+async function changeMusic(ctx, cb, dateStr) {
+  const { video, error } = approvalVideo(ctx, dateStr);
+  if (error) {
+    await answerCallback(cb.id, error);
+    return;
+  }
+  const { cfg } = ctx;
+  const meta = metadataOfVideo(video) ?? {};
+  const catalog = loadCatalog(cfg);
+  const mood = cfg.series?.[video.seriesId]?.mood ?? meta.audio?.music?.mood ?? null;
+  const currentFile = meta.audio?.music?.file ? String(meta.audio.music.file).split('/').pop() : video.music ?? null;
+  const used = [...(ctx.state.musicLastUsed ?? []), ...(currentFile ? [currentFile] : [])];
+  const { track } = pickTrack(catalog, { mood, lastUsed: used, noRepeat: Math.max(6, used.length) });
+  if (!track) {
+    await answerCallback(cb.id, 'No hay otra pista disponible.', { alert: true });
+    return;
+  }
+  await answerCallback(cb.id, `Musica: ${track.title ?? track.file}`);
+  await clearKeys(ctx, [video.approval?.messageId, ...(video.approval?.reminderMessageIds ?? []), video.edit?.menuMessageId, video.edit?.optionsMessageId]);
+  log.info(`cambio de musica solicitado: ${track.file}`);
+  await sendMessage(ctx.chatId, `Cambiando la música a "${track.title ?? track.file}" y regenerando la vista previa (unos minutos)...`);
+  try {
+    const { runGenerate } = await import('./generate.mjs');
+    const freshMeta = await runGenerate({ dryRun: ctx.dryRun, fechaSimulada: null, forceRegenerate: true, stateFile: ctx.stateFile, musicOverride: track.file });
+    if (!freshMeta) throw new Error('No se genero el video.');
+    ctx.state = readState(ctx.stateFile);
+    const fresh = ctx.state.days?.[dateStr]?.videos?.[String(INDEX)];
+    if (!fresh) throw new Error('No se encontro el video regenerado en el estado.');
+    delete fresh.edit;
+    save(ctx);
+    await sendApproval(ctx, freshMeta);
+  } catch (err) {
+    const current = ctx.state.days?.[dateStr]?.videos?.[String(INDEX)];
+    if (current) {
+      current.status = VIDEO_STATUS.ERROR;
+      current.error = err.message;
+      save(ctx);
+    }
+    log.error(`cambio de musica fallo: ${err.message}`);
+    await sendMessage(ctx.chatId, `No se pudo cambiar la música: ${err.message}\nEl video queda en ERROR; puedes rechazarlo.`);
+  }
+}
+
 async function handleUpdate(ctx, update) {
   const cb = update.callback_query;
   if (!cb) return;
@@ -587,6 +778,12 @@ async function handleUpdate(ctx, update) {
   if (action === 'no') return rejectToday(ctx, cb, arg);
   if (action === 'rg') return regenerateToday(ctx, cb, arg);
   if (action === 'pd') return onPendingAction(ctx, cb, parts);
+  if (action === 'ed') return openEditMenu(ctx, cb, arg);
+  if (action === 'et') return editTitleOptions(ctx, cb, arg);
+  if (action === 'es') return editDescriptionOptions(ctx, cb, arg);
+  if (action === 'em') return changeMusic(ctx, cb, arg);
+  if (action === 'eb') return backToApproval(ctx, cb, arg);
+  if (action === 'ct' || action === 'cs') return applyEdit(ctx, cb, parts);
   if (action === 'vl') {
     await answerCallback(cb.id, 'Ese boton de voz ya expiro; corre voice-lab otra vez.');
     return;
@@ -714,7 +911,10 @@ export async function runGenerar({ dryRun = false, fechaSimulada = null, forzar 
   }
   const started = Date.now();
   const { runGenerate } = await import('./generate.mjs');
-  const meta = await runGenerate({ dryRun, fechaSimulada, stateFile });
+  if (forzar && !dryRun && existing?.approval?.messageId) {
+    await clearKeys(ctx, [existing.approval.messageId, ...(existing.approval.reminderMessageIds ?? [])]);
+  }
+  const meta = await runGenerate({ dryRun, fechaSimulada, stateFile, forceRegenerate: Boolean(forzar) });
   if (!meta) {
     log.info('no se genero video.');
     return null;

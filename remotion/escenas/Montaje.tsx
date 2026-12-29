@@ -53,12 +53,12 @@ const ShotView: FC<{ shot: MontajeShot; index: number; loops: MontajeProps['loop
   let scale = 1;
   let blur = 0;
   if (transition === 'whip') {
-    tx = (1 - enter) * 12;
-    blur = (1 - enter) * 6;
+    tx = (1 - enter) * 6;
+    blur = (1 - enter) * 3;
   } else if (transition === 'zoom') {
-    scale = 1.16 - 0.16 * enter;
+    scale = 1.10 - 0.10 * enter;
   } else if (transition === 'push') {
-    scale = 1.28 - 0.28 * enter;
+    scale = 1.16 - 0.16 * enter;
   }
   const col = toneColor(shot.mode, index);
   const sceneCtx = { logoSrc: ctx.logoSrc, brandName: ctx.brandName, cta: ctx.cta, tagline: ctx.tagline, site: ctx.site, accent: ctx.accent, accentAlt: ctx.accentAlt };
@@ -70,8 +70,8 @@ const ShotView: FC<{ shot: MontajeShot; index: number; loops: MontajeProps['loop
           <Scene p={p} mode={shot.mode} params={shot.params} ctx={sceneCtx} />
         </CinematicStage>
       </AbsoluteFill>
-      {transition === 'flash' && enter < 1 ? <AbsoluteFill style={{ backgroundColor: rgba(col, 0.36 * (1 - enter)) }} /> : null}
-      {!loops ? <AbsoluteFill style={{ backgroundImage: `url(${GRAIN_URI})`, backgroundSize: '256px 256px', mixBlendMode: 'overlay', opacity: 0.16 }} /> : null}
+      {transition === 'flash' && enter < 1 ? <AbsoluteFill style={{ backgroundColor: rgba(col, 0.12 * (1 - enter)) }} /> : null}
+      {!loops ? <AbsoluteFill style={{ backgroundImage: `url(${GRAIN_URI})`, backgroundSize: '256px 256px', mixBlendMode: 'overlay', opacity: 0.1 }} /> : null}
     </AbsoluteFill>
   );
 };
@@ -87,11 +87,11 @@ const Subtitulos: FC<{ words: MontajeProps['words']; closingStart: number; accen
   const appear = seg(t, group.start - 0.08, group.start + 0.04);
   return (
     <div style={{ position: 'absolute', left: SAFE.left, right: SAFE.right, bottom: SAFE.bottom, display: 'flex', justifyContent: 'center' }}>
-      <div style={{ maxWidth: '100%', boxSizing: 'border-box', padding: '14px 22px 16px', borderRadius: 22, background: 'rgba(0,8,13,0.78)', border: `1.5px solid ${rgba(accent, 0.28)}`, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '4px 10px', opacity: appear, transform: `translateY(${(1 - appear) * 10}px)` }}>
+      <div style={{ maxWidth: '100%', boxSizing: 'border-box', padding: '10px 16px 12px', borderRadius: 16, background: 'rgba(2,6,10,0.52)', display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '4px 8px', opacity: appear, transform: `translateY(${(1 - appear) * 8}px)` }}>
         {group.words.map((word, i) => {
           const active = t >= word.start - 0.04 && t <= word.end + 0.06;
           return (
-            <span key={i} style={{ fontFamily: FONT_SANS, fontWeight: 800, fontSize: 54, lineHeight: 1.08, letterSpacing: -1, padding: active ? '2px 14px 4px' : '2px 4px 4px', borderRadius: 12, background: active ? accent : 'transparent', color: active ? '#00131A' : C.text, textShadow: active ? 'none' : '0 4px 16px rgba(0,0,0,0.65)' }}>
+            <span key={i} style={{ fontFamily: FONT_SANS, fontWeight: 800, fontSize: 46, lineHeight: 1.1, letterSpacing: -0.8, padding: active ? '1px 10px 3px' : '1px 3px 3px', borderRadius: 8, background: active ? accent : 'transparent', color: active ? '#04141A' : C.text, textShadow: active ? 'none' : '0 3px 14px rgba(0,0,0,0.7)' }}>
               {word.text.replace(/[.,;:]+$/, '')}
             </span>
           );
@@ -101,17 +101,14 @@ const Subtitulos: FC<{ words: MontajeProps['words']; closingStart: number; accen
   );
 };
 
-/** Apertura glitch comun a todos los videos (0.4 s) para que se reconozcan. */
+/** Apertura sobria y comun a todos los videos (0.26 s): un barrido de luz. */
 const GlitchIntro: FC<{ t: number; color: string }> = ({ t, color }) => {
-  if (t > 0.42) return null;
-  const k = 1 - t / 0.42;
+  if (t > 0.26) return null;
+  const k = 1 - t / 0.26;
   return (
     <AbsoluteFill style={{ pointerEvents: 'none' }}>
-      <AbsoluteFill style={{ backgroundColor: `rgba(255,255,255,${0.22 * k})` }} />
-      {[0, 1, 2, 3].map((i) => (
-        <div key={i} style={{ position: 'absolute', left: 0, right: 0, top: 240 + i * 380 + (i % 2 ? 26 : -18) * k, height: 22 + i * 8, background: i % 2 ? rgba(C.red, 0.55 * k) : rgba(color, 0.5 * k), transform: `translateX(${(i % 2 ? -1 : 1) * 70 * k}px)`, opacity: 0.8 }} />
-      ))}
-      <AbsoluteFill style={{ boxShadow: `inset 14px 0 22px -14px ${rgba(C.red, 0.7 * k)}, inset -14px 0 22px -14px ${rgba(C.cyan, 0.7 * k)}` }} />
+      <AbsoluteFill style={{ backgroundColor: `rgba(255,255,255,${0.06 * k})` }} />
+      <div style={{ position: 'absolute', top: '41%', left: 0, right: 0, height: 2, background: `linear-gradient(90deg, transparent 0%, ${rgba(color, 0.35 * k)} 42%, rgba(255,255,255,${0.4 * k}) 50%, ${rgba(color, 0.35 * k)} 58%, transparent 100%)` }} />
     </AbsoluteFill>
   );
 };
@@ -138,28 +135,31 @@ export const Montaje: FC<MontajeProps> = (props) => {
 
       <GlitchIntro t={t} color={props.accent} />
 
-      {/* Velo superior: asegura contraste del texto sobre cualquier escena. */}
+      {/* Velos de cine: arriba para el titular, abajo para subtitulos. */}
       {!hookOn && t < props.closingStart ? (
-        <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.62) 12%, rgba(0,0,0,0.32) 26%, rgba(0,0,0,0) 42%)' }} />
+        <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.34) 13%, rgba(0,0,0,0.10) 26%, rgba(0,0,0,0) 40%)' }} />
+      ) : null}
+      {t < props.closingStart ? (
+        <AbsoluteFill style={{ background: 'linear-gradient(0deg, rgba(0,0,0,0.52) 0%, rgba(0,0,0,0.16) 16%, rgba(0,0,0,0) 30%)' }} />
       ) : null}
 
-      <div style={{ position: 'absolute', top: SAFE.top, left: SAFE.left, right: SAFE.right, display: 'flex', alignItems: 'center', justifyContent: 'space-between', opacity: seg(t, 0.35, 0.7) }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-          <Img src={staticFile(props.logoSrc)} style={{ height: 50, width: 'auto', objectFit: 'contain' }} />
-          <span style={{ fontFamily: FONT_SANS, fontWeight: 800, fontSize: 30, color: C.text, letterSpacing: -0.5 }}>{props.brandName}</span>
+      <div style={{ position: 'absolute', top: SAFE.top, left: SAFE.left, right: SAFE.right, display: 'flex', alignItems: 'center', justifyContent: 'space-between', opacity: hookOn ? 0 : seg(t, 0.45, 0.85) }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <Img src={staticFile(props.logoSrc)} style={{ height: 40, width: 'auto', objectFit: 'contain' }} />
+          <span style={{ fontFamily: FONT_SANS, fontWeight: 800, fontSize: 24, color: rgba(C.text, 0.92), letterSpacing: 0 }}>{props.brandName}</span>
         </div>
-        <span style={{ fontFamily: FONT_MONO, fontSize: 21, letterSpacing: 3, color: props.accent, textTransform: 'uppercase' }}>{props.theme}</span>
+        <span style={{ fontFamily: FONT_MONO, fontSize: 18, letterSpacing: 2.6, color: rgba(props.accent, 0.85), textTransform: 'uppercase' }}>{props.theme}</span>
       </div>
 
       {hookOn ? (
         <>
-          <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.5) 34%, transparent 62%)', opacity: hookOut }} />
-          <div style={{ position: 'absolute', top: SAFE.top + 74, left: SAFE.left, right: SAFE.right, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '8px 16px', opacity: hookOut }}>
+          <AbsoluteFill style={{ background: 'radial-gradient(90% 55% at 50% 38%, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.18) 55%, transparent 78%)', opacity: hookOut }} />
+          <div style={{ position: 'absolute', top: 600, left: SAFE.left, right: SAFE.right, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '4px 18px', opacity: hookOut }}>
             {hookWords.map((word, i) => {
               const a = easeOut(seg(t, i * 0.07, i * 0.07 + 0.24));
               const last = i === hookWords.length - 1;
               return (
-                <span key={i} style={{ fontFamily: FONT_SANS, fontWeight: 900, fontSize: 90, lineHeight: 1.02, letterSpacing: -3, color: last ? props.accent : C.text, textShadow: '0 8px 30px rgba(0,0,0,0.85)', opacity: a, transform: `translateY(${(1 - a) * 26}px) scale(${0.94 + 0.06 * a})`, display: 'inline-block' }}>
+                <span key={i} style={{ fontFamily: FONT_SANS, fontWeight: 900, fontSize: 104, lineHeight: 0.98, letterSpacing: -4, color: last ? props.accent : C.text, textShadow: '0 10px 40px rgba(0,0,0,0.8)', opacity: a, transform: `translateY(${(1 - a) * 24}px) scale(${0.95 + 0.05 * a})`, display: 'inline-block' }}>
                   {word}
                 </span>
               );
@@ -169,8 +169,9 @@ export const Montaje: FC<MontajeProps> = (props) => {
       ) : null}
 
       {shotText ? (
-        <div style={{ position: 'absolute', top: SAFE.top + 74, left: SAFE.left, right: SAFE.right, display: 'flex', justifyContent: 'center', opacity: seg(t, active.start + 0.05, active.start + 0.25) }}>
-          <div style={{ padding: '12px 26px 14px', borderRadius: 18, background: 'rgba(0,6,9,0.86)', border: `1.5px solid ${rgba(props.accent, 0.35)}`, fontFamily: FONT_SANS, fontWeight: 800, fontSize: 54, lineHeight: 1.08, letterSpacing: -1.5, color: C.text, textAlign: 'center', maxWidth: 900 }}>
+        <div style={{ position: 'absolute', top: SAFE.top + 96, left: SAFE.left, right: SAFE.right, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18, opacity: seg(t, active.start + 0.06, active.start + 0.28) }}>
+          <div style={{ width: 64, height: 4, borderRadius: 2, background: props.accent, opacity: 0.85 }} />
+          <div style={{ fontFamily: FONT_SANS, fontWeight: 900, fontSize: 62, lineHeight: 1.02, letterSpacing: -2, color: C.text, textAlign: 'center', maxWidth: 860, textShadow: '0 6px 30px rgba(0,0,0,0.8)' }}>
             {shotText}
           </div>
         </div>
@@ -179,9 +180,9 @@ export const Montaje: FC<MontajeProps> = (props) => {
       <Subtitulos words={props.words} closingStart={props.closingStart} accent={props.accent} />
 
       {t >= props.closingStart + 0.2 ? (
-        <div style={{ position: 'absolute', left: SAFE.left, right: SAFE.right, top: 1290, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16, opacity: questionIn, transform: `translateY(${(1 - questionIn) * 16}px)` }}>
-          <span style={{ fontFamily: FONT_MONO, fontSize: 22, letterSpacing: 4, color: C.muted, textTransform: 'uppercase' }}>Comenta tu respuesta</span>
-          <span style={{ fontFamily: FONT_SANS, fontWeight: 800, fontSize: 50, lineHeight: 1.1, color: C.text, textAlign: 'center', letterSpacing: -1 }}>{props.commentQuestion}</span>
+        <div style={{ position: 'absolute', left: SAFE.left, right: SAFE.right, top: 1290, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, opacity: questionIn, transform: `translateY(${(1 - questionIn) * 14}px)` }}>
+          <span style={{ fontFamily: FONT_MONO, fontSize: 20, letterSpacing: 3.5, color: C.muted, textTransform: 'uppercase' }}>Comenta tu respuesta</span>
+          <span style={{ fontFamily: FONT_SANS, fontWeight: 800, fontSize: 46, lineHeight: 1.1, color: C.text, textAlign: 'center', letterSpacing: -1 }}>{props.commentQuestion}</span>
         </div>
       ) : null}
 

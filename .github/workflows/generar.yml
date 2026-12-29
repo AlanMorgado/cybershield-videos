@@ -14,6 +14,10 @@ on:
         description: 'true = sin Telegram, sin Buffer y sin Zernio'
         required: false
         default: 'false'
+      forzar:
+        description: 'true = regenerar aunque ya exista vista previa hoy'
+        required: false
+        default: 'false'
 
 permissions:
   contents: write
@@ -89,6 +93,7 @@ jobs:
         run: |
           ARGS=()
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS+=(--dry-run); fi
+          if [ "${{ inputs.forzar }}" = "true" ]; then ARGS+=(--forzar); fi
           if [ -n "${{ inputs.fecha_simulada }}" ]; then ARGS+=(--fecha-simulada "${{ inputs.fecha_simulada }}"); fi
           node src/cli.mjs generar "${ARGS[@]}"
 

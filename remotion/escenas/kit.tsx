@@ -1,16 +1,16 @@
 import type { CSSProperties, FC, ReactNode } from 'react';
 
 export const C = {
-  bg: '#000001',
-  panel: 'rgba(8,14,20,0.82)',
-  text: '#F8F8F8',
-  muted: '#8F8F8F',
-  cyan: '#00DBDB',
-  green: '#00C47F',
-  gold: '#EAB532',
-  red: '#FF3B4E',
-  amber: '#FFB020',
-  blue: '#4E82E5',
+  bg: '#020406',
+  panel: 'rgba(10,14,18,0.88)',
+  text: '#F4F6F7',
+  muted: '#98A2A8',
+  cyan: '#2CCFCF',
+  green: '#3DBE90',
+  gold: '#D6AC5C',
+  red: '#DE5A5E',
+  amber: '#D89B3E',
+  blue: '#6E94E6',
 };
 
 export const FONT_SANS = 'Inter, "Segoe UI", system-ui, sans-serif';
@@ -74,10 +74,10 @@ export const Glass: FC<GlassProps> = ({ x, y, w, h, title, tone = 'safe', accent
         top: y,
         width: w,
         height: h,
-        borderRadius: 28,
-        background: `linear-gradient(158deg, ${rgba('#101820', 0.92)} 0%, rgba(3,7,10,0.92) 62%, ${rgba(col, 0.07)} 100%)`,
-        border: `1.5px solid ${rgba(col, 0.34)}`,
-        boxShadow: `0 24px 70px rgba(0,0,0,0.55), 0 0 60px ${rgba(col, 0.12)}, inset 0 1px 0 rgba(255,255,255,0.08)`,
+        borderRadius: 24,
+        background: `linear-gradient(160deg, rgba(16,21,26,0.90) 0%, rgba(4,7,10,0.93) 60%, rgba(255,255,255,0.02) 100%)`,
+        border: `1px solid ${rgba(col, 0.20)}`,
+        boxShadow: '0 30px 80px rgba(0,0,0,0.58), inset 0 1px 0 rgba(255,255,255,0.06)',
         overflow: 'hidden',
         opacity: t,
         transform: `translateY(${(1 - t) * 26}px) scale(${0.96 + 0.04 * t})`,
@@ -86,14 +86,14 @@ export const Glass: FC<GlassProps> = ({ x, y, w, h, title, tone = 'safe', accent
       }}
     >
       {title ? (
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '18px 24px', borderBottom: `1px solid ${rgba(col, 0.18)}`, background: 'rgba(0,0,0,0.25)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 9, padding: '14px 22px', borderBottom: '1px solid rgba(255,255,255,0.06)', background: 'rgba(0,0,0,0.18)' }}>
           {[0, 1, 2].map((i) => (
-            <span key={i} style={{ width: 12, height: 12, borderRadius: 6, background: rgba(col, i === 0 ? 0.75 : 0.3) }} />
+            <span key={i} style={{ width: 9, height: 9, borderRadius: 5, background: rgba('#FFFFFF', i === 0 ? 0.35 : 0.14) }} />
           ))}
-          <span style={{ marginLeft: 10, fontFamily: FONT_MONO, fontSize: 21, letterSpacing: 3, color: rgba(col, 0.92), textTransform: 'uppercase' }}>{title}</span>
+          <span style={{ marginLeft: 10, fontFamily: FONT_MONO, fontSize: 17, letterSpacing: 2.6, color: rgba('#FFFFFF', 0.55), textTransform: 'uppercase' }}>{title}</span>
         </div>
       ) : null}
-      <div style={{ position: 'relative', width: '100%', height: title ? h - 62 : h }}>{children}</div>
+      <div style={{ position: 'relative', width: '100%', height: title ? h - 54 : h }}>{children}</div>
     </div>
   );
 };
@@ -104,23 +104,23 @@ export const Pill: FC<{ text: string; color: string; appear?: number; style?: CS
     style={{
       display: 'inline-flex',
       alignItems: 'center',
-      gap: 10,
-      padding: '9px 20px',
-      borderRadius: 999,
-      background: rgba('#000001', 0.62),
-      border: `1.5px solid ${rgba(color, 0.55)}`,
+      gap: 9,
+      padding: '6px 14px',
+      borderRadius: 8,
+      background: 'rgba(0,0,0,0.32)',
+      border: '1px solid rgba(255,255,255,0.10)',
       fontFamily: FONT_MONO,
-      fontSize: 24,
-      letterSpacing: 3,
+      fontSize: 19,
+      letterSpacing: 2.2,
       textTransform: 'uppercase',
-      color,
+      color: rgba(color, 0.9),
       opacity: clamp(appear),
-      transform: `translateY(${(1 - clamp(appear)) * 12}px)`,
+      transform: `translateY(${(1 - clamp(appear)) * 10}px)`,
       whiteSpace: 'nowrap',
       ...style,
     }}
   >
-    <span style={{ width: 10, height: 10, borderRadius: 5, background: color, boxShadow: `0 0 14px ${color}` }} />
+    <span style={{ width: 7, height: 7, borderRadius: 4, background: color, opacity: 0.85 }} />
     {text}
   </div>
 );
@@ -141,10 +141,10 @@ export const Typed: FC<{ text: string; p: number; start?: number; end?: number; 
 /** Barra de progreso con brillo. */
 export const Bar: FC<{ p: number; color: string; h?: number; w?: string | number; label?: string; style?: CSSProperties }> = ({ p, color, h = 14, w = '100%', label, style }) => (
   <div style={{ width: w, ...style }}>
-    <div style={{ height: h, borderRadius: h, background: 'rgba(255,255,255,0.09)', overflow: 'hidden' }}>
-      <div style={{ width: `${clamp(p) * 100}%`, height: '100%', borderRadius: h, background: `linear-gradient(90deg, ${rgba(color, 0.55)}, ${color})`, boxShadow: `0 0 18px ${rgba(color, 0.6)}` }} />
+    <div style={{ height: h, borderRadius: h, background: 'rgba(255,255,255,0.08)', overflow: 'hidden' }}>
+      <div style={{ width: `${clamp(p) * 100}%`, height: '100%', borderRadius: h, background: `linear-gradient(90deg, ${rgba(color, 0.4)}, ${color})` }} />
     </div>
-    {label ? <div style={{ marginTop: 10, fontFamily: FONT_MONO, fontSize: 20, letterSpacing: 2, color: C.muted }}>{label}</div> : null}
+    {label ? <div style={{ marginTop: 10, fontFamily: FONT_MONO, fontSize: 18, letterSpacing: 2, color: C.muted }}>{label}</div> : null}
   </div>
 );
 
@@ -160,15 +160,15 @@ export const Cursor: FC<{ x: number; y: number; click?: number; opacity?: number
   </div>
 );
 
-/** Particulas deterministas (barato: 18 circulos). */
-export const Particulas: FC<{ p: number; color: string; count?: number; seed?: number }> = ({ p, color, count = 18, seed = 1 }) => {
+/** Particulas deterministas (discretas: 10 circulos tenues). */
+export const Particulas: FC<{ p: number; color: string; count?: number; seed?: number }> = ({ p, color, count = 10, seed = 1 }) => {
   const items = Array.from({ length: count }, (_, i) => {
     const bx = rand(seed + i * 3.1) * W;
-    const speed = 0.4 + rand(seed + i * 7.7) * 0.9;
+    const speed = 0.18 + rand(seed + i * 7.7) * 0.35;
     const y = ((rand(seed + i * 5.3) * H + p * speed * H * 0.9) % (H + 120)) - 60;
-    const r = 2 + rand(seed + i * 9.1) * 5;
-    const o = 0.12 + rand(seed + i * 11.3) * 0.3;
-    return <circle key={i} cx={bx + Math.sin((p + i) * 6.28) * 18} cy={y} r={r} fill={color} opacity={o} />;
+    const r = 1.4 + rand(seed + i * 9.1) * 2.6;
+    const o = 0.05 + rand(seed + i * 11.3) * 0.12;
+    return <circle key={i} cx={bx + Math.sin((p + i) * 6.28) * 12} cy={y} r={r} fill={color} opacity={o} />;
   });
   return (
     <svg width={W} height={H} style={{ position: 'absolute', inset: 0 }} viewBox={`0 0 ${W} ${H}`}>
@@ -180,9 +180,9 @@ export const Particulas: FC<{ p: number; color: string; count?: number; seed?: n
 /** Fondo base con luz narrativa segun tono. */
 export const SceneBackground: FC<{ tone: 'threat' | 'resolved'; p: number; color: string }> = ({ tone, p, color }) => (
   <>
-    <div style={{ position: 'absolute', inset: 0, background: tone === 'threat' ? 'radial-gradient(90% 60% at 50% 8%, rgba(60,8,14,0.75) 0%, rgba(0,0,1,1) 70%)' : 'radial-gradient(90% 60% at 50% 8%, rgba(0,42,44,0.6) 0%, rgba(0,0,1,1) 70%)' }} />
-    <div style={{ position: 'absolute', inset: 0, background: `radial-gradient(55% 35% at 22% 12%, ${rgba(color, 0.16 + 0.05 * Math.sin(p * 6.28))} 0%, transparent 70%)` }} />
-    <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(120% 80% at 50% 108%, rgba(0,0,0,0.85) 0%, transparent 60%)' }} />
+    <div style={{ position: 'absolute', inset: 0, background: tone === 'threat' ? 'radial-gradient(120% 75% at 50% 0%, rgba(96,26,30,0.55) 0%, rgba(2,4,6,1) 68%)' : 'radial-gradient(120% 75% at 50% 0%, rgba(6,66,68,0.48) 0%, rgba(2,4,6,1) 68%)' }} />
+    <div style={{ position: 'absolute', inset: 0, background: `radial-gradient(55% 36% at 24% 12%, ${rgba(color, 0.09 + 0.025 * Math.sin(p * 6.28))} 0%, transparent 70%)` }} />
+    <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(130% 75% at 50% 108%, rgba(0,0,0,0.9) 0%, transparent 62%)' }} />
     <Particulas p={p} color={color} seed={tone === 'threat' ? 3 : 7} />
   </>
 );
