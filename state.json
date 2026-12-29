@@ -1305,11 +1305,15 @@
               "postId": null
             },
             "instagram": {
-              "status": "NO_SUBIDO",
+              "status": "ERROR",
               "plannedAt": "2026-12-29T17:30:00.000Z",
               "plannedDate": "2026-12-29",
               "plannedTime": "11:30",
-              "moved": false
+              "moved": false,
+              "error": "Buffer createPost: Invalid post: Instagram posts require a type (post, story, or reel).",
+              "errorCode": "CREATE_FAILED",
+              "errorAt": "2026-12-29T05:00:34.513Z",
+              "postId": null
             },
             "youtube": {
               "status": "NO_SUBIDO",
