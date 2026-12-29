@@ -228,20 +228,52 @@ def piper_word_times(chunk):
     return words
 
 
+def token_weight(text) -> float:
+    plain = unicodedata.normalize("NFD", str(text)).encode("ascii", "ignore").decode().lower()
+    letters = [c for c in plain if c.isalnum()]
+    if not letters:
+        return 1.0
+    vowels = sum(1 for c in letters if c in "aeiou")
+    syl = max(1, vowels)
+    weight = syl * 2.0 + 0.35 * len(letters)
+    if len(letters) <= 2:
+        weight += 0.6
+    return max(1.5, weight)
+
+
+def pause_after(text) -> float:
+    t = str(text).strip()
+    if re.search(r"[.!?…]$", t):
+        return 0.30
+    if re.search(r"[,;:—–-]$", t):
+        return 0.13
+    if re.search(r"[¿¡]$", t):
+        return 0.06
+    return 0.02
+
+
 def fit_word_times(times, tokens, duration):
+    """Alinea palabras al audio real sin marcas: pondera por silabas y respeta pausas de puntuacion."""
     count = len(tokens)
     if times and len(times) == count:
         return times
     if count == 0:
         return []
-    weights = [max(1, len(str(t.get("text", "")))) for t in tokens]
-    total = float(sum(weights))
+    weights = [token_weight(t.get("text", "")) for t in tokens]
+    pauses = [pause_after(t.get("text", "")) for t in tokens]
+    total_pause = sum(pauses)
+    if total_pause > duration * 0.4:
+        scale = (duration * 0.4) / total_pause
+        pauses = [p * scale for p in pauses]
+        total_pause = sum(pauses)
+    speech = max(0.1, duration - total_pause)
+    total_weight = float(sum(weights)) or 1.0
     out = []
     t = 0.0
-    for weight in weights:
-        span = duration * weight / total
+    for weight, pause in zip(weights, pauses):
+        span = speech * weight / total_weight
         out.append((t, t + span))
-        t += span
+        t += span + pause
     return out
 
 

@@ -16,18 +16,6 @@ brand:
 # series: una serie o [serie en semana ISO impar, serie en semana ISO par].
 # pillar: texto fijo o "rotate" (usa la lista pillars en orden y avanza en state.json).
 calendar:
-  sat:
-    label: SABADO
-    series: [mito_realidad, pregunta_semana]
-    pillar: rotate
-  sun:
-    label: DOMINGO
-    series: diagnostico
-    pillar: "Soporte y Consultoría"
-  mon:
-    label: LUNES
-    series: alerta
-    pillar: "Seguridad Informática"
   tue:
     label: MARTES
     series: tip
@@ -36,6 +24,18 @@ calendar:
     label: MIERCOLES
     series: red_asistida
     pillar: "Infraestructura de TI"
+  thu:
+    label: JUEVES
+    series: alerta
+    pillar: "Seguridad Informática"
+  fri:
+    label: VIERNES
+    series: diagnostico
+    pillar: "Soporte y Consultoría"
+  sat:
+    label: SABADO
+    series: [mito_realidad, pregunta_semana]
+    pillar: rotate
 
 pillars:
   - Seguridad Informática
@@ -72,25 +72,25 @@ series:
 # Horas locales por red. Cada grupo aplica a los dias de "days".
 slots:
   weekend:
-    days: [sat, sun]
+    days: [sat]
     times:
-      linkedin: "10:00"
-      facebook: "10:30"
-      instagram: "10:30"
-      youtube: "11:00"
-      tiktok: "11:00"
+      linkedin: "11:00"
+      facebook: "12:30"
+      instagram: "12:30"
+      youtube: "17:00"
+      tiktok: "18:00"
   weekday:
-    days: [mon, tue, wed]
+    days: [tue, wed, thu, fri]
     times:
-      linkedin: "10:00"
+      linkedin: "11:00"
       facebook: "13:00"
-      instagram: "13:00"
-      youtube: "19:00"
-      tiktok: "19:00"
+      instagram: "13:30"
+      youtube: "18:30"
+      tiktok: "19:30"
 
 session:
   start: "08:00"
-  approval_deadline: "09:30"
+  approval_deadline: "10:00"
   lead_days: 0
   # Si el horario de una red ya paso al aprobar, se mueve al siguiente multiplo de 30 min.
   # Si con el movimiento se pasa de esta hora, la red queda OMITIDO.
@@ -107,7 +107,7 @@ watcher:
 
 # Resumen semanal de consumo de minutos de GitHub Actions (se manda por Telegram ese dia).
 minutos:
-  report_day: sun
+  report_day: sat
 
 audio:
   catalog: assets/audio/catalog.json
@@ -169,7 +169,7 @@ voice:
   profiles:
     G: { label: "Piper claude high (mujer, local)", engine: piper, model: es_MX-claude-high.onnx, lexicon: true, pauses: true, postprocess: true }
     H: { label: "Piper ald medium (hombre, local)", engine: piper, model: es_MX-ald-medium.onnx, lexicon: true, pauses: true, postprocess: true }
-    J: { label: "Gemini TTS (Kore)", engine: gemini, model: gemini-3.8-flash-lite-tts, voiceName: Kore, rate: "+5%", lexicon: true, pauses: false, postprocess: true }  # gratis: texto literal (solo guion), una peticion por video, ritmo +5%
+    J: { label: "Gemini TTS (Kore)", engine: gemini, model: gemini-3.8-flash-lite-tts, voiceName: Kore, rate: "+0%", lexicon: true, pauses: false, postprocess: true }  # gratis: texto literal (solo guion), una peticion por video, ritmo natural
     C: { label: "Dalia con lexico, pausas y posproceso", es: es-MX-DaliaNeural, lexicon: true, pauses: true, postprocess: true }
     D: { label: "Jorge con lexico, pausas y posproceso", es: es-MX-JorgeNeural, lexicon: true, pauses: true, postprocess: true }
 

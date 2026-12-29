@@ -2,7 +2,7 @@
 
 Proyecto **100 % en la nube y gratis** (GitHub Actions + Telegram + Google AI Studio + Buffer + Zernio). No necesita laptop, Ollama, Node ni Python locales: todo corre en `github.com/AlanMorgado/cybershield-videos` (repositorio privado) y se controla desde el celular.
 
-Genera un video vertical de ciberseguridad B2B (CyberShield TI) por día según `config.calendar` (sáb, dom, lun, mar y mié; jueves y viernes descanso), lo manda a Telegram para aprobación y lo programa en LinkedIn, Facebook, Instagram, YouTube y TikTok solo si lo apruebas.
+Genera un video vertical de ciberseguridad B2B (CyberShield TI) por día **de martes a sábado** (domingo y lunes descanso), lo manda a Telegram como vista previa y lo programa en LinkedIn, Facebook, Instagram, YouTube y TikTok solo si tocas **Publicar**.
 
 ## Uso diario desde el celular
 
@@ -29,7 +29,7 @@ En la app de GitHub → repo → pestaña **Actions** → elige el flujo → **R
 Abre `config.yaml` en la app/web de GitHub → lápiz **Edit** → cambia el valor → **Commit changes**.
 
 - **Programación real**: `publish_mode: schedule` está activo (al aprobar se programa en cada red). `draft` guarda solo borradores en Buffer/Zernio.
-- **Horarios**: `slots.weekend` (sáb/dom) y `slots.weekday` (lun–mié).
+- **Horarios**: `slots.weekend` (sábado: LinkedIn 11:00, FB/IG 12:30, YouTube 17:00, TikTok 18:00) y `slots.weekday` (mar–vie: LinkedIn 11:00, Facebook 13:00, Instagram 13:30, YouTube 18:30, TikTok 19:30).
 - **Voz**: `voice.profile` (`J` = Gemini TTS Kore, gratis, una petición por video; `G` = Piper local de respaldo; `D` = edge-tts).
 - **Calendario/series**: `calendar`, `series`, `pillars`.
 - **Modelo de guiones**: secreto `LLM_MODEL` en GitHub (por defecto `gemini-3.5-flash-lite`, gratis).

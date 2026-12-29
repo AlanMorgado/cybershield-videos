@@ -1,9 +1,9 @@
 name: Generar video del dia
 
-# 08:00 hora de Mexico (UTC-6 todo el ano) de sabado a miercoles.
+# 08:00 hora de Mexico (UTC-6 todo el ano) de martes a sabado (descanso domingo y lunes).
 on:
   schedule:
-    - cron: '0 14 * * 0,1,2,3,6'
+    - cron: '0 14 * * 2,3,4,5,6'
   workflow_dispatch:
     inputs:
       fecha_simulada:

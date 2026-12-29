@@ -1,10 +1,11 @@
 name: Aprobar y publicar
 
-# Cada 5 minutos de 08:05 a 09:35 hora de Mexico (UTC-6) en dias de sesion.
+# Cada 5 minutos de 08:05 a 10:00 hora de Mexico (UTC-6), martes a sabado.
 on:
   schedule:
-    - cron: '5,10,15,20,25,30,35,40,45,50,55 14 * * 0,1,2,3,6'
-    - cron: '0,5,10,15,20,25,30,35 15 * * 0,1,2,3,6'
+    - cron: '5,10,15,20,25,30,35,40,45,50,55 14 * * 2,3,4,5,6'
+    - cron: '0,5,10,15,20,25,30,35,40,45,50,55 15 * * 2,3,4,5,6'
+    - cron: '0 16 * * 2,3,4,5,6'
   workflow_dispatch:
     inputs:
       fecha_simulada:
