@@ -1292,7 +1292,7 @@
               "channelName": "cybershield-ti",
               "providerStatus": "draft",
               "submittedAt": "2026-12-29T05:00:31.534Z",
-              "checkedAt": "2026-12-29T05:07:24.371Z"
+              "checkedAt": "2026-12-29T05:09:01.482Z"
             },
             "facebook": {
               "status": "BORRADOR",
@@ -1306,7 +1306,7 @@
               "channelName": "Consultoría TI",
               "providerStatus": "draft",
               "submittedAt": "2026-12-29T05:04:04.641Z",
-              "checkedAt": "2026-12-29T05:07:24.434Z"
+              "checkedAt": "2026-12-29T05:09:01.599Z"
             },
             "instagram": {
               "status": "BORRADOR",
@@ -1320,7 +1320,7 @@
               "channelName": "cybershieldti",
               "providerStatus": "draft",
               "submittedAt": "2026-12-29T05:04:06.044Z",
-              "checkedAt": "2026-12-29T05:07:24.514Z"
+              "checkedAt": "2026-12-29T05:09:01.713Z"
             },
             "youtube": {
               "status": "PROGRAMADO",
@@ -1334,7 +1334,7 @@
               "channelName": "cybershieldti",
               "providerStatus": "pending",
               "submittedAt": "2026-12-29T05:00:40.915Z",
-              "checkedAt": "2026-12-29T05:07:24.857Z"
+              "checkedAt": "2026-12-29T05:09:02.162Z"
             },
             "tiktok": {
               "status": "PROGRAMADO",
@@ -1348,7 +1348,7 @@
               "channelName": "cybershield.ti",
               "providerStatus": "pending",
               "submittedAt": "2026-12-29T05:00:43.010Z",
-              "checkedAt": "2026-12-29T05:07:25.095Z"
+              "checkedAt": "2026-12-29T05:09:02.482Z"
             }
           },
           "fileId": "BAACAgEAAxkDAANjazM9tl3kV41MZYr7fUlSM3tDizoAAjkIAAKMiJhF2NYKP3f_ygU9BA",
@@ -1454,7 +1454,7 @@
     }
   },
   "pendingMessages": {
-    "2026-12-28#1": 104,
+    "2026-12-28#1": 108,
     "2026-12-29#1": 105
   }
 }
