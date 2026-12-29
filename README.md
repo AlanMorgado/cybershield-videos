@@ -28,7 +28,7 @@ En la app de GitHub → repo → pestaña **Actions** → elige el flujo → **R
 
 Abre `config.yaml` en la app/web de GitHub → lápiz **Edit** → cambia el valor → **Commit changes**.
 
-- **Programación real**: `publish_mode: draft` → `publish_mode: schedule` (draft = borradores en Buffer/Zernio, no se publica).
+- **Programación real**: `publish_mode: schedule` está activo (al aprobar se programa en cada red). `draft` guarda solo borradores en Buffer/Zernio.
 - **Horarios**: `slots.weekend` (sáb/dom) y `slots.weekday` (lun–mié).
 - **Voz**: `voice.profile` (`J` = Gemini TTS Kore, gratis, una petición por video; `G` = Piper local de respaldo; `D` = edge-tts).
 - **Calendario/series**: `calendar`, `series`, `pillars`.
