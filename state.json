@@ -533,7 +533,7 @@
     "icedavidbeats-trap-beat-exotic-futuristic-trap-beat-night-amp-urban-612680.mp3",
     "amadozapana-corporate-pop-inspiration-314789.mp3"
   ],
-  "telegramOffset": 869161238,
+  "telegramOffset": null,
   "voiceProfile": "J",
   "publishChannels": {
     "buffer": {
@@ -584,19 +584,7 @@
       "fetchedAt": "2026-12-29T05:00:36.643Z"
     }
   },
-  "pendingSummary": {
-    "date": "2026-12-29",
-    "at": "2026-12-29T05:00:46.045Z"
-  },
-  "pendingReminders": {
-    "date": "2026-12-29",
-    "counts": {
-      "2026-12-28#1": 1,
-      "2026-12-29#1": 1
-    }
-  },
-  "pendingMessages": {
-    "2026-12-28#1": 108,
-    "2026-12-29#1": 109
-  }
+  "pendingSummary": null,
+  "pendingReminders": null,
+  "pendingMessages": {}
 }
