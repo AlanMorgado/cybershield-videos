@@ -80,7 +80,7 @@ slots:
       youtube: "17:00"
       tiktok: "18:00"
   weekday:
-    days: [tue, wed, thu, fri]
+    days: [mon, tue, wed, thu, fri]   # mon solo para aprobar pendientes viejos; la generacion es mar-sab
     times:
       linkedin: "11:00"
       facebook: "13:00"
