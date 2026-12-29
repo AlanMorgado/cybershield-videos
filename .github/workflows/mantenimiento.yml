@@ -1,0 +1,48 @@
+name: Mantenimiento (borrar borradores de prueba)
+
+# Solo manual. Borra posts en Buffer/Zernio y quita un dia del estado.
+on:
+  workflow_dispatch:
+    inputs:
+      buffer:
+        description: 'IDs de Buffer separados por coma'
+        required: false
+        default: ''
+      zernio:
+        description: 'IDs de Zernio separados por coma'
+        required: false
+        default: ''
+      dia:
+        description: 'Dia a quitar del estado (AAAA-MM-DD)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cybershield-estado
+  cancel-in-progress: false
+
+jobs:
+  limpiar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - run: npm ci --omit=dev --no-audit --no-fund
+      - name: Limpiar
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          STATE_BACKEND: git
+        run: |
+          ARGS=()
+          if [ -n "${{ inputs.buffer }}" ]; then ARGS+=(--buffer "${{ inputs.buffer }}"); fi
+          if [ -n "${{ inputs.zernio }}" ]; then ARGS+=(--zernio "${{ inputs.zernio }}"); fi
+          if [ -n "${{ inputs.dia }}" ]; then ARGS+=(--dia "${{ inputs.dia }}"); fi
+          node src/cli.mjs limpiar "${ARGS[@]}"

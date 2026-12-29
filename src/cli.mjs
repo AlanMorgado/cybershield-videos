@@ -37,6 +37,9 @@ function parseArgs(argv) {
     comando: null,
     accion: null,
     max: null,
+    bufferIds: [],
+    zernioIds: [],
+    dia: null,
   };
   let sub = null;
   for (let i = 0; i < rest.length; i += 1) {
@@ -48,6 +51,9 @@ function parseArgs(argv) {
     else if (arg === '--simular') opts.simular = Number(valueOf(rest, ++i, arg));
     else if (arg === '--comando') opts.comando = valueOf(rest, ++i, arg);
     else if (arg === '--accion') opts.accion = valueOf(rest, ++i, arg);
+    else if (arg === '--buffer') opts.bufferIds = valueOf(rest, ++i, arg).split(',').map((v) => v.trim()).filter(Boolean);
+    else if (arg === '--zernio') opts.zernioIds = valueOf(rest, ++i, arg).split(',').map((v) => v.trim()).filter(Boolean);
+    else if (arg === '--dia') opts.dia = valueOf(rest, ++i, arg);
     else if (arg === '--max') opts.max = Number(valueOf(rest, ++i, arg));
     else if (arg === '--fuente') opts.fuente = valueOf(rest, ++i, arg);
     else if (arg === '--licencia') opts.licencia = valueOf(rest, ++i, arg);
@@ -99,6 +105,11 @@ async function main() {
   if (command === 'channels') {
     const { runChannels } = await import('./channels.mjs');
     await runChannels();
+    return;
+  }
+  if (command === 'limpiar') {
+    const { limpiar } = await import('./mantenimiento.mjs');
+    await limpiar({ bufferIds: opts.bufferIds, zernioIds: opts.zernioIds, dia: opts.dia });
     return;
   }
   console.log(USAGE);
