@@ -79,6 +79,22 @@ function inRange(cfg, seconds) {
   return Number.isFinite(seconds) && seconds >= min && seconds <= max;
 }
 
+/** Consulta en ingles para cada palabra clave (los bancos buscan mejor en ingles). */
+function queryFor(cfg, keyword) {
+  const map = stockCfg(cfg).query_map ?? {};
+  return map[keyword] ?? keyword;
+}
+
+/** Titulo o etiquetas con personas, rostros o texto/logos de terceros: se rechaza el clip. */
+function blocked(cfg, text) {
+  const list = new Set((stockCfg(cfg).blocklist ?? []).map((w) => String(w).toLowerCase()));
+  const words = String(text ?? '')
+    .toLowerCase()
+    .split(/[^a-záéíóúñü0-9]+/i)
+    .filter(Boolean);
+  return words.some((w) => list.has(w));
+}
+
 /** Cache de respuestas por 24 h (Pixabay lo exige en sus terminos). */
 function cachedResponse(cfg, name, key, produce) {
   const dir = path.join(cacheRoot(cfg), 'api');
@@ -97,7 +113,8 @@ async function searchPixabay(cfg, keyword) {
   const s = stockCfg(cfg).sources?.pixabay ?? {};
   const key = env('PIXABAY_API_KEY');
   if (!s.enabled || !key) return [];
-  const url = `${s.api}?key=${encodeURIComponent(key)}&q=${encodeURIComponent(keyword)}&video_type=film&safesearch=true&per_page=20&lang=es`;
+  const query = queryFor(cfg, keyword);
+  const url = `${s.api}?key=${encodeURIComponent(key)}&q=${encodeURIComponent(query)}&video_type=film&safesearch=true&per_page=20&lang=en`;
   const data = await cachedResponse(cfg, 'pixabay', url, async (file) => {
     const json = await fetchJson(url, {}, 'Pixabay');
     fs.writeFileSync(file, JSON.stringify(json), 'utf8');
@@ -106,6 +123,7 @@ async function searchPixabay(cfg, keyword) {
   const hits = Array.isArray(data?.hits) ? data.hits : [];
   return hits
     .filter((hit) => inRange(cfg, Number(hit.duration)))
+    .filter((hit) => !blocked(cfg, hit.tags ?? ''))
     .map((hit) => {
       const v = hit.videos?.large?.url || hit.videos?.medium?.url || null;
       return {
@@ -136,7 +154,7 @@ async function searchCoverr(cfg, keyword) {
   const build = (vertical) => {
     const f = [...filters];
     if (vertical && s.vertical) f.push('is_vertical:true');
-    const qs = new URLSearchParams({ query: keyword, urls: 'true', page_size: '20' });
+    const qs = new URLSearchParams({ query: queryFor(cfg, keyword), urls: 'true', page_size: '20' });
     if (f.length) qs.set('filter', f.join(','));
     return `${s.api}?${qs}`;
   };
@@ -158,6 +176,7 @@ async function searchCoverr(cfg, keyword) {
   return hits
     .filter((hit) => hit.is_ai_generated !== true && hit.is_premium !== true)
     .filter((hit) => inRange(cfg, Number(hit.duration)))
+    .filter((hit) => !blocked(cfg, `${hit.title ?? ''} ${Array.isArray(hit.tags) ? hit.tags.join(' ') : ''}`))
     .filter((hit) => hit?.urls?.mp4 || hit?.urls?.mp4_download)
     .map((hit) => ({
       id: `coverr-${hit.id}`,

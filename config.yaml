@@ -199,6 +199,48 @@ stock:
     - flujo de datos
     - alerta abstracta
     - globo de red
+  # Consulta en ingles para cada palabra clave (los bancos de video buscan mejor en ingles).
+  query_map:
+    centro de datos: "data center server room"
+    servidores con luces: "server rack lights"
+    tarjeta de circuitos: "circuit board macro"
+    cables de red: "network cables"
+    codigo en pantalla oscura: "programming code screen dark"
+    candado digital: "cyber security padlock"
+    flujo de datos: "digital data flow abstract"
+    alerta abstracta: "abstract technology warning lights"
+    globo de red: "global network earth"
+  # Se rechazan clips cuyo titulo o etiquetas mencionen personas, rostros o texto/logos de terceros.
+  blocklist:
+    - man
+    - woman
+    - person
+    - people
+    - face
+    - hand
+    - hands
+    - finger
+    - girl
+    - boy
+    - child
+    - kid
+    - crowd
+    - portrait
+    - smile
+    - sign
+    - signs
+    - logo
+    - text
+    - letter
+    - letters
+    - woman
+    - hombre
+    - mujer
+    - persona
+    - personas
+    - mano
+    - rostro
+    - cara
   sources:
     pixabay:
       enabled: true
