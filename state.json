@@ -1327,6 +1327,12 @@
             "action": "aprobar",
             "at": "2026-12-29T05:00:21.655Z",
             "targetDate": "2026-12-29"
+          },
+          "bufferAsset": {
+            "id": "6b333e6c6955cd125532ce9b",
+            "status": "ready",
+            "source": "out/2026-12-29/video_1.mp4",
+            "uploadedAt": "2026-12-29T05:00:30.116Z"
           }
         }
       },
