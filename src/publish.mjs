@@ -60,7 +60,7 @@ async function publishBuffer({ cfg, state, save, video, meta, targets, mode, rep
     try {
       const res = await withRetry(
         `Buffer ${network}`,
-        () => buffer.createPost({ channelId: channel.id, text, assetId: asset.id, dueAt: isoDueAt(info.plannedAt), saveToDraft: mode === 'draft' }),
+        () => buffer.createPost({ channelId: channel.id, network, text, assetId: asset.id, dueAt: isoDueAt(info.plannedAt), saveToDraft: mode === 'draft' }),
         { cfg, log },
       );
       info.provider = 'buffer';

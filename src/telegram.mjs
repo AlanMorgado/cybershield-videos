@@ -22,11 +22,22 @@ export function inlineKeyboard(rows) {
 
 async function call(method, { body = null, form = null, timeoutMs = 25000 } = {}) {
   const url = `${API}/bot${botToken()}/${method}`;
-  const payload = body ? { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : { body: form };
-  const res = await fetch(url, { method: 'POST', ...payload, signal: AbortSignal.timeout(timeoutMs) });
-  const data = await res.json().catch(() => null);
-  if (!res.ok || !data?.ok) throw new Error(`Telegram ${method}: ${data?.description ?? `HTTP ${res.status}`}`);
-  return data.result;
+  let lastErr = null;
+  for (let attempt = 1; attempt <= 3; attempt += 1) {
+    try {
+      const payload = body ? { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : { body: form };
+      const res = await fetch(url, { method: 'POST', ...payload, signal: AbortSignal.timeout(timeoutMs) });
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data?.ok) throw new Error(`Telegram ${method}: ${data?.description ?? `HTTP ${res.status}`}`);
+      return data.result;
+    } catch (err) {
+      lastErr = err;
+      // Solo se reintenta si fallo la red (no si Telegram respondio con error).
+      if (!/fetch failed|ECONNRESET|ETIMEDOUT|socket/i.test(err.message)) throw err;
+      await new Promise((resolve) => setTimeout(resolve, 1500 * attempt));
+    }
+  }
+  throw lastErr;
 }
 
 export function getUpdates({ offset, timeoutSeconds, allowed = ['message', 'callback_query'] }) {

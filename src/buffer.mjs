@@ -155,16 +155,25 @@ export async function waitAssetReady(organizationId, assetId, log) {
   });
 }
 
+/** Metadata por red: Facebook e Instagram exigen `type: reel` para video vertical. */
+function metadataFor(network) {
+  if (network === 'facebook') return 'metadata: { facebook: { type: reel } }';
+  if (network === 'instagram') return 'metadata: { instagram: { type: reel, shouldShareToFeed: true, isAiGenerated: true } }';
+  return null;
+}
+
 /** Crea el post en el canal: borrador (saveToDraft) o programado (customScheduled + dueAt). */
-export async function createPost({ channelId, text, assetId, dueAt, saveToDraft }) {
+export async function createPost({ channelId, network = null, text, assetId, dueAt, saveToDraft }) {
   idOf(channelId, 'channelId');
   idOf(assetId, 'assetId');
   const dueLine = dueAt && !saveToDraft ? `, dueAt: ${gqlString(dueAt)}` : '';
   const draftLine = saveToDraft ? ', saveToDraft: true' : '';
+  const meta = metadataFor(network);
+  const metaLine = meta ? `\n    ${meta},` : '';
   const query = `mutation {
   createPost(input: {
     channelId: ${gqlString(channelId)},
-    text: ${gqlString(text)},
+    text: ${gqlString(text)},${metaLine}
     schedulingType: automatic,
     mode: customScheduled${dueLine}${draftLine},
     assets: [{ video: { id: ${gqlString(assetId)} } }]

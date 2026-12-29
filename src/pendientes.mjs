@@ -208,7 +208,10 @@ export async function handlePendingAction(ctx, cb, parts) {
   }
   const target =
     action === 'now'
-      ? planPendingNow(cfg, { now: ctx.now, todayBusy: isDayBusy(ctx.state, ctx.now.dateStr) })
+      ? planPendingNow(cfg, {
+          now: ctx.now,
+          todayBusy: item.dateStr === ctx.now.dateStr ? false : isDayBusy(ctx.state, ctx.now.dateStr),
+        })
       : planPendingNext(cfg, ctx.now);
   if (!target) {
     await answerCallback(cb.id, 'No hay día de publicación disponible.', { alert: true });
