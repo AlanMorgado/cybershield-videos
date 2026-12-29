@@ -5,11 +5,11 @@
       "videos": {
         "1": {
           "index": 1,
-          "status": "PENDIENTE_APROBACION",
+          "status": "GENERADO",
           "seriesId": "alerta",
           "series": "Alerta de la semana",
           "pillar": "Seguridad Informática",
-          "title": "Alerta de Ciberseguridad para Empresas",
+          "title": "Alerta de seguridad informática para tu empresa hoy",
           "video": "out/2026-12-28/video_1.mp4",
           "metadata": "out/2026-12-28/video_1.json",
           "meta": {
@@ -23,29 +23,31 @@
             "theme": "Alerta de la semana",
             "pillar": "Seguridad Informática",
             "service": "Seguridad Informática",
-            "title": "Alerta de Ciberseguridad para Empresas",
-            "youtubeTitle": "Alerta de Ciberseguridad para Empresas",
-            "hookLine": "¿Tu empresa corre riesgo?",
-            "hook": "¿Sabes qué tan vulnerable es tu red ante un ataque?",
+            "title": "Alerta de seguridad informática para tu empresa hoy",
+            "youtubeTitle": "Alerta de seguridad informática para tu empresa hoy",
+            "hookLine": "¿Tu red corporativa es segura?",
+            "hook": "¿Sabías que un ataque de ransomware puede detener tu operación?",
             "points": [
-              "Imagina que un correo de phishing engaña a tu equipo y frena toda la operación.",
-              "La solución es instalar un firewall empresarial open source para bloquear amenazas sin licencias costosas.",
-              "La inteligencia artificial propone mejoras, pero un ingeniero revisa y tú autorizas todo por escrito."
+              "Imagina que un correo falso de phishing paraliza por completo tus respaldos y tu red.",
+              "La inteligencia artificial propone mejoras y un experto valida cada cambio antes de autorizarlo.",
+              "Instalamos un firewall empresarial open source para bloquear amenazas sin pagar licencias costosas."
             ],
             "cta": "Agenda tu diagnóstico gratuito",
             "claims": {
               "hook": [
-                "B02"
+                "B09",
+                "B05"
               ],
               "points": [
                 [
-                  "C02"
-                ],
-                [
-                  "C01"
+                  "C02",
+                  "I03"
                 ],
                 [
                   "R03"
+                ],
+                [
+                  "C01"
                 ]
               ],
               "cta": [
@@ -57,16 +59,16 @@
             "hashtags": [
               "#ciberseguridad",
               "#empresas",
-              "#firewall",
+              "#cloud",
               "#soporte"
             ],
-            "narration": "¿Sabes qué tan vulnerable es tu red ante un ataque? Imagina que un correo de phishing engaña a tu equipo y frena toda la operación. La solución es instalar un firewall empresarial open source para bloquear amenazas sin licencias costosas. La inteligencia artificial propone mejoras, pero un ingeniero revisa y tú autorizas todo por escrito. Agenda tu diagnóstico gratuito Tu información, nuestra prioridad.",
+            "narration": "¿Sabías que un ataque de ransomware puede detener tu operación? Imagina que un correo falso de phishing paraliza por completo tus respaldos y tu red. La inteligencia artificial propone mejoras y un experto valida cada cambio antes de autorizarlo. Instalamos un firewall empresarial open source para bloquear amenazas sin pagar licencias costosas. Agenda tu diagnóstico gratuito Tu información, nuestra prioridad.",
             "descriptions": {
-              "linkedin": "Protege la información de tu empresa con una estrategia clara de ciberseguridad. Evita sorpresas operativas y mantén el control de tu infraestructura con el respaldo de expertos en México. Solicita más información para conocer el estado actual de tu tecnología.\n\nAgenda tu diagnóstico gratuito: https://cybershieldti.net/?utm_source=linkedin&utm_medium=video&utm_campaign=cybershield-videos-2026-12-28&utm_content=video_1\n\n#ciberseguridad #empresas #firewall #soporte",
-              "facebook": "Conoce los riesgos más frecuentes de ciberseguridad que afectan a las empresas mexicanas. Protege tus equipos y asegura la continuidad de tu negocio con soluciones prácticas y profesionales.\n\nAgenda tu diagnóstico gratuito: https://cybershieldti.net/?utm_source=facebook&utm_medium=video&utm_campaign=cybershield-videos-2026-12-28&utm_content=video_1\n\n#ciberseguridad #empresas #firewall #soporte",
-              "instagram": "La seguridad de tu empresa no debe dejarse al azar. Descubre cómo proteger tu red corporativa y mantener la operación segura todos los días.\n\nAgenda tu diagnóstico gratuito: https://cybershieldti.net/?utm_source=instagram&utm_medium=video&utm_campaign=cybershield-videos-2026-12-28&utm_content=video_1\n\n#ciberseguridad #empresas #firewall #soporte",
-              "youtube": "Analizamos los riesgos de seguridad informática más comunes en las empresas y te mostramos acciones concretas para proteger tu información y tus equipos.\n\nAgenda tu diagnóstico gratuito: https://cybershieldti.net/?utm_source=youtube&utm_medium=video&utm_campaign=cybershield-videos-2026-12-28&utm_content=video_1\n\n#ciberseguridad #empresas #firewall #soporte",
-              "tiktok": "Protege tu empresa contra riesgos informáticos y asegura la operación de tu negocio.\n\nAgenda tu diagnóstico gratuito: https://cybershieldti.net/?utm_source=tiktok&utm_medium=video&utm_campaign=cybershield-videos-2026-12-28&utm_content=video_1\n\n#ciberseguridad #empresas #firewall #soporte"
+              "linkedin": "Protege la operación de tu empresa en México con expertos en ciberseguridad, redes y continuidad de negocio. Descubre cómo ordenar tus prioridades tecnológicas de forma clara y segura para tu organización.\n\nAgenda tu diagnóstico gratuito: https://cybershieldti.net/?utm_source=linkedin&utm_medium=video&utm_campaign=cybershield-videos-2026-12-28&utm_content=video_1\n\n#ciberseguridad #empresas #cloud #soporte",
+              "facebook": "Evita sorpresas en tu infraestructura tecnológica. Conoce cómo proteger tu información y mantener tu negocio operando todos los días con el respaldo de profesionales en México.\n\nAgenda tu diagnóstico gratuito: https://cybershieldti.net/?utm_source=facebook&utm_medium=video&utm_campaign=cybershield-videos-2026-12-28&utm_content=video_1\n\n#ciberseguridad #empresas #cloud #soporte",
+              "instagram": "La seguridad de tu empresa requiere orden y estrategia. Conoce los servicios de ciberseguridad y soporte para proteger tu información.\n\nAgenda tu diagnóstico gratuito: https://cybershieldti.net/?utm_source=instagram&utm_medium=video&utm_campaign=cybershield-videos-2026-12-28&utm_content=video_1\n\n#ciberseguridad #empresas #cloud #soporte",
+              "youtube": "Alerta de seguridad para empresas. Conoce los riesgos frecuentes en redes y cómo proteger tu información en México.\n\nAgenda tu diagnóstico gratuito: https://cybershieldti.net/?utm_source=youtube&utm_medium=video&utm_campaign=cybershield-videos-2026-12-28&utm_content=video_1\n\n#ciberseguridad #empresas #cloud #soporte",
+              "tiktok": "Protege tu empresa de ataques y mantén tu red segura con soporte especializado.\n\nAgenda tu diagnóstico gratuito: https://cybershieldti.net/?utm_source=tiktok&utm_medium=video&utm_campaign=cybershield-videos-2026-12-28&utm_content=video_1\n\n#ciberseguridad #empresas #cloud #soporte"
             },
             "links": {
               "linkedin": "https://cybershieldti.net/?utm_source=linkedin&utm_medium=video&utm_campaign=cybershield-videos-2026-12-28&utm_content=video_1",
@@ -78,35 +80,35 @@
             "storyboard": {
               "escenas": [
                 {
-                  "frase": "¿Sabes qué tan vulnerable es tu red ante un ataque?",
-                  "escena": "network_map",
+                  "frase": "¿Sabías que un ataque de ransomware puede detener tu operación?",
+                  "escena": "ransomware_lock",
                   "modo": "threat",
                   "camara": "dolly_in",
-                  "texto": "Tu red en peligro",
+                  "texto": "Archivos bloqueados por ransomware",
                   "kind": "hook"
                 },
                 {
-                  "frase": "Imagina que un correo de phishing engaña a tu equipo y frena toda la operación.",
+                  "frase": "Imagina que un correo falso de phishing paraliza por completo tus respaldos y tu red.",
                   "escena": "phishing_email",
                   "modo": "threat",
-                  "camara": "push_through",
-                  "texto": "Correo falso bloqueado",
+                  "camara": "shake",
+                  "texto": "Peligroso correo de phishing",
                   "kind": "point1"
                 },
                 {
-                  "frase": "La solución es instalar un firewall empresarial open source para bloquear amenazas sin licencias costosas.",
-                  "escena": "audit_checklist",
-                  "modo": "resolved",
-                  "camara": "orbit",
-                  "texto": "Firewall empresarial seguro",
-                  "kind": "point2"
-                },
-                {
-                  "frase": "La inteligencia artificial propone mejoras, pero un ingeniero revisa y tú autorizas todo por escrito.",
+                  "frase": "La inteligencia artificial propone mejoras y un experto valida cada cambio antes de autorizarlo.",
                   "escena": "remote_access",
                   "modo": "resolved",
                   "camara": "rack_focus",
-                  "texto": "Control y autorización total",
+                  "texto": "Acceso remoto seguro",
+                  "kind": "point2"
+                },
+                {
+                  "frase": "Instalamos un firewall empresarial open source para bloquear amenazas sin pagar licencias costosas.",
+                  "escena": "network_map",
+                  "modo": "resolved",
+                  "camara": "orbit",
+                  "texto": "Monitoreo de red protegido",
                   "kind": "point3"
                 },
                 {
@@ -114,7 +116,7 @@
                   "escena": "cta_card",
                   "modo": "resolved",
                   "camara": "crash_zoom",
-                  "texto": "Agenda tu diagnóstico hoy",
+                  "texto": "Solicita tu auditoría hoy",
                   "kind": "closing"
                 }
               ],
@@ -125,109 +127,89 @@
             "montaje": {
               "shots": [
                 {
-                  "sceneId": "network_map",
+                  "sceneId": "ransomware_lock",
                   "start": 0,
-                  "duration": 1.85,
+                  "duration": 1.52,
                   "mode": "threat",
-                  "camera": "tilt",
+                  "camera": "shake",
                   "transition": "cut",
-                  "texto": "Tu red en peligro",
-                  "frase": "¿Sabes qué tan vulnerable es tu red ante un ataque?"
+                  "texto": "Archivos bloqueados por ransomware",
+                  "frase": "¿Sabías que un ataque de ransomware puede detener tu operación?"
                 },
                 {
-                  "sceneId": "network_map",
-                  "start": 1.85,
-                  "duration": 1.85,
+                  "sceneId": "ransomware_lock",
+                  "start": 1.52,
+                  "duration": 1.52,
                   "mode": "threat",
-                  "camera": "dolly_in",
+                  "camera": "speed_ramp",
                   "transition": "push",
                   "texto": "",
-                  "frase": "¿Sabes qué tan vulnerable es tu red ante un ataque?"
+                  "frase": "¿Sabías que un ataque de ransomware puede detener tu operación?"
                 },
                 {
                   "sceneId": "phishing_email",
-                  "start": 3.71,
-                  "duration": 2.9,
+                  "start": 3.04,
+                  "duration": 1.97,
                   "mode": "threat",
                   "camera": "rack_focus",
                   "transition": "flash",
-                  "texto": "Correo falso bloqueado",
-                  "frase": "Imagina que un correo de phishing engaña a tu equipo y frena toda la operación."
+                  "texto": "Peligroso correo de phishing",
+                  "frase": "Imagina que un correo falso de phishing paraliza por completo tus respaldos y tu red."
                 },
                 {
                   "sceneId": "phishing_email",
-                  "start": 6.6,
-                  "duration": 2.9,
+                  "start": 5.01,
+                  "duration": 1.97,
                   "mode": "threat",
                   "camera": "push_through",
                   "transition": "whip",
                   "texto": "",
-                  "frase": "Imagina que un correo de phishing engaña a tu equipo y frena toda la operación."
+                  "frase": "Imagina que un correo falso de phishing paraliza por completo tus respaldos y tu red."
+                },
+                {
+                  "sceneId": "ransomware_lock",
+                  "start": 6.98,
+                  "duration": 2.34,
+                  "mode": "resolved",
+                  "camera": "tilt",
+                  "transition": "zoom",
+                  "texto": "Acceso remoto seguro",
+                  "frase": "La inteligencia artificial propone mejoras y un experto valida cada cambio antes de autorizarlo."
+                },
+                {
+                  "sceneId": "remote_access",
+                  "start": 9.32,
+                  "duration": 2.34,
+                  "mode": "resolved",
+                  "camera": "rack_focus",
+                  "transition": "push",
+                  "texto": "",
+                  "frase": "La inteligencia artificial propone mejoras y un experto valida cada cambio antes de autorizarlo."
                 },
                 {
                   "sceneId": "network_map",
-                  "start": 9.5,
-                  "duration": 2.78,
+                  "start": 11.66,
+                  "duration": 2.45,
                   "mode": "resolved",
                   "camera": "tilt",
-                  "transition": "zoom",
-                  "texto": "Firewall empresarial seguro",
-                  "frase": "La solución es instalar un firewall empresarial open source para bloquear amenazas sin licencias costosas."
-                },
-                {
-                  "sceneId": "audit_checklist",
-                  "start": 12.27,
-                  "duration": 2.78,
-                  "mode": "resolved",
-                  "camera": "rack_focus",
-                  "transition": "push",
-                  "texto": "",
-                  "frase": "La solución es instalar un firewall empresarial open source para bloquear amenazas sin licencias costosas."
-                },
-                {
-                  "sceneId": "audit_checklist",
-                  "start": 15.05,
-                  "duration": 2.78,
-                  "mode": "resolved",
-                  "camera": "dolly_in",
                   "transition": "flash",
-                  "texto": "",
-                  "frase": "La solución es instalar un firewall empresarial open source para bloquear amenazas sin licencias costosas."
+                  "texto": "Monitoreo de red protegido",
+                  "frase": "Instalamos un firewall empresarial open source para bloquear amenazas sin pagar licencias costosas."
                 },
                 {
-                  "sceneId": "remote_access",
-                  "start": 17.82,
-                  "duration": 2.63,
-                  "mode": "resolved",
-                  "camera": "tilt",
-                  "transition": "whip",
-                  "texto": "Control y autorización total",
-                  "frase": "La inteligencia artificial propone mejoras, pero un ingeniero revisa y tú autorizas todo por escrito."
-                },
-                {
-                  "sceneId": "remote_access",
-                  "start": 20.45,
-                  "duration": 2.63,
-                  "mode": "resolved",
-                  "camera": "rack_focus",
-                  "transition": "zoom",
-                  "texto": "",
-                  "frase": "La inteligencia artificial propone mejoras, pero un ingeniero revisa y tú autorizas todo por escrito."
-                },
-                {
-                  "sceneId": "remote_access",
-                  "start": 23.07,
-                  "duration": 2.63,
+                  "sceneId": "network_map",
+                  "start": 14.11,
+                  "duration": 2.45,
                   "mode": "resolved",
                   "camera": "dolly_in",
-                  "transition": "push",
+                  "transition": "whip",
                   "texto": "",
-                  "frase": "La inteligencia artificial propone mejoras, pero un ingeniero revisa y tú autorizas todo por escrito."
+                  "frase": "Instalamos un firewall empresarial open source para bloquear amenazas sin pagar licencias costosas."
                 },
                 {
                   "sceneId": "cta_card",
-                  "start": 25.7,
-                  "duration": 5.94,
+                  "start": 16.56,
+                  "duration": 3.96,
                   "mode": "resolved",
                   "camera": "dolly_in",
                   "transition": "flash",
@@ -236,21 +218,19 @@
                 }
               ],
               "sequence": [
-                "network_map:threat",
-                "network_map:threat",
+                "ransomware_lock:threat",
+                "ransomware_lock:threat",
                 "phishing_email:threat",
                 "phishing_email:threat",
+                "ransomware_lock:resolved",
+                "remote_access:resolved",
                 "network_map:resolved",
-                "audit_checklist:resolved",
-                "audit_checklist:resolved",
-                "remote_access:resolved",
-                "remote_access:resolved",
-                "remote_access:resolved",
+                "network_map:resolved",
                 "cta_card:resolved"
               ],
               "distinctScenes": 4,
-              "durationSeconds": 31.64,
-              "bpm": 93.6
+              "durationSeconds": 20.52,
+              "bpm": 117.2
             },
             "audio": {
               "voice": "gemini-3.8-flash-lite-tts",
@@ -261,17 +241,17 @@
               "voiceStats": {
                 "engine": "gemini",
                 "utterances": 1,
-                "durationSeconds": 30.945,
-                "lufs": -20.34,
-                "truePeakDb": -4.25,
-                "normalizeGainDb": 2.55,
+                "durationSeconds": 19.786,
+                "lufs": -20.71,
+                "truePeakDb": -3.74,
+                "normalizeGainDb": 2.04,
                 "postprocess": true
               },
               "music": {
-                "file": "assets/audio/musica/icedavidbeats-dark-trap-beat-for-gaming-modern-powerful-amp-intense-612691.mp3",
-                "title": "icedavidbeats dark trap beat for gaming modern powerful & intense",
-                "bpm": 93.6,
-                "durationSeconds": 169.85,
+                "file": "assets/audio/musica/icedavidbeats-trap-beat-exotic-futuristic-trap-beat-night-amp-urban-612680.mp3",
+                "title": "icedavidbeats trap beat exotic futuristic trap beat night & urban",
+                "bpm": 117.2,
+                "durationSeconds": 153.05,
                 "mood": "tenso",
                 "source": "Pixabay",
                 "license": "Pixabay Content License",
@@ -290,135 +270,127 @@
                 },
                 {
                   "file": "assets/audio/sfx/blip_1.wav",
-                  "at": 3.726
+                  "at": 3.061
                 },
                 {
                   "file": "assets/audio/sfx/tecleo.wav",
-                  "at": 4.026
+                  "at": 3.361
                 },
                 {
                   "file": "assets/audio/sfx/blip_2.wav",
-                  "at": 9.517
+                  "at": 7.003
                 },
                 {
                   "file": "assets/audio/sfx/tecleo.wav",
-                  "at": 9.817
+                  "at": 7.303
                 },
                 {
                   "file": "assets/audio/sfx/blip_3.wav",
-                  "at": 17.843
+                  "at": 11.677
                 },
                 {
                   "file": "assets/audio/sfx/tecleo.wav",
-                  "at": 18.143
+                  "at": 11.977
                 },
                 {
                   "file": "assets/audio/sfx/whoosh.wav",
-                  "at": 3.531
+                  "at": 2.866
                 },
                 {
                   "file": "assets/audio/sfx/whoosh.wav",
-                  "at": 9.322
+                  "at": 6.808
                 },
                 {
                   "file": "assets/audio/sfx/whoosh.wav",
-                  "at": 17.648
+                  "at": 11.482
                 },
                 {
                   "file": "assets/audio/sfx/whoosh.wav",
-                  "at": 25.521
+                  "at": 16.382
                 },
                 {
                   "file": "assets/audio/firma/firma.wav",
-                  "at": 28.14
+                  "at": 18.077
                 },
                 {
-                  "file": "assets/audio/sfx/whoosh.wav",
-                  "at": 0.37
-                },
-                {
-                  "file": "assets/audio/sfx/whoosh.wav",
-                  "at": 1.68
-                },
-                {
-                  "file": "assets/audio/sfx/whoosh.wav",
-                  "at": 2.22
-                },
-                {
-                  "file": "assets/audio/sfx/whoosh.wav",
-                  "at": 3.54
-                },
-                {
-                  "file": "assets/audio/sfx/blip_1.wav",
-                  "at": 4.725
-                },
-                {
-                  "file": "assets/audio/sfx/whoosh.wav",
-                  "at": 6.43
-                },
-                {
-                  "file": "assets/audio/sfx/blip_1.wav",
-                  "at": 7.615
-                },
-                {
-                  "file": "assets/audio/sfx/whoosh.wav",
-                  "at": 9.33
-                },
-                {
-                  "file": "assets/audio/sfx/whoosh.wav",
-                  "at": 10.056
-                },
-                {
-                  "file": "assets/audio/sfx/whoosh.wav",
-                  "at": 12.1
-                },
-                {
-                  "file": "assets/audio/sfx/blip_2.wav",
-                  "at": 13.382
-                },
-                {
-                  "file": "assets/audio/sfx/whoosh.wav",
-                  "at": 14.88
-                },
-                {
-                  "file": "assets/audio/sfx/blip_2.wav",
-                  "at": 16.162
-                },
-                {
-                  "file": "assets/audio/sfx/whoosh.wav",
-                  "at": 17.65
-                },
-                {
-                  "file": "assets/audio/sfx/blip_2.wav",
-                  "at": 18.872
-                },
-                {
-                  "file": "assets/audio/sfx/whoosh.wav",
-                  "at": 20.28
-                },
-                {
-                  "file": "assets/audio/sfx/blip_2.wav",
-                  "at": 21.502
-                },
-                {
-                  "file": "assets/audio/sfx/whoosh.wav",
-                  "at": 22.9
-                },
-                {
-                  "file": "assets/audio/sfx/blip_2.wav",
-                  "at": 24.122
-                },
-                {
-                  "file": "assets/audio/sfx/whoosh.wav",
-                  "at": 25.53
+                  "file": "assets/audio/sfx/tecleo.wav",
+                  "at": 0.38
                 },
                 {
                   "file": "assets/audio/sfx/golpe_grave.wav",
-                  "at": 25.997
+                  "at": 0.836
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 1.35
+                },
+                {
+                  "file": "assets/audio/sfx/tecleo.wav",
+                  "at": 1.9
                 },
                 {
                   "file": "assets/audio/sfx/golpe_grave.wav",
-                  "at": 25.75
+                  "at": 2.356
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 2.87
+                },
+                {
+                  "file": "assets/audio/sfx/blip_1.wav",
+                  "at": 3.729
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 4.84
+                },
+                {
+                  "file": "assets/audio/sfx/blip_1.wav",
+                  "at": 5.699
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 6.81
+                },
+                {
+                  "file": "assets/audio/sfx/tecleo.wav",
+                  "at": 7.565
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 9.15
+                },
+                {
+                  "file": "assets/audio/sfx/blip_2.wav",
+                  "at": 10.256
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 11.49
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 12.15
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 13.94
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 14.6
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 16.39
+                },
+                {
+                  "file": "assets/audio/sfx/golpe_grave.wav",
+                  "at": 16.758
+                },
+                {
+                  "file": "assets/audio/sfx/golpe_grave.wav",
+                  "at": 16.61
                 }
               ],
               "mix": {
@@ -427,99 +399,94 @@
                 "sfxGainDb": -12,
                 "targetLufs": -14,
                 "truePeakDb": -1.5,
-                "lufs": -14.1,
-                "truePeak": -1.7,
-                "voiceActiveRmsDb": -20.28
+                "lufs": -14.19,
+                "truePeak": -1.69,
+                "voiceActiveRmsDb": -20.81
               },
-              "mixSeconds": 3.9
+              "mixSeconds": 3.2
             },
             "audioFinal": {
-              "lufs": -14.11,
-              "truePeakDb": -1.69
+              "lufs": -14.21,
+              "truePeakDb": -1.65
             },
             "contactSheet": "out/2026-12-28/contacto.jpg",
             "contrast": {
               "passed": true,
-              "minRatio": 4.86,
+              "minRatio": 7.24,
               "threshold": 4.5,
               "frames": [
                 {
                   "t": 3,
-                  "main": 4.86,
-                  "subs": 17.77
+                  "main": 7.24,
+                  "subs": 19.09
                 },
                 {
                   "t": 8,
-                  "main": 14.9,
-                  "subs": 16.98
+                  "main": 16.53,
+                  "subs": 19.31
                 },
                 {
                   "t": 14,
-                  "main": 6.12,
-                  "subs": 19.13
-                },
-                {
-                  "t": 20,
-                  "main": 17.31,
-                  "subs": 17.68
+                  "main": 17.2,
+                  "subs": 19.2
                 }
               ]
             },
             "timeline": {
-              "closingStart": 25.696,
-              "taglineStart": 28.14,
+              "closingStart": 16.557,
+              "taglineStart": 18.077,
               "segments": [
                 {
                   "kind": "hook",
                   "start": 0,
-                  "end": 3.706
+                  "end": 3.041
                 },
                 {
                   "kind": "point1",
-                  "start": 3.706,
-                  "end": 9.497
+                  "start": 3.041,
+                  "end": 6.983
                 },
                 {
                   "kind": "point2",
-                  "start": 9.497,
-                  "end": 17.823
+                  "start": 6.983,
+                  "end": 11.657
                 },
                 {
                   "kind": "point3",
-                  "start": 17.823,
-                  "end": 25.696
+                  "start": 11.657,
+                  "end": 16.557
                 },
                 {
                   "kind": "closing",
-                  "start": 25.696,
-                  "end": 30.945
+                  "start": 16.557,
+                  "end": 19.823
                 }
               ]
             },
             "video": "out/2026-12-28/video_1.mp4",
-            "durationSeconds": 31.68,
+            "durationSeconds": 20.544,
             "validation": {
-              "durationSeconds": 31.68,
+              "durationSeconds": 20.544,
               "width": 1080,
               "height": 1920,
-              "fps": 30,
+              "fps": 29.999999999999996,
               "audioCodec": "aac",
               "hasAudio": true
             },
             "llm": {
               "label": "gemini-3.5-flash-lite (respaldo gemini-3.5-flash-lite) en Google AI Studio",
-              "tokensPerSecond": 221.89,
-              "failedValidations": 0
+              "tokensPerSecond": 253.75,
+              "failedValidations": 1
             },
-            "generatedAt": "2026-12-29T00:51:19.364Z",
+            "generatedAt": "2026-12-29T01:13:14.201Z",
             "dryRun": false
           },
-          "sizeBytes": 12043034,
-          "durationSeconds": 31.68,
-          "generatedAt": "2026-12-29T00:51:19.364Z",
-          "updatedAt": "2026-12-29T00:51:19.364Z",
+          "sizeBytes": 8002248,
+          "durationSeconds": 20.544,
+          "generatedAt": "2026-12-29T01:13:14.201Z",
+          "updatedAt": "2026-12-29T01:13:14.201Z",
           "regenerations": 0,
-          "music": "icedavidbeats-dark-trap-beat-for-gaming-modern-powerful-amp-intense-612691.mp3",
+          "music": "icedavidbeats-trap-beat-exotic-futuristic-trap-beat-night-amp-urban-612680.mp3",
           "networks": {
             "linkedin": {
               "status": "NO_SUBIDO"
@@ -536,15 +503,6 @@
             "tiktok": {
               "status": "NO_SUBIDO"
             }
-          },
-          "fileId": "BAACAgEAAxkDAANXazMEDJtw7ukd8tmFKUJfYvO61tEAAgcIAAKMiJhFKCYMIDTgVBU9BA",
-          "approval": {
-            "messageId": 87,
-            "chatId": "9182694273",
-            "sentMark": 29974723.633333333,
-            "lastReminderMark": 29974723.633333333,
-            "reminders": 0,
-            "reminderMessageIds": []
           }
         }
       },
@@ -558,7 +516,8 @@
   "saturdayPillarIndex": 0,
   "musicLastUsed": [
     "bykenneth-cyber-eclipse-353492.mp3",
-    "icedavidbeats-dark-trap-beat-for-gaming-modern-powerful-amp-intense-612691.mp3"
+    "icedavidbeats-dark-trap-beat-for-gaming-modern-powerful-amp-intense-612691.mp3",
+    "icedavidbeats-trap-beat-exotic-futuristic-trap-beat-night-amp-urban-612680.mp3"
   ],
   "telegramOffset": 869161238,
   "voiceProfile": "J"
