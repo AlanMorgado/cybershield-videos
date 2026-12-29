@@ -1295,26 +1295,18 @@
               "checkedAt": "2026-12-29T05:03:57.274Z"
             },
             "facebook": {
-              "status": "ERROR",
+              "status": "NO_SUBIDO",
               "plannedAt": "2026-12-29T17:30:00.000Z",
               "plannedDate": "2026-12-29",
               "plannedTime": "11:30",
-              "moved": false,
-              "error": "Buffer createPost: Invalid post: Facebook posts require a type (post, story, or reel).",
-              "errorCode": "CREATE_FAILED",
-              "errorAt": "2026-12-29T05:00:33.035Z",
-              "postId": null
+              "moved": false
             },
             "instagram": {
-              "status": "ERROR",
+              "status": "NO_SUBIDO",
               "plannedAt": "2026-12-29T17:30:00.000Z",
               "plannedDate": "2026-12-29",
               "plannedTime": "11:30",
-              "moved": false,
-              "error": "Buffer createPost: Invalid post: Instagram posts require a type (post, story, or reel).",
-              "errorCode": "CREATE_FAILED",
-              "errorAt": "2026-12-29T05:00:34.513Z",
-              "postId": null
+              "moved": false
             },
             "youtube": {
               "status": "PROGRAMADO",
@@ -1353,8 +1345,8 @@
             "reminderMessageIds": []
           },
           "decision": {
-            "action": "aprobar",
-            "at": "2026-12-29T05:00:21.655Z",
+            "action": "pendiente",
+            "at": "2026-12-29T05:04:00.274Z",
             "targetDate": "2026-12-29"
           },
           "bufferAsset": {
