@@ -5,7 +5,7 @@
       "videos": {
         "1": {
           "index": 1,
-          "status": "APROBADO",
+          "status": "PROGRAMADO",
           "seriesId": "alerta",
           "series": "Alerta de la semana",
           "pillar": "Seguridad Informática",
