@@ -1,0 +1,11 @@
+name: Latido 2
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+
+jobs:
+  latido:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "latido2 $(date -u +%H:%M)"
