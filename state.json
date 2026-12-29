@@ -5,7 +5,7 @@
       "videos": {
         "1": {
           "index": 1,
-          "status": "OMITIDO",
+          "status": "APROBADO",
           "seriesId": "alerta",
           "series": "Alerta de la semana",
           "pillar": "Seguridad Informática",
@@ -489,19 +489,39 @@
           "music": "icedavidbeats-trap-beat-exotic-futuristic-trap-beat-night-amp-urban-612680.mp3",
           "networks": {
             "linkedin": {
-              "status": "NO_SUBIDO"
+              "status": "NO_SUBIDO",
+              "plannedAt": "2026-12-29T19:55:00.000Z",
+              "plannedDate": "2026-12-29",
+              "plannedTime": "13:55",
+              "moved": false
             },
             "facebook": {
-              "status": "NO_SUBIDO"
+              "status": "NO_SUBIDO",
+              "plannedAt": "2026-12-29T19:55:00.000Z",
+              "plannedDate": "2026-12-29",
+              "plannedTime": "13:55",
+              "moved": false
             },
             "instagram": {
-              "status": "NO_SUBIDO"
+              "status": "NO_SUBIDO",
+              "plannedAt": "2026-12-29T19:55:00.000Z",
+              "plannedDate": "2026-12-29",
+              "plannedTime": "13:55",
+              "moved": false
             },
             "youtube": {
-              "status": "NO_SUBIDO"
+              "status": "NO_SUBIDO",
+              "plannedAt": "2026-12-29T19:55:00.000Z",
+              "plannedDate": "2026-12-29",
+              "plannedTime": "13:55",
+              "moved": false
             },
             "tiktok": {
-              "status": "NO_SUBIDO"
+              "status": "NO_SUBIDO",
+              "plannedAt": "2026-12-29T19:55:00.000Z",
+              "plannedDate": "2026-12-29",
+              "plannedTime": "13:55",
+              "moved": false
             }
           },
           "fileId": "BAACAgEAAxkDAANbazMJLvmYzyH-qrCkyVJPIiBm3ZYAAg0IAAKMiJhFh3ijvXWBUrM9BA",
@@ -514,8 +534,9 @@
             "reminderMessageIds": []
           },
           "decision": {
-            "action": "deadline",
-            "at": "2026-12-29T01:41:32.252Z"
+            "action": "pendiente",
+            "at": "2026-12-29T19:41:25.077Z",
+            "targetDate": "2026-12-29"
           }
         }
       },
