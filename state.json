@@ -1448,7 +1448,9 @@
   },
   "pendingReminders": {
     "date": "2026-12-29",
-    "counts": {}
+    "counts": {
+      "2026-12-28#1": 1
+    }
   },
   "pendingMessages": {
     "2026-12-28#1": 104
