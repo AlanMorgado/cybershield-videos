@@ -183,9 +183,17 @@ async function download(url, dest) {
   return dest;
 }
 
+/** ffmpeg completo: el del sistema (o FFMPEG_PATH); el de Remotion es una build recortada. */
+function stockFfmpeg() {
+  if (process.env.FFMPEG_PATH && fs.existsSync(process.env.FFMPEG_PATH)) return process.env.FFMPEG_PATH;
+  const probe = spawnSync('ffmpeg', ['-version'], { encoding: 'utf8' });
+  if (probe.status === 0) return 'ffmpeg';
+  return findFfmpeg();
+}
+
 function ffmpeg(args) {
-  const res = spawnSync(findFfmpeg(), ['-hide_banner', '-loglevel', 'error', '-y', ...args], { encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 });
-  if (res.status !== 0) throw new Error(`ffmpeg: ${(res.stderr || '').trim().split('\n').pop() || 'sin detalle'}`);
+  const res = spawnSync(stockFfmpeg(), ['-hide_banner', '-loglevel', 'error', '-y', ...args], { encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 });
+  if (res.status !== 0) throw new Error(`ffmpeg: ${(res.stderr || '').trim().split('\n').slice(-2).join(' ') || 'sin detalle'}`);
 }
 
 /** Convierte a 1080x1920 H.264 (<= max_megabytes) y crea el fondo pequeno desenfocado (barato de decodificar). */
@@ -324,10 +332,11 @@ export async function seedStock({ cfg, dryRun = false, maxClips = null } = {}) {
       }
     }
   }
-  if (!dryRun) {
+  // La marca de "ya corrio hoy" solo se guarda si la corrida sirvio (agrego clips o no hubo errores).
+  if (!dryRun && (results.added > 0 || results.errors.length === 0)) {
     manifest.lastSeedDate = today;
-    saveManifest(cfg, manifest);
   }
+  if (!dryRun) saveManifest(cfg, manifest);
   return { ...results, total: manifest.clips.length };
 }
 
