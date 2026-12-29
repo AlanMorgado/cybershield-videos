@@ -538,7 +538,13 @@
             "at": "2026-12-29T19:41:25.077Z",
             "targetDate": "2026-12-29"
           },
-          "lastAutoRetryAt": "2026-12-29T19:48:53.620Z"
+          "lastAutoRetryAt": "2026-12-29T19:48:53.620Z",
+          "bufferAsset": {
+            "id": "6b340ea92a84d7a2711d754c",
+            "status": "ready",
+            "source": "out/2026-12-28/video_1.mp4",
+            "uploadedAt": "2026-12-29T19:48:58.736Z"
+          }
         }
       },
       "plan": {
