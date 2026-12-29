@@ -529,7 +529,7 @@
       "videos": {
         "1": {
           "index": 1,
-          "status": "PENDIENTE_APROBACION",
+          "status": "APROBADO",
           "seriesId": "tip",
           "series": "Tip práctico",
           "pillar": "Soluciones en la Nube",
@@ -1281,19 +1281,39 @@
           "music": "amadozapana-corporate-pop-inspiration-314789.mp3",
           "networks": {
             "linkedin": {
-              "status": "NO_SUBIDO"
+              "status": "NO_SUBIDO",
+              "plannedAt": "2026-12-29T17:30:00.000Z",
+              "plannedDate": "2026-12-29",
+              "plannedTime": "11:30",
+              "moved": false
             },
             "facebook": {
-              "status": "NO_SUBIDO"
+              "status": "NO_SUBIDO",
+              "plannedAt": "2026-12-29T17:30:00.000Z",
+              "plannedDate": "2026-12-29",
+              "plannedTime": "11:30",
+              "moved": false
             },
             "instagram": {
-              "status": "NO_SUBIDO"
+              "status": "NO_SUBIDO",
+              "plannedAt": "2026-12-29T17:30:00.000Z",
+              "plannedDate": "2026-12-29",
+              "plannedTime": "11:30",
+              "moved": false
             },
             "youtube": {
-              "status": "NO_SUBIDO"
+              "status": "NO_SUBIDO",
+              "plannedAt": "2026-12-29T17:30:00.000Z",
+              "plannedDate": "2026-12-29",
+              "plannedTime": "11:30",
+              "moved": false
             },
             "tiktok": {
-              "status": "NO_SUBIDO"
+              "status": "NO_SUBIDO",
+              "plannedAt": "2026-12-29T17:30:00.000Z",
+              "plannedDate": "2026-12-29",
+              "plannedTime": "11:30",
+              "moved": false
             }
           },
           "fileId": "BAACAgEAAxkDAANjazM9tl3kV41MZYr7fUlSM3tDizoAAjkIAAKMiJhF2NYKP3f_ygU9BA",
@@ -1302,6 +1322,11 @@
             "chatId": "9182694273",
             "sentAt": "2026-12-29T04:57:27.233Z",
             "reminderMessageIds": []
+          },
+          "decision": {
+            "action": "aprobar",
+            "at": "2026-12-29T05:00:21.655Z",
+            "targetDate": "2026-12-29"
           }
         }
       },
