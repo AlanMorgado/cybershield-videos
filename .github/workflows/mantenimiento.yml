@@ -16,6 +16,10 @@ on:
         description: 'Dia a quitar del estado (AAAA-MM-DD)'
         required: false
         default: ''
+      reset_contadores:
+        description: 'true = reinicia contadores de pendientes, mensajes y offset'
+        required: false
+        default: 'false'
 
 permissions:
   contents: write
@@ -45,4 +49,5 @@ jobs:
           if [ -n "${{ inputs.buffer }}" ]; then ARGS+=(--buffer "${{ inputs.buffer }}"); fi
           if [ -n "${{ inputs.zernio }}" ]; then ARGS+=(--zernio "${{ inputs.zernio }}"); fi
           if [ -n "${{ inputs.dia }}" ]; then ARGS+=(--dia "${{ inputs.dia }}"); fi
+          if [ "${{ inputs.reset_contadores }}" = "true" ]; then ARGS+=(--reset-contadores); fi
           node src/cli.mjs limpiar "${ARGS[@]}"

@@ -40,6 +40,7 @@ function parseArgs(argv) {
     bufferIds: [],
     zernioIds: [],
     dia: null,
+    resetContadores: false,
   };
   let sub = null;
   for (let i = 0; i < rest.length; i += 1) {
@@ -54,6 +55,7 @@ function parseArgs(argv) {
     else if (arg === '--buffer') opts.bufferIds = valueOf(rest, ++i, arg).split(',').map((v) => v.trim()).filter(Boolean);
     else if (arg === '--zernio') opts.zernioIds = valueOf(rest, ++i, arg).split(',').map((v) => v.trim()).filter(Boolean);
     else if (arg === '--dia') opts.dia = valueOf(rest, ++i, arg);
+    else if (arg === '--reset-contadores') opts.resetContadores = true;
     else if (arg === '--max') opts.max = Number(valueOf(rest, ++i, arg));
     else if (arg === '--fuente') opts.fuente = valueOf(rest, ++i, arg);
     else if (arg === '--licencia') opts.licencia = valueOf(rest, ++i, arg);
@@ -109,7 +111,7 @@ async function main() {
   }
   if (command === 'limpiar') {
     const { limpiar } = await import('./mantenimiento.mjs');
-    await limpiar({ bufferIds: opts.bufferIds, zernioIds: opts.zernioIds, dia: opts.dia });
+    await limpiar({ bufferIds: opts.bufferIds, zernioIds: opts.zernioIds, dia: opts.dia, resetContadores: opts.resetContadores });
     return;
   }
   console.log(USAGE);

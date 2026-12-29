@@ -5,8 +5,8 @@ import * as zernio from './zernio.mjs';
 
 const log = createLogger('mantenimiento');
 
-/** Administracion manual: borra posts de Buffer/Zernio y quita un dia del estado. */
-export async function limpiar({ bufferIds = [], zernioIds = [], dia = null } = {}) {
+/** Administracion manual: borra posts de Buffer/Zernio, quita un dia y reinicia contadores. */
+export async function limpiar({ bufferIds = [], zernioIds = [], dia = null, resetContadores = false } = {}) {
   const results = { deletedBuffer: [], deletedZernio: [], errors: [] };
   for (const id of bufferIds) {
     try {
@@ -37,6 +37,15 @@ export async function limpiar({ bufferIds = [], zernioIds = [], dia = null } = {
     } else {
       log.info(`estado: el dia ${dia} no existia.`);
     }
+  }
+  if (resetContadores) {
+    const state = readState(null);
+    state.pendingSummary = null;
+    state.pendingReminders = null;
+    state.pendingMessages = {};
+    state.telegramOffset = null;
+    saveState(state);
+    log.info('estado: contadores de pendientes, mensajes y offset reiniciados.');
   }
   return results;
 }
