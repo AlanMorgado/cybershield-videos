@@ -1295,11 +1295,17 @@
               "checkedAt": "2026-12-29T05:03:57.274Z"
             },
             "facebook": {
-              "status": "NO_SUBIDO",
+              "status": "BORRADOR",
               "plannedAt": "2026-12-29T17:30:00.000Z",
               "plannedDate": "2026-12-29",
               "plannedTime": "11:30",
-              "moved": false
+              "moved": false,
+              "provider": "buffer",
+              "postId": "6b333f4428d8733306e473d6",
+              "channelId": "6b26e23bb77058c04029ca18",
+              "channelName": "Consultoría TI",
+              "providerStatus": "draft",
+              "submittedAt": "2026-12-29T05:04:04.641Z"
             },
             "instagram": {
               "status": "NO_SUBIDO",
