@@ -584,7 +584,10 @@
       "fetchedAt": "2026-12-29T05:00:36.643Z"
     }
   },
-  "pendingSummary": null,
+  "pendingSummary": {
+    "date": "2026-12-29",
+    "at": "2026-12-29T18:14:23.483Z"
+  },
   "pendingReminders": null,
   "pendingMessages": {}
 }
