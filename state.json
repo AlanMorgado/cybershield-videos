@@ -1,535 +1,537 @@
 {
-    "version":  2,
-    "days":  {
-                 "2026-12-28":  {
-                                    "videos":  {
-                                                   "1":  {
-                                                             "index":  1,
-                                                             "status":  "PENDIENTE_APROBACION",
-                                                             "seriesId":  "alerta",
-                                                             "series":  "Alerta de la semana",
-                                                             "pillar":  "Seguridad Informática",
-                                                             "title":  "Alerta de seguridad informática para tu empresa hoy",
-                                                             "video":  "out/2026-12-28/video_1.mp4",
-                                                             "metadata":  "out/2026-12-28/video_1.json",
-                                                             "meta":  {
-                                                                          "date":  "2026-12-28",
-                                                                          "index":  1,
-                                                                          "weekday":  "mon",
-                                                                          "weekdayLabel":  "LUNES",
-                                                                          "isoWeek":  53,
-                                                                          "seriesId":  "alerta",
-                                                                          "series":  "Alerta de la semana",
-                                                                          "theme":  "Alerta de la semana",
-                                                                          "pillar":  "Seguridad Informática",
-                                                                          "service":  "Seguridad Informática",
-                                                                          "title":  "Alerta de seguridad informática para tu empresa hoy",
-                                                                          "youtubeTitle":  "Alerta de seguridad informática para tu empresa hoy",
-                                                                          "hookLine":  "¿Tu red corporativa es segura?",
-                                                                          "hook":  "¿Sabías que un ataque de ransomware puede detener tu operación?",
-                                                                          "points":  [
-                                                                                         "Imagina que un correo falso de phishing paraliza por completo tus respaldos y tu red.",
-                                                                                         "La inteligencia artificial propone mejoras y un experto valida cada cambio antes de autorizarlo.",
-                                                                                         "Instalamos un firewall empresarial open source para bloquear amenazas sin pagar licencias costosas."
-                                                                                     ],
-                                                                          "cta":  "Agenda tu diagnóstico gratuito",
-                                                                          "claims":  {
-                                                                                         "hook":  [
-                                                                                                      "B09",
-                                                                                                      "B05"
-                                                                                                  ],
-                                                                                         "points":  [
-                                                                                                        [
-                                                                                                            "C02",
-                                                                                                            "I03"
-                                                                                                        ],
-                                                                                                        [
-                                                                                                            "R03"
-                                                                                                        ],
-                                                                                                        [
-                                                                                                            "C01"
-                                                                                                        ]
-                                                                                                    ],
-                                                                                         "cta":  [
-                                                                                                     "B04"
-                                                                                                 ]
-                                                                                     },
-                                                                          "tagline":  "Tu información, nuestra prioridad",
-                                                                          "site":  "cybershieldti.net",
-                                                                          "hashtags":  [
-                                                                                           "#ciberseguridad",
-                                                                                           "#empresas",
-                                                                                           "#cloud",
-                                                                                           "#soporte"
-                                                                                       ],
-                                                                          "narration":  "¿Sabías que un ataque de ransomware puede detener tu operación? Imagina que un correo falso de phishing paraliza por completo tus respaldos y tu red. La inteligencia artificial propone mejoras y un experto valida cada cambio antes de autorizarlo. Instalamos un firewall empresarial open source para bloquear amenazas sin pagar licencias costosas. Agenda tu diagnóstico gratuito Tu información, nuestra prioridad.",
-                                                                          "descriptions":  {
-                                                                                               "linkedin":  "Protege la operación de tu empresa en México con expertos en ciberseguridad, redes y continuidad de negocio. Descubre cómo ordenar tus prioridades tecnológicas de forma clara y segura para tu organización.\n\nAgenda tu diagnóstico gratuito: https://cybershieldti.net/?utm_source=linkedin\u0026utm_medium=video\u0026utm_campaign=cybershield-videos-2026-12-28\u0026utm_content=video_1\n\n#ciberseguridad #empresas #cloud #soporte",
-                                                                                               "facebook":  "Evita sorpresas en tu infraestructura tecnológica. Conoce cómo proteger tu información y mantener tu negocio operando todos los días con el respaldo de profesionales en México.\n\nAgenda tu diagnóstico gratuito: https://cybershieldti.net/?utm_source=facebook\u0026utm_medium=video\u0026utm_campaign=cybershield-videos-2026-12-28\u0026utm_content=video_1\n\n#ciberseguridad #empresas #cloud #soporte",
-                                                                                               "instagram":  "La seguridad de tu empresa requiere orden y estrategia. Conoce los servicios de ciberseguridad y soporte para proteger tu información.\n\nAgenda tu diagnóstico gratuito: https://cybershieldti.net/?utm_source=instagram\u0026utm_medium=video\u0026utm_campaign=cybershield-videos-2026-12-28\u0026utm_content=video_1\n\n#ciberseguridad #empresas #cloud #soporte",
-                                                                                               "youtube":  "Alerta de seguridad para empresas. Conoce los riesgos frecuentes en redes y cómo proteger tu información en México.\n\nAgenda tu diagnóstico gratuito: https://cybershieldti.net/?utm_source=youtube\u0026utm_medium=video\u0026utm_campaign=cybershield-videos-2026-12-28\u0026utm_content=video_1\n\n#ciberseguridad #empresas #cloud #soporte",
-                                                                                               "tiktok":  "Protege tu empresa de ataques y mantén tu red segura con soporte especializado.\n\nAgenda tu diagnóstico gratuito: https://cybershieldti.net/?utm_source=tiktok\u0026utm_medium=video\u0026utm_campaign=cybershield-videos-2026-12-28\u0026utm_content=video_1\n\n#ciberseguridad #empresas #cloud #soporte"
-                                                                                           },
-                                                                          "links":  {
-                                                                                        "linkedin":  "https://cybershieldti.net/?utm_source=linkedin\u0026utm_medium=video\u0026utm_campaign=cybershield-videos-2026-12-28\u0026utm_content=video_1",
-                                                                                        "facebook":  "https://cybershieldti.net/?utm_source=facebook\u0026utm_medium=video\u0026utm_campaign=cybershield-videos-2026-12-28\u0026utm_content=video_1",
-                                                                                        "instagram":  "https://cybershieldti.net/?utm_source=instagram\u0026utm_medium=video\u0026utm_campaign=cybershield-videos-2026-12-28\u0026utm_content=video_1",
-                                                                                        "youtube":  "https://cybershieldti.net/?utm_source=youtube\u0026utm_medium=video\u0026utm_campaign=cybershield-videos-2026-12-28\u0026utm_content=video_1",
-                                                                                        "tiktok":  "https://cybershieldti.net/?utm_source=tiktok\u0026utm_medium=video\u0026utm_campaign=cybershield-videos-2026-12-28\u0026utm_content=video_1"
-                                                                                    },
-                                                                          "storyboard":  {
-                                                                                             "escenas":  [
-                                                                                                             {
-                                                                                                                 "frase":  "¿Sabías que un ataque de ransomware puede detener tu operación?",
-                                                                                                                 "escena":  "ransomware_lock",
-                                                                                                                 "modo":  "threat",
-                                                                                                                 "camara":  "dolly_in",
-                                                                                                                 "texto":  "Archivos bloqueados por ransomware",
-                                                                                                                 "kind":  "hook"
-                                                                                                             },
-                                                                                                             {
-                                                                                                                 "frase":  "Imagina que un correo falso de phishing paraliza por completo tus respaldos y tu red.",
-                                                                                                                 "escena":  "phishing_email",
-                                                                                                                 "modo":  "threat",
-                                                                                                                 "camara":  "shake",
-                                                                                                                 "texto":  "Peligroso correo de phishing",
-                                                                                                                 "kind":  "point1"
-                                                                                                             },
-                                                                                                             {
-                                                                                                                 "frase":  "La inteligencia artificial propone mejoras y un experto valida cada cambio antes de autorizarlo.",
-                                                                                                                 "escena":  "remote_access",
-                                                                                                                 "modo":  "resolved",
-                                                                                                                 "camara":  "rack_focus",
-                                                                                                                 "texto":  "Acceso remoto seguro",
-                                                                                                                 "kind":  "point2"
-                                                                                                             },
-                                                                                                             {
-                                                                                                                 "frase":  "Instalamos un firewall empresarial open source para bloquear amenazas sin pagar licencias costosas.",
-                                                                                                                 "escena":  "network_map",
-                                                                                                                 "modo":  "resolved",
-                                                                                                                 "camara":  "orbit",
-                                                                                                                 "texto":  "Monitoreo de red protegido",
-                                                                                                                 "kind":  "point3"
-                                                                                                             },
-                                                                                                             {
-                                                                                                                 "frase":  "Agenda tu diagnóstico gratuito",
-                                                                                                                 "escena":  "cta_card",
-                                                                                                                 "modo":  "resolved",
-                                                                                                                 "camara":  "crash_zoom",
-                                                                                                                 "texto":  "Solicita tu auditoría hoy",
-                                                                                                                 "kind":  "closing"
-                                                                                                             }
-                                                                                                         ],
-                                                                                             "genericas":  1,
-                                                                                             "distintas":  4,
-                                                                                             "ratioGenericas":  0.25
-                                                                                         },
-                                                                          "montaje":  {
-                                                                                          "shots":  [
-                                                                                                        {
-                                                                                                            "sceneId":  "ransomware_lock",
-                                                                                                            "start":  0,
-                                                                                                            "duration":  1.52,
-                                                                                                            "mode":  "threat",
-                                                                                                            "camera":  "shake",
-                                                                                                            "transition":  "cut",
-                                                                                                            "texto":  "Archivos bloqueados por ransomware",
-                                                                                                            "frase":  "¿Sabías que un ataque de ransomware puede detener tu operación?"
-                                                                                                        },
-                                                                                                        {
-                                                                                                            "sceneId":  "ransomware_lock",
-                                                                                                            "start":  1.52,
-                                                                                                            "duration":  1.52,
-                                                                                                            "mode":  "threat",
-                                                                                                            "camera":  "speed_ramp",
-                                                                                                            "transition":  "push",
-                                                                                                            "texto":  "",
-                                                                                                            "frase":  "¿Sabías que un ataque de ransomware puede detener tu operación?"
-                                                                                                        },
-                                                                                                        {
-                                                                                                            "sceneId":  "phishing_email",
-                                                                                                            "start":  3.04,
-                                                                                                            "duration":  1.97,
-                                                                                                            "mode":  "threat",
-                                                                                                            "camera":  "rack_focus",
-                                                                                                            "transition":  "flash",
-                                                                                                            "texto":  "Peligroso correo de phishing",
-                                                                                                            "frase":  "Imagina que un correo falso de phishing paraliza por completo tus respaldos y tu red."
-                                                                                                        },
-                                                                                                        {
-                                                                                                            "sceneId":  "phishing_email",
-                                                                                                            "start":  5.01,
-                                                                                                            "duration":  1.97,
-                                                                                                            "mode":  "threat",
-                                                                                                            "camera":  "push_through",
-                                                                                                            "transition":  "whip",
-                                                                                                            "texto":  "",
-                                                                                                            "frase":  "Imagina que un correo falso de phishing paraliza por completo tus respaldos y tu red."
-                                                                                                        },
-                                                                                                        {
-                                                                                                            "sceneId":  "ransomware_lock",
-                                                                                                            "start":  6.98,
-                                                                                                            "duration":  2.34,
-                                                                                                            "mode":  "resolved",
-                                                                                                            "camera":  "tilt",
-                                                                                                            "transition":  "zoom",
-                                                                                                            "texto":  "Acceso remoto seguro",
-                                                                                                            "frase":  "La inteligencia artificial propone mejoras y un experto valida cada cambio antes de autorizarlo."
-                                                                                                        },
-                                                                                                        {
-                                                                                                            "sceneId":  "remote_access",
-                                                                                                            "start":  9.32,
-                                                                                                            "duration":  2.34,
-                                                                                                            "mode":  "resolved",
-                                                                                                            "camera":  "rack_focus",
-                                                                                                            "transition":  "push",
-                                                                                                            "texto":  "",
-                                                                                                            "frase":  "La inteligencia artificial propone mejoras y un experto valida cada cambio antes de autorizarlo."
-                                                                                                        },
-                                                                                                        {
-                                                                                                            "sceneId":  "network_map",
-                                                                                                            "start":  11.66,
-                                                                                                            "duration":  2.45,
-                                                                                                            "mode":  "resolved",
-                                                                                                            "camera":  "tilt",
-                                                                                                            "transition":  "flash",
-                                                                                                            "texto":  "Monitoreo de red protegido",
-                                                                                                            "frase":  "Instalamos un firewall empresarial open source para bloquear amenazas sin pagar licencias costosas."
-                                                                                                        },
-                                                                                                        {
-                                                                                                            "sceneId":  "network_map",
-                                                                                                            "start":  14.11,
-                                                                                                            "duration":  2.45,
-                                                                                                            "mode":  "resolved",
-                                                                                                            "camera":  "dolly_in",
-                                                                                                            "transition":  "whip",
-                                                                                                            "texto":  "",
-                                                                                                            "frase":  "Instalamos un firewall empresarial open source para bloquear amenazas sin pagar licencias costosas."
-                                                                                                        },
-                                                                                                        {
-                                                                                                            "sceneId":  "cta_card",
-                                                                                                            "start":  16.56,
-                                                                                                            "duration":  3.96,
-                                                                                                            "mode":  "resolved",
-                                                                                                            "camera":  "dolly_in",
-                                                                                                            "transition":  "flash",
-                                                                                                            "texto":  "",
-                                                                                                            "frase":  "cierre"
-                                                                                                        }
-                                                                                                    ],
-                                                                                          "sequence":  [
-                                                                                                           "ransomware_lock:threat",
-                                                                                                           "ransomware_lock:threat",
-                                                                                                           "phishing_email:threat",
-                                                                                                           "phishing_email:threat",
-                                                                                                           "ransomware_lock:resolved",
-                                                                                                           "remote_access:resolved",
-                                                                                                           "network_map:resolved",
-                                                                                                           "network_map:resolved",
-                                                                                                           "cta_card:resolved"
-                                                                                                       ],
-                                                                                          "distinctScenes":  4,
-                                                                                          "durationSeconds":  20.52,
-                                                                                          "bpm":  117.2
-                                                                                      },
-                                                                          "audio":  {
-                                                                                        "voice":  "gemini-3.8-flash-lite-tts",
-                                                                                        "voiceProfile":  "J",
-                                                                                        "voiceLabel":  "J: Gemini TTS (Kore) (gemini gemini-3.8-flash-lite-tts (Kore))",
-                                                                                        "voiceRate":  "+30%",
-                                                                                        "voicePitch":  "+0Hz",
-                                                                                        "voiceStats":  {
-                                                                                                           "engine":  "gemini",
-                                                                                                           "utterances":  1,
-                                                                                                           "durationSeconds":  19.786,
-                                                                                                           "lufs":  -20.71,
-                                                                                                           "truePeakDb":  -3.74,
-                                                                                                           "normalizeGainDb":  2.04,
-                                                                                                           "postprocess":  true
-                                                                                                       },
-                                                                                        "music":  {
-                                                                                                      "file":  "assets/audio/musica/icedavidbeats-trap-beat-exotic-futuristic-trap-beat-night-amp-urban-612680.mp3",
-                                                                                                      "title":  "icedavidbeats trap beat exotic futuristic trap beat night \u0026 urban",
-                                                                                                      "bpm":  117.2,
-                                                                                                      "durationSeconds":  153.05,
-                                                                                                      "mood":  "tenso",
-                                                                                                      "source":  "Pixabay",
-                                                                                                      "license":  "Pixabay Content License",
-                                                                                                      "licenseUrl":  "https://pixabay.com/service/license-summary/",
-                                                                                                      "url":  null,
-                                                                                                      "outOfRange":  false
-                                                                                                  },
-                                                                                        "sfx":  [
-                                                                                                    {
-                                                                                                        "file":  "assets/audio/sfx/golpe_grave.wav",
-                                                                                                        "at":  0
-                                                                                                    },
-                                                                                                    {
-                                                                                                        "file":  "assets/audio/sfx/barrido_escaneo.wav",
-                                                                                                        "at":  0.18
-                                                                                                    },
-                                                                                                    {
-                                                                                                        "file":  "assets/audio/sfx/blip_1.wav",
-                                                                                                        "at":  3.061
-                                                                                                    },
-                                                                                                    {
-                                                                                                        "file":  "assets/audio/sfx/tecleo.wav",
-                                                                                                        "at":  3.361
-                                                                                                    },
-                                                                                                    {
-                                                                                                        "file":  "assets/audio/sfx/blip_2.wav",
-                                                                                                        "at":  7.003
-                                                                                                    },
-                                                                                                    {
-                                                                                                        "file":  "assets/audio/sfx/tecleo.wav",
-                                                                                                        "at":  7.303
-                                                                                                    },
-                                                                                                    {
-                                                                                                        "file":  "assets/audio/sfx/blip_3.wav",
-                                                                                                        "at":  11.677
-                                                                                                    },
-                                                                                                    {
-                                                                                                        "file":  "assets/audio/sfx/tecleo.wav",
-                                                                                                        "at":  11.977
-                                                                                                    },
-                                                                                                    {
-                                                                                                        "file":  "assets/audio/sfx/whoosh.wav",
-                                                                                                        "at":  2.866
-                                                                                                    },
-                                                                                                    {
-                                                                                                        "file":  "assets/audio/sfx/whoosh.wav",
-                                                                                                        "at":  6.808
-                                                                                                    },
-                                                                                                    {
-                                                                                                        "file":  "assets/audio/sfx/whoosh.wav",
-                                                                                                        "at":  11.482
-                                                                                                    },
-                                                                                                    {
-                                                                                                        "file":  "assets/audio/sfx/whoosh.wav",
-                                                                                                        "at":  16.382
-                                                                                                    },
-                                                                                                    {
-                                                                                                        "file":  "assets/audio/firma/firma.wav",
-                                                                                                        "at":  18.077
-                                                                                                    },
-                                                                                                    {
-                                                                                                        "file":  "assets/audio/sfx/tecleo.wav",
-                                                                                                        "at":  0.38
-                                                                                                    },
-                                                                                                    {
-                                                                                                        "file":  "assets/audio/sfx/golpe_grave.wav",
-                                                                                                        "at":  0.836
-                                                                                                    },
-                                                                                                    {
-                                                                                                        "file":  "assets/audio/sfx/whoosh.wav",
-                                                                                                        "at":  1.35
-                                                                                                    },
-                                                                                                    {
-                                                                                                        "file":  "assets/audio/sfx/tecleo.wav",
-                                                                                                        "at":  1.9
-                                                                                                    },
-                                                                                                    {
-                                                                                                        "file":  "assets/audio/sfx/golpe_grave.wav",
-                                                                                                        "at":  2.356
-                                                                                                    },
-                                                                                                    {
-                                                                                                        "file":  "assets/audio/sfx/whoosh.wav",
-                                                                                                        "at":  2.87
-                                                                                                    },
-                                                                                                    {
-                                                                                                        "file":  "assets/audio/sfx/blip_1.wav",
-                                                                                                        "at":  3.729
-                                                                                                    },
-                                                                                                    {
-                                                                                                        "file":  "assets/audio/sfx/whoosh.wav",
-                                                                                                        "at":  4.84
-                                                                                                    },
-                                                                                                    {
-                                                                                                        "file":  "assets/audio/sfx/blip_1.wav",
-                                                                                                        "at":  5.699
-                                                                                                    },
-                                                                                                    {
-                                                                                                        "file":  "assets/audio/sfx/whoosh.wav",
-                                                                                                        "at":  6.81
-                                                                                                    },
-                                                                                                    {
-                                                                                                        "file":  "assets/audio/sfx/tecleo.wav",
-                                                                                                        "at":  7.565
-                                                                                                    },
-                                                                                                    {
-                                                                                                        "file":  "assets/audio/sfx/whoosh.wav",
-                                                                                                        "at":  9.15
-                                                                                                    },
-                                                                                                    {
-                                                                                                        "file":  "assets/audio/sfx/blip_2.wav",
-                                                                                                        "at":  10.256
-                                                                                                    },
-                                                                                                    {
-                                                                                                        "file":  "assets/audio/sfx/whoosh.wav",
-                                                                                                        "at":  11.49
-                                                                                                    },
-                                                                                                    {
-                                                                                                        "file":  "assets/audio/sfx/whoosh.wav",
-                                                                                                        "at":  12.15
-                                                                                                    },
-                                                                                                    {
-                                                                                                        "file":  "assets/audio/sfx/whoosh.wav",
-                                                                                                        "at":  13.94
-                                                                                                    },
-                                                                                                    {
-                                                                                                        "file":  "assets/audio/sfx/whoosh.wav",
-                                                                                                        "at":  14.6
-                                                                                                    },
-                                                                                                    {
-                                                                                                        "file":  "assets/audio/sfx/whoosh.wav",
-                                                                                                        "at":  16.39
-                                                                                                    },
-                                                                                                    {
-                                                                                                        "file":  "assets/audio/sfx/golpe_grave.wav",
-                                                                                                        "at":  16.758
-                                                                                                    },
-                                                                                                    {
-                                                                                                        "file":  "assets/audio/sfx/golpe_grave.wav",
-                                                                                                        "at":  16.61
-                                                                                                    }
-                                                                                                ],
-                                                                                        "mix":  {
-                                                                                                    "musicGainDb":  -20,
-                                                                                                    "musicPauseGainDb":  -8,
-                                                                                                    "sfxGainDb":  -12,
-                                                                                                    "targetLufs":  -14,
-                                                                                                    "truePeakDb":  -1.5,
-                                                                                                    "lufs":  -14.19,
-                                                                                                    "truePeak":  -1.69,
-                                                                                                    "voiceActiveRmsDb":  -20.81
-                                                                                                },
-                                                                                        "mixSeconds":  3.2
-                                                                                    },
-                                                                          "audioFinal":  {
-                                                                                             "lufs":  -14.21,
-                                                                                             "truePeakDb":  -1.65
-                                                                                         },
-                                                                          "contactSheet":  "out/2026-12-28/contacto.jpg",
-                                                                          "contrast":  {
-                                                                                           "passed":  true,
-                                                                                           "minRatio":  7.24,
-                                                                                           "threshold":  4.5,
-                                                                                           "frames":  [
-                                                                                                          {
-                                                                                                              "t":  3,
-                                                                                                              "main":  7.24,
-                                                                                                              "subs":  19.09
-                                                                                                          },
-                                                                                                          {
-                                                                                                              "t":  8,
-                                                                                                              "main":  16.53,
-                                                                                                              "subs":  19.31
-                                                                                                          },
-                                                                                                          {
-                                                                                                              "t":  14,
-                                                                                                              "main":  17.2,
-                                                                                                              "subs":  19.2
-                                                                                                          }
-                                                                                                      ]
-                                                                                       },
-                                                                          "timeline":  {
-                                                                                           "closingStart":  16.557,
-                                                                                           "taglineStart":  18.077,
-                                                                                           "segments":  [
-                                                                                                            {
-                                                                                                                "kind":  "hook",
-                                                                                                                "start":  0,
-                                                                                                                "end":  3.041
-                                                                                                            },
-                                                                                                            {
-                                                                                                                "kind":  "point1",
-                                                                                                                "start":  3.041,
-                                                                                                                "end":  6.983
-                                                                                                            },
-                                                                                                            {
-                                                                                                                "kind":  "point2",
-                                                                                                                "start":  6.983,
-                                                                                                                "end":  11.657
-                                                                                                            },
-                                                                                                            {
-                                                                                                                "kind":  "point3",
-                                                                                                                "start":  11.657,
-                                                                                                                "end":  16.557
-                                                                                                            },
-                                                                                                            {
-                                                                                                                "kind":  "closing",
-                                                                                                                "start":  16.557,
-                                                                                                                "end":  19.823
-                                                                                                            }
-                                                                                                        ]
-                                                                                       },
-                                                                          "video":  "out/2026-12-28/video_1.mp4",
-                                                                          "durationSeconds":  20.544,
-                                                                          "validation":  {
-                                                                                             "durationSeconds":  20.544,
-                                                                                             "width":  1080,
-                                                                                             "height":  1920,
-                                                                                             "fps":  29.999999999999996,
-                                                                                             "audioCodec":  "aac",
-                                                                                             "hasAudio":  true
-                                                                                         },
-                                                                          "llm":  {
-                                                                                      "label":  "gemini-3.5-flash-lite (respaldo gemini-3.5-flash-lite) en Google AI Studio",
-                                                                                      "tokensPerSecond":  253.75,
-                                                                                      "failedValidations":  1
-                                                                                  },
-                                                                          "generatedAt":  "2026-12-29T01:13:14.201Z",
-                                                                          "dryRun":  false
-                                                                      },
-                                                             "sizeBytes":  8002248,
-                                                             "durationSeconds":  20.544,
-                                                             "generatedAt":  "2026-12-29T01:13:14.201Z",
-                                                             "updatedAt":  "2026-12-29T01:13:14.201Z",
-                                                             "regenerations":  0,
-                                                             "music":  "icedavidbeats-trap-beat-exotic-futuristic-trap-beat-night-amp-urban-612680.mp3",
-                                                             "networks":  {
-                                                                              "linkedin":  {
-                                                                                               "status":  "NO_SUBIDO"
-                                                                                           },
-                                                                              "facebook":  {
-                                                                                               "status":  "NO_SUBIDO"
-                                                                                           },
-                                                                              "instagram":  {
-                                                                                                "status":  "NO_SUBIDO"
-                                                                                            },
-                                                                              "youtube":  {
-                                                                                              "status":  "NO_SUBIDO"
-                                                                                          },
-                                                                              "tiktok":  {
-                                                                                             "status":  "NO_SUBIDO"
-                                                                                         }
-                                                                          },
-                                                             "fileId":  "BAACAgEAAxkDAANbazMJLvmYzyH-qrCkyVJPIiBm3ZYAAg0IAAKMiJhFh3ijvXWBUrM9BA",
-                                                             "approval":  {
-                                                                              "messageId":  91,
-                                                                              "chatId":  "9182694273",
-                                                                              "sentMark":  29974745.383333333,
-                                                                              "lastReminderMark":  29974745.383333333,
-                                                                              "reminders":  0,
-                                                                              "reminderMessageIds":  [
-
-                                                                                                     ]
-                                                                          }
-                                                         }
-                                               },
-                                    "plan":  {
-                                                 "seriesId":  "alerta",
-                                                 "pillar":  "Seguridad Informática",
-                                                 "pillarIndex":  null
-                                             }
-                                }
-             },
-    "saturdayPillarIndex":  0,
-    "musicLastUsed":  [
-                          "bykenneth-cyber-eclipse-353492.mp3",
-                          "icedavidbeats-dark-trap-beat-for-gaming-modern-powerful-amp-intense-612691.mp3",
-                          "icedavidbeats-trap-beat-exotic-futuristic-trap-beat-night-amp-urban-612680.mp3"
-                      ],
-    "telegramOffset":  869161238,
-    "voiceProfile":  "J"
+  "version": 2,
+  "days": {
+    "2026-12-28": {
+      "videos": {
+        "1": {
+          "index": 1,
+          "status": "OMITIDO",
+          "seriesId": "alerta",
+          "series": "Alerta de la semana",
+          "pillar": "Seguridad Informática",
+          "title": "Alerta de seguridad informática para tu empresa hoy",
+          "video": "out/2026-12-28/video_1.mp4",
+          "metadata": "out/2026-12-28/video_1.json",
+          "meta": {
+            "date": "2026-12-28",
+            "index": 1,
+            "weekday": "mon",
+            "weekdayLabel": "LUNES",
+            "isoWeek": 53,
+            "seriesId": "alerta",
+            "series": "Alerta de la semana",
+            "theme": "Alerta de la semana",
+            "pillar": "Seguridad Informática",
+            "service": "Seguridad Informática",
+            "title": "Alerta de seguridad informática para tu empresa hoy",
+            "youtubeTitle": "Alerta de seguridad informática para tu empresa hoy",
+            "hookLine": "¿Tu red corporativa es segura?",
+            "hook": "¿Sabías que un ataque de ransomware puede detener tu operación?",
+            "points": [
+              "Imagina que un correo falso de phishing paraliza por completo tus respaldos y tu red.",
+              "La inteligencia artificial propone mejoras y un experto valida cada cambio antes de autorizarlo.",
+              "Instalamos un firewall empresarial open source para bloquear amenazas sin pagar licencias costosas."
+            ],
+            "cta": "Agenda tu diagnóstico gratuito",
+            "claims": {
+              "hook": [
+                "B09",
+                "B05"
+              ],
+              "points": [
+                [
+                  "C02",
+                  "I03"
+                ],
+                [
+                  "R03"
+                ],
+                [
+                  "C01"
+                ]
+              ],
+              "cta": [
+                "B04"
+              ]
+            },
+            "tagline": "Tu información, nuestra prioridad",
+            "site": "cybershieldti.net",
+            "hashtags": [
+              "#ciberseguridad",
+              "#empresas",
+              "#cloud",
+              "#soporte"
+            ],
+            "narration": "¿Sabías que un ataque de ransomware puede detener tu operación? Imagina que un correo falso de phishing paraliza por completo tus respaldos y tu red. La inteligencia artificial propone mejoras y un experto valida cada cambio antes de autorizarlo. Instalamos un firewall empresarial open source para bloquear amenazas sin pagar licencias costosas. Agenda tu diagnóstico gratuito Tu información, nuestra prioridad.",
+            "descriptions": {
+              "linkedin": "Protege la operación de tu empresa en México con expertos en ciberseguridad, redes y continuidad de negocio. Descubre cómo ordenar tus prioridades tecnológicas de forma clara y segura para tu organización.\n\nAgenda tu diagnóstico gratuito: https://cybershieldti.net/?utm_source=linkedin&utm_medium=video&utm_campaign=cybershield-videos-2026-12-28&utm_content=video_1\n\n#ciberseguridad #empresas #cloud #soporte",
+              "facebook": "Evita sorpresas en tu infraestructura tecnológica. Conoce cómo proteger tu información y mantener tu negocio operando todos los días con el respaldo de profesionales en México.\n\nAgenda tu diagnóstico gratuito: https://cybershieldti.net/?utm_source=facebook&utm_medium=video&utm_campaign=cybershield-videos-2026-12-28&utm_content=video_1\n\n#ciberseguridad #empresas #cloud #soporte",
+              "instagram": "La seguridad de tu empresa requiere orden y estrategia. Conoce los servicios de ciberseguridad y soporte para proteger tu información.\n\nAgenda tu diagnóstico gratuito: https://cybershieldti.net/?utm_source=instagram&utm_medium=video&utm_campaign=cybershield-videos-2026-12-28&utm_content=video_1\n\n#ciberseguridad #empresas #cloud #soporte",
+              "youtube": "Alerta de seguridad para empresas. Conoce los riesgos frecuentes en redes y cómo proteger tu información en México.\n\nAgenda tu diagnóstico gratuito: https://cybershieldti.net/?utm_source=youtube&utm_medium=video&utm_campaign=cybershield-videos-2026-12-28&utm_content=video_1\n\n#ciberseguridad #empresas #cloud #soporte",
+              "tiktok": "Protege tu empresa de ataques y mantén tu red segura con soporte especializado.\n\nAgenda tu diagnóstico gratuito: https://cybershieldti.net/?utm_source=tiktok&utm_medium=video&utm_campaign=cybershield-videos-2026-12-28&utm_content=video_1\n\n#ciberseguridad #empresas #cloud #soporte"
+            },
+            "links": {
+              "linkedin": "https://cybershieldti.net/?utm_source=linkedin&utm_medium=video&utm_campaign=cybershield-videos-2026-12-28&utm_content=video_1",
+              "facebook": "https://cybershieldti.net/?utm_source=facebook&utm_medium=video&utm_campaign=cybershield-videos-2026-12-28&utm_content=video_1",
+              "instagram": "https://cybershieldti.net/?utm_source=instagram&utm_medium=video&utm_campaign=cybershield-videos-2026-12-28&utm_content=video_1",
+              "youtube": "https://cybershieldti.net/?utm_source=youtube&utm_medium=video&utm_campaign=cybershield-videos-2026-12-28&utm_content=video_1",
+              "tiktok": "https://cybershieldti.net/?utm_source=tiktok&utm_medium=video&utm_campaign=cybershield-videos-2026-12-28&utm_content=video_1"
+            },
+            "storyboard": {
+              "escenas": [
+                {
+                  "frase": "¿Sabías que un ataque de ransomware puede detener tu operación?",
+                  "escena": "ransomware_lock",
+                  "modo": "threat",
+                  "camara": "dolly_in",
+                  "texto": "Archivos bloqueados por ransomware",
+                  "kind": "hook"
+                },
+                {
+                  "frase": "Imagina que un correo falso de phishing paraliza por completo tus respaldos y tu red.",
+                  "escena": "phishing_email",
+                  "modo": "threat",
+                  "camara": "shake",
+                  "texto": "Peligroso correo de phishing",
+                  "kind": "point1"
+                },
+                {
+                  "frase": "La inteligencia artificial propone mejoras y un experto valida cada cambio antes de autorizarlo.",
+                  "escena": "remote_access",
+                  "modo": "resolved",
+                  "camara": "rack_focus",
+                  "texto": "Acceso remoto seguro",
+                  "kind": "point2"
+                },
+                {
+                  "frase": "Instalamos un firewall empresarial open source para bloquear amenazas sin pagar licencias costosas.",
+                  "escena": "network_map",
+                  "modo": "resolved",
+                  "camara": "orbit",
+                  "texto": "Monitoreo de red protegido",
+                  "kind": "point3"
+                },
+                {
+                  "frase": "Agenda tu diagnóstico gratuito",
+                  "escena": "cta_card",
+                  "modo": "resolved",
+                  "camara": "crash_zoom",
+                  "texto": "Solicita tu auditoría hoy",
+                  "kind": "closing"
+                }
+              ],
+              "genericas": 1,
+              "distintas": 4,
+              "ratioGenericas": 0.25
+            },
+            "montaje": {
+              "shots": [
+                {
+                  "sceneId": "ransomware_lock",
+                  "start": 0,
+                  "duration": 1.52,
+                  "mode": "threat",
+                  "camera": "shake",
+                  "transition": "cut",
+                  "texto": "Archivos bloqueados por ransomware",
+                  "frase": "¿Sabías que un ataque de ransomware puede detener tu operación?"
+                },
+                {
+                  "sceneId": "ransomware_lock",
+                  "start": 1.52,
+                  "duration": 1.52,
+                  "mode": "threat",
+                  "camera": "speed_ramp",
+                  "transition": "push",
+                  "texto": "",
+                  "frase": "¿Sabías que un ataque de ransomware puede detener tu operación?"
+                },
+                {
+                  "sceneId": "phishing_email",
+                  "start": 3.04,
+                  "duration": 1.97,
+                  "mode": "threat",
+                  "camera": "rack_focus",
+                  "transition": "flash",
+                  "texto": "Peligroso correo de phishing",
+                  "frase": "Imagina que un correo falso de phishing paraliza por completo tus respaldos y tu red."
+                },
+                {
+                  "sceneId": "phishing_email",
+                  "start": 5.01,
+                  "duration": 1.97,
+                  "mode": "threat",
+                  "camera": "push_through",
+                  "transition": "whip",
+                  "texto": "",
+                  "frase": "Imagina que un correo falso de phishing paraliza por completo tus respaldos y tu red."
+                },
+                {
+                  "sceneId": "ransomware_lock",
+                  "start": 6.98,
+                  "duration": 2.34,
+                  "mode": "resolved",
+                  "camera": "tilt",
+                  "transition": "zoom",
+                  "texto": "Acceso remoto seguro",
+                  "frase": "La inteligencia artificial propone mejoras y un experto valida cada cambio antes de autorizarlo."
+                },
+                {
+                  "sceneId": "remote_access",
+                  "start": 9.32,
+                  "duration": 2.34,
+                  "mode": "resolved",
+                  "camera": "rack_focus",
+                  "transition": "push",
+                  "texto": "",
+                  "frase": "La inteligencia artificial propone mejoras y un experto valida cada cambio antes de autorizarlo."
+                },
+                {
+                  "sceneId": "network_map",
+                  "start": 11.66,
+                  "duration": 2.45,
+                  "mode": "resolved",
+                  "camera": "tilt",
+                  "transition": "flash",
+                  "texto": "Monitoreo de red protegido",
+                  "frase": "Instalamos un firewall empresarial open source para bloquear amenazas sin pagar licencias costosas."
+                },
+                {
+                  "sceneId": "network_map",
+                  "start": 14.11,
+                  "duration": 2.45,
+                  "mode": "resolved",
+                  "camera": "dolly_in",
+                  "transition": "whip",
+                  "texto": "",
+                  "frase": "Instalamos un firewall empresarial open source para bloquear amenazas sin pagar licencias costosas."
+                },
+                {
+                  "sceneId": "cta_card",
+                  "start": 16.56,
+                  "duration": 3.96,
+                  "mode": "resolved",
+                  "camera": "dolly_in",
+                  "transition": "flash",
+                  "texto": "",
+                  "frase": "cierre"
+                }
+              ],
+              "sequence": [
+                "ransomware_lock:threat",
+                "ransomware_lock:threat",
+                "phishing_email:threat",
+                "phishing_email:threat",
+                "ransomware_lock:resolved",
+                "remote_access:resolved",
+                "network_map:resolved",
+                "network_map:resolved",
+                "cta_card:resolved"
+              ],
+              "distinctScenes": 4,
+              "durationSeconds": 20.52,
+              "bpm": 117.2
+            },
+            "audio": {
+              "voice": "gemini-3.8-flash-lite-tts",
+              "voiceProfile": "J",
+              "voiceLabel": "J: Gemini TTS (Kore) (gemini gemini-3.8-flash-lite-tts (Kore))",
+              "voiceRate": "+30%",
+              "voicePitch": "+0Hz",
+              "voiceStats": {
+                "engine": "gemini",
+                "utterances": 1,
+                "durationSeconds": 19.786,
+                "lufs": -20.71,
+                "truePeakDb": -3.74,
+                "normalizeGainDb": 2.04,
+                "postprocess": true
+              },
+              "music": {
+                "file": "assets/audio/musica/icedavidbeats-trap-beat-exotic-futuristic-trap-beat-night-amp-urban-612680.mp3",
+                "title": "icedavidbeats trap beat exotic futuristic trap beat night & urban",
+                "bpm": 117.2,
+                "durationSeconds": 153.05,
+                "mood": "tenso",
+                "source": "Pixabay",
+                "license": "Pixabay Content License",
+                "licenseUrl": "https://pixabay.com/service/license-summary/",
+                "url": null,
+                "outOfRange": false
+              },
+              "sfx": [
+                {
+                  "file": "assets/audio/sfx/golpe_grave.wav",
+                  "at": 0
+                },
+                {
+                  "file": "assets/audio/sfx/barrido_escaneo.wav",
+                  "at": 0.18
+                },
+                {
+                  "file": "assets/audio/sfx/blip_1.wav",
+                  "at": 3.061
+                },
+                {
+                  "file": "assets/audio/sfx/tecleo.wav",
+                  "at": 3.361
+                },
+                {
+                  "file": "assets/audio/sfx/blip_2.wav",
+                  "at": 7.003
+                },
+                {
+                  "file": "assets/audio/sfx/tecleo.wav",
+                  "at": 7.303
+                },
+                {
+                  "file": "assets/audio/sfx/blip_3.wav",
+                  "at": 11.677
+                },
+                {
+                  "file": "assets/audio/sfx/tecleo.wav",
+                  "at": 11.977
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 2.866
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 6.808
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 11.482
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 16.382
+                },
+                {
+                  "file": "assets/audio/firma/firma.wav",
+                  "at": 18.077
+                },
+                {
+                  "file": "assets/audio/sfx/tecleo.wav",
+                  "at": 0.38
+                },
+                {
+                  "file": "assets/audio/sfx/golpe_grave.wav",
+                  "at": 0.836
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 1.35
+                },
+                {
+                  "file": "assets/audio/sfx/tecleo.wav",
+                  "at": 1.9
+                },
+                {
+                  "file": "assets/audio/sfx/golpe_grave.wav",
+                  "at": 2.356
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 2.87
+                },
+                {
+                  "file": "assets/audio/sfx/blip_1.wav",
+                  "at": 3.729
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 4.84
+                },
+                {
+                  "file": "assets/audio/sfx/blip_1.wav",
+                  "at": 5.699
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 6.81
+                },
+                {
+                  "file": "assets/audio/sfx/tecleo.wav",
+                  "at": 7.565
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 9.15
+                },
+                {
+                  "file": "assets/audio/sfx/blip_2.wav",
+                  "at": 10.256
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 11.49
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 12.15
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 13.94
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 14.6
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 16.39
+                },
+                {
+                  "file": "assets/audio/sfx/golpe_grave.wav",
+                  "at": 16.758
+                },
+                {
+                  "file": "assets/audio/sfx/golpe_grave.wav",
+                  "at": 16.61
+                }
+              ],
+              "mix": {
+                "musicGainDb": -20,
+                "musicPauseGainDb": -8,
+                "sfxGainDb": -12,
+                "targetLufs": -14,
+                "truePeakDb": -1.5,
+                "lufs": -14.19,
+                "truePeak": -1.69,
+                "voiceActiveRmsDb": -20.81
+              },
+              "mixSeconds": 3.2
+            },
+            "audioFinal": {
+              "lufs": -14.21,
+              "truePeakDb": -1.65
+            },
+            "contactSheet": "out/2026-12-28/contacto.jpg",
+            "contrast": {
+              "passed": true,
+              "minRatio": 7.24,
+              "threshold": 4.5,
+              "frames": [
+                {
+                  "t": 3,
+                  "main": 7.24,
+                  "subs": 19.09
+                },
+                {
+                  "t": 8,
+                  "main": 16.53,
+                  "subs": 19.31
+                },
+                {
+                  "t": 14,
+                  "main": 17.2,
+                  "subs": 19.2
+                }
+              ]
+            },
+            "timeline": {
+              "closingStart": 16.557,
+              "taglineStart": 18.077,
+              "segments": [
+                {
+                  "kind": "hook",
+                  "start": 0,
+                  "end": 3.041
+                },
+                {
+                  "kind": "point1",
+                  "start": 3.041,
+                  "end": 6.983
+                },
+                {
+                  "kind": "point2",
+                  "start": 6.983,
+                  "end": 11.657
+                },
+                {
+                  "kind": "point3",
+                  "start": 11.657,
+                  "end": 16.557
+                },
+                {
+                  "kind": "closing",
+                  "start": 16.557,
+                  "end": 19.823
+                }
+              ]
+            },
+            "video": "out/2026-12-28/video_1.mp4",
+            "durationSeconds": 20.544,
+            "validation": {
+              "durationSeconds": 20.544,
+              "width": 1080,
+              "height": 1920,
+              "fps": 29.999999999999996,
+              "audioCodec": "aac",
+              "hasAudio": true
+            },
+            "llm": {
+              "label": "gemini-3.5-flash-lite (respaldo gemini-3.5-flash-lite) en Google AI Studio",
+              "tokensPerSecond": 253.75,
+              "failedValidations": 1
+            },
+            "generatedAt": "2026-12-29T01:13:14.201Z",
+            "dryRun": false
+          },
+          "sizeBytes": 8002248,
+          "durationSeconds": 20.544,
+          "generatedAt": "2026-12-29T01:13:14.201Z",
+          "updatedAt": "2026-12-29T01:13:14.201Z",
+          "regenerations": 0,
+          "music": "icedavidbeats-trap-beat-exotic-futuristic-trap-beat-night-amp-urban-612680.mp3",
+          "networks": {
+            "linkedin": {
+              "status": "NO_SUBIDO"
+            },
+            "facebook": {
+              "status": "NO_SUBIDO"
+            },
+            "instagram": {
+              "status": "NO_SUBIDO"
+            },
+            "youtube": {
+              "status": "NO_SUBIDO"
+            },
+            "tiktok": {
+              "status": "NO_SUBIDO"
+            }
+          },
+          "fileId": "BAACAgEAAxkDAANbazMJLvmYzyH-qrCkyVJPIiBm3ZYAAg0IAAKMiJhFh3ijvXWBUrM9BA",
+          "approval": {
+            "messageId": 91,
+            "chatId": "9182694273",
+            "sentMark": 29974745.383333333,
+            "lastReminderMark": 29974745.383333333,
+            "reminders": 0,
+            "reminderMessageIds": []
+          },
+          "decision": {
+            "action": "deadline",
+            "at": "2026-12-29T01:41:32.252Z"
+          }
+        }
+      },
+      "plan": {
+        "seriesId": "alerta",
+        "pillar": "Seguridad Informática",
+        "pillarIndex": null
+      }
+    }
+  },
+  "saturdayPillarIndex": 0,
+  "musicLastUsed": [
+    "bykenneth-cyber-eclipse-353492.mp3",
+    "icedavidbeats-dark-trap-beat-for-gaming-modern-powerful-amp-intense-612691.mp3",
+    "icedavidbeats-trap-beat-exotic-futuristic-trap-beat-night-amp-urban-612680.mp3"
+  ],
+  "telegramOffset": 869161238,
+  "voiceProfile": "J"
 }
