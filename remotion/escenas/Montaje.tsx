@@ -1,11 +1,24 @@
-import type { FC } from 'react';
-import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import type { CSSProperties, FC } from 'react';
+import { AbsoluteFill, Audio, Loop, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { GRAIN_URI } from '../grain';
 import { groupSubtitles, rgba } from '../text';
 import { C, FONT_MONO, FONT_SANS, SAFE, clamp, easeOut, seg, toneColor } from './kit';
 import { CinematicStage, Fuentes, type CameraMove } from './Stage';
 import { SceneById } from './scenes';
 import type { SceneMode } from './types';
+
+export type StockRef = {
+  id: string;
+  file: string;
+  seconds: number;
+  scale: number;
+  posX: number;
+  posY: number;
+  tint: string;
+  flip: boolean;
+  offsetSeconds: number;
+  opacity: number;
+};
 
 export type MontajeShot = {
   sceneId: string;
@@ -17,6 +30,26 @@ export type MontajeShot = {
   texto?: string;
   frase?: string;
   params?: Record<string, unknown>;
+  stock?: { hero?: StockRef | null; backdrop?: StockRef | null } | null;
+};
+
+/** Capa de material de archivo (Pixabay / Coverr): protagonista o fondo tenue teñido en cian/teal. */
+const StockClip: FC<{ clip: StockRef; role: 'hero' | 'backdrop'; fps: number }> = ({ clip, role, fps }) => {
+  const frames = Math.max(1, Math.round((clip.seconds || 6) * fps));
+  const style: CSSProperties = {
+    position: 'absolute',
+    inset: 0,
+    width: '100%',
+    height: '100%',
+    objectFit: 'cover',
+    transform: `scale(${(clip.flip ? -clip.scale : clip.scale).toFixed(3)}) translate(${clip.posX}%, ${clip.posY}%)`,
+    filter: role === 'hero' ? 'saturate(0.82) brightness(0.72) contrast(1.06)' : 'saturate(0.5) brightness(0.5)',
+  };
+  return (
+    <Loop durationInFrames={frames}>
+      <OffthreadVideo src={staticFile(clip.file)} muted style={style} />
+    </Loop>
+  );
 };
 
 export type MontajeProps = {
@@ -44,7 +77,7 @@ export type MontajeProps = {
 
 const ShotView: FC<{ shot: MontajeShot; index: number; loops: MontajeProps['loops']; ctx: MontajeProps }> = ({ shot, index, loops, ctx }) => {
   const frame = useCurrentFrame();
-  const { durationInFrames } = useVideoConfig();
+  const { durationInFrames, fps } = useVideoConfig();
   const p = clamp(frame / Math.max(1, durationInFrames - 1));
   const t = frame / 30;
   const enter = easeOut(clamp(t / 0.3));
@@ -63,10 +96,39 @@ const ShotView: FC<{ shot: MontajeShot; index: number; loops: MontajeProps['loop
   const col = toneColor(shot.mode, index);
   const sceneCtx = { logoSrc: ctx.logoSrc, brandName: ctx.brandName, cta: ctx.cta, tagline: ctx.tagline, site: ctx.site, accent: ctx.accent, accentAlt: ctx.accentAlt };
   const Scene = SceneById(shot.sceneId);
+  const stock = shot.stock ?? null;
+  const hero = stock?.hero ?? null;
+  const backdrop = stock?.backdrop ?? null;
+  const tint = (hero ?? backdrop)?.tint ?? '#2CCFCF';
+  const underlay = stock ? (
+    <>
+      {backdrop ? (
+        <AbsoluteFill style={{ opacity: backdrop.opacity }}>
+          <StockClip clip={backdrop} role="backdrop" fps={fps} />
+        </AbsoluteFill>
+      ) : null}
+      {hero ? (
+        <AbsoluteFill style={{ opacity: 0.82 }}>
+          <StockClip clip={hero} role="hero" fps={fps} />
+        </AbsoluteFill>
+      ) : null}
+      <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(2,10,14,0.5) 0%, rgba(2,10,14,0.2) 34%, rgba(2,10,14,0.72) 100%)` }} />
+      <AbsoluteFill style={{ background: `radial-gradient(75% 55% at 50% 40%, ${rgba(tint, 0.22)} 0%, transparent 72%)` }} />
+    </>
+  ) : null;
   return (
     <AbsoluteFill style={{ backgroundColor: C.bg }}>
       <AbsoluteFill style={{ transform: `translateX(${tx}%) scale(${scale.toFixed(3)})`, filter: blur > 0.05 ? `blur(${blur.toFixed(2)}px)` : undefined }}>
-        <CinematicStage camera={shot.camera} p={p} tone={shot.mode} color={col} seed={index + 1} loops={loops}>
+        <CinematicStage
+          camera={shot.camera}
+          p={p}
+          tone={shot.mode}
+          color={col}
+          seed={index + 1}
+          loops={loops}
+          underlay={underlay}
+          bg={stock ? 'transparent' : C.bg}
+        >
           <Scene p={p} mode={shot.mode} params={shot.params} ctx={sceneCtx} />
         </CinematicStage>
       </AbsoluteFill>

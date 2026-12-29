@@ -77,21 +77,25 @@ export async function mixAudio({ cfg, workVideoDir, timeline, music, log, extraC
   const voiceWav = path.join(workVideoDir, 'voice44.wav');
   const premixWav = path.join(workVideoDir, 'premix.wav');
   const mixWav = path.join(workVideoDir, 'mix.wav');
-  if (!fs.existsSync(voiceMp3)) throw new UserFacingError('No existe work/voice.mp3 para mezclar el audio.');
-
-  ffmpeg(['-y', '-i', voiceMp3, '-ar', '44100', '-ac', '2', '-c:a', 'pcm_s16le', voiceWav]);
-
-  // La pista puede venir a 48 kHz u otra frecuencia: se lleva a 44.1 kHz estereo igual que la voz.
-  let musicWav = null;
-  if (music) {
-    musicWav = path.join(workVideoDir, 'music44.wav');
-    ffmpeg(['-y', '-i', abs(path.join('assets/audio/musica', music.file)), '-ar', '44100', '-ac', '2', '-c:a', 'pcm_s16le', musicWav]);
-  }
+  if (!fs.existsSync(voiceMp3)) throw new UserFacingError('Audio incompleto: no existe work/voice.mp3 para mezclar.');
+  if (!music) throw new UserFacingError('Audio incompleto: falta la pista de música del catálogo.');
+  const musicPath = abs(path.join('assets/audio/musica', music.file));
+  if (!fs.existsSync(musicPath)) throw new UserFacingError(`Audio incompleto: falta la pista ${music.file} en assets/audio/musica.`);
 
   const cues = [
     ...buildCues(timeline.segments, timeline.taglineStart),
     ...extraCues.map((c) => ({ file: abs(c.file), at: Math.max(0, Number(Number(c.at).toFixed(3))) })),
   ];
+  const missing = cues.filter((cue) => !fs.existsSync(cue.file)).map((cue) => path.basename(cue.file));
+  if (missing.length) {
+    throw new UserFacingError(`Audio incompleto: faltan efectos o firma sonora (${[...new Set(missing)].join(', ')}). El video no se manda a aprobación.`);
+  }
+
+  ffmpeg(['-y', '-i', voiceMp3, '-ar', '44100', '-ac', '2', '-c:a', 'pcm_s16le', voiceWav]);
+
+  // La pista puede venir a 48 kHz u otra frecuencia: se lleva a 44.1 kHz estereo igual que la voz.
+  const musicWav = path.join(workVideoDir, 'music44.wav');
+  ffmpeg(['-y', '-i', musicPath, '-ar', '44100', '-ac', '2', '-c:a', 'pcm_s16le', musicWav]);
   const duration = Number((timeline.durationSeconds + cfg.video.hold_seconds).toFixed(3));
   const job = {
     voice: voiceWav,

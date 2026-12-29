@@ -7,6 +7,15 @@ export type CameraMove = 'crash_zoom' | 'dolly_in' | 'orbit' | 'tilt' | 'whip_pa
 
 /** Camara virtual: transforma el plano en 3D (CSS) segun el movimiento y el progreso. */
 export function cameraTransform(camera: CameraMove, p: number, seed = 1): { transform: string; blur: number; opacity: number } {
+  const base = cameraTransformRaw(camera, p, seed);
+  // Micro-movimiento de camara en mano (suave, sembrado): evita el aspecto rigido de robot.
+  const hx = Math.sin(p * 9.1 + seed * 1.7) * 0.22;
+  const hy = Math.cos(p * 7.3 + seed * 0.9) * 0.18;
+  const hr = Math.sin(p * 5.7 + seed * 1.3) * 0.1;
+  return { ...base, transform: `translate(${hx.toFixed(3)}%, ${hy.toFixed(3)}%) rotate(${hr.toFixed(3)}deg) ${base.transform}` };
+}
+
+function cameraTransformRaw(camera: CameraMove, p: number, seed = 1): { transform: string; blur: number; opacity: number } {
   switch (camera) {
     case 'crash_zoom': {
       const fast = easeOutExpo(Math.min(1, p / 0.32));
@@ -96,7 +105,7 @@ export const LensLayer: FC<{ color: string; p: number; seed?: number; loops?: { 
 };
 
 /** Escenario cinematografico: plano con perspectiva 3D + capa de lente. */
-export const CinematicStage: FC<{ camera: CameraMove; p: number; tone: 'threat' | 'resolved'; color: string; seed?: number; loops?: { grano: string; destello: string } | null; children?: ReactNode; lens?: boolean }> = ({
+export const CinematicStage: FC<{ camera: CameraMove; p: number; tone: 'threat' | 'resolved'; color: string; seed?: number; loops?: { grano: string; destello: string } | null; children?: ReactNode; lens?: boolean; underlay?: ReactNode; bg?: string }> = ({
   camera,
   p,
   color,
@@ -104,13 +113,16 @@ export const CinematicStage: FC<{ camera: CameraMove; p: number; tone: 'threat' 
   loops = null,
   children,
   lens = true,
+  underlay = null,
+  bg = C.bg,
 }) => {
   const cam = cameraTransform(camera, p, seed);
   const blur = cam.blur > 0.05 ? `blur(${cam.blur.toFixed(2)}px)` : undefined;
   return (
-    <AbsoluteFill style={{ backgroundColor: C.bg, overflow: 'hidden' }}>
+    <AbsoluteFill style={{ backgroundColor: bg, overflow: 'hidden' }}>
       <AbsoluteFill style={{ perspective: 1500, perspectiveOrigin: '50% 46%' }}>
         <AbsoluteFill style={{ width: W, height: H, transformOrigin: '50% 48%', transform: cam.transform, opacity: cam.opacity, filter: blur }}>
+          {underlay}
           {children}
         </AbsoluteFill>
       </AbsoluteFill>

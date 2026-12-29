@@ -9,10 +9,13 @@ const SECRET_KEYS = [
   'BUFFER_API_KEY',
   'ZERNIO_API_KEY',
   'TELEGRAM_BOT_TOKEN',
+  'TELEGRAM_CHAT_ID',
   'GOOGLE_AI_STUDIO_API_KEY',
   'GEMINI_API_KEY',
   'GITHUB_TOKEN',
   'GH_TOKEN',
+  'PIXABAY_API_KEY',
+  'COVERR_API_KEY',
 ];
 
 export function loadEnv() {

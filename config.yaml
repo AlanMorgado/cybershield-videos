@@ -2,7 +2,7 @@ timezone: America/Mexico_City
 
 # draft: sube los videos como borrador (Buffer saveToDraft, Zernio isDraft).
 # schedule: programa de verdad segun los slots de abajo.
-publish_mode: schedule
+publish_mode: draft
 
 brand:
   name: CyberShield TI
@@ -69,41 +69,24 @@ series:
     mood: ligero
     angle: "Responde una duda frecuente de un dueño de negocio (respaldos, correos falsos, contraseñas, planes). Ejemplo hipotético y claims.json."
 
-# Horas locales por red. Cada grupo aplica a los dias de "days".
-slots:
-  weekend:
-    days: [sat]
-    times:
-      linkedin: "11:00"
-      facebook: "12:30"
-      instagram: "12:30"
-      youtube: "17:00"
-      tiktok: "18:00"
-  weekday:
-    days: [mon, tue, wed, thu, fri]   # mon solo para aprobar pendientes viejos; la generacion es mar-sab
-    times:
-      linkedin: "11:00"
-      facebook: "13:00"
-      instagram: "13:30"
-      youtube: "18:30"
-      tiktok: "19:30"
+# Hora unica de publicacion para las 5 redes (hora local de timezone), todos los dias de publicacion.
+publish_time: "11:30"
 
 session:
   start: "08:00"
-  approval_deadline: "10:00"
+  approval_deadline: "11:00"   # lo que no se apruebe antes pasa al flujo de pendientes
   lead_days: 0
-  # Si el horario de una red ya paso al aprobar, se mueve al siguiente multiplo de 30 min.
-  # Si con el movimiento se pasa de esta hora, la red queda OMITIDO.
-  late_cutoff: "20:00"
 
-reminders_in_session:
-  every_min: 10
-  max: 4
-
-watcher:
+# Pendientes: el vigilante procesa botones/recordatorios y recuerda lo no resuelto (max 8 veces por video al dia).
+pendientes:
   every_min: 30
-  window: "10:00-21:00"
-  max_alerts_per_post: 8
+  window: "11:45-20:15"        # ejecuciones del vigilante (la de las 08:00 manda el resumen)
+  summary_time: "08:00"
+  max_reminders_per_day: 8
+  quiet_from: "21:00"
+  quiet_to: "07:30"
+  overdue_minutes: 15          # un post programado cuenta como "no salio" pasados estos minutos
+  lookback_days: 3
 
 # Resumen semanal de consumo de minutos de GitHub Actions (se manda por Telegram ese dia).
 minutos:
@@ -182,6 +165,61 @@ escenas:
   max_cambio_visual_seconds: 3     # ningun plano dura mas de 3 s sin cambiar de angulo
   min_cambio_visual_seconds: 1.5   # los planos muy cortos se unen al anterior
   max_genericas_ratio: 0.3         # si mas del 30% cae en escenas genericas, se regenera el guion
+
+# Biblioteca de stock (Pixabay y Coverr). Solo material de archivo real: nunca clips generados con IA.
+# Los archivos viven en la cache de Actions (tools/stock-cache); el manifiesto vive en el repositorio.
+stock:
+  manifest: stock/manifest.json
+  cache_dir: tools/stock-cache
+  target_min: 24
+  target_max: 32
+  per_run: 8                   # maximo de clips nuevos por ejecucion
+  per_source_per_run: 4        # mitad Pixabay y mitad Coverr
+  runs_per_day: 1
+  renew_per_month: 4
+  min_seconds: 5
+  max_seconds: 12
+  max_megabytes: 4             # despues de convertir a 1080x1920 H.264
+  shots_min: 2
+  shots_max: 4
+  shot_min_seconds: 1.5
+  shot_max_seconds: 3
+  cache_hours: 24              # Pixabay exige guardar en cache las respuestas 24 h
+  faces:
+    enabled: true
+    samples: 5
+  # Palabras clave por tipo de escena (se reparten entre las dos fuentes).
+  keywords:
+    - centro de datos
+    - servidores con luces
+    - tarjeta de circuitos
+    - cables de red
+    - codigo en pantalla oscura
+    - candado digital
+    - flujo de datos
+    - alerta abstracta
+    - globo de red
+  sources:
+    pixabay:
+      enabled: true
+      api: https://pixabay.com/api/videos/
+      license: Pixabay Content License
+      license_url: https://pixabay.com/service/license-summary/
+    coverr:
+      enabled: true
+      api: https://api.coverr.co/videos
+      license: Coverr License
+      license_url: https://coverr.co/license
+      credit: "Videos by Coverr (coverr.co)"
+      exclude_ai: true
+      exclude_premium: true
+      vertical: true
+      max_requests_per_hour: 50
+    pexels:
+      enabled: false           # Pexels pauso la emision de llaves nuevas: opcional y desactivada
+      api: https://api.pexels.com/videos/search
+      license: Pexels License
+      license_url: https://www.pexels.com/license/
 
 # Guiones: Google AI Studio (API gratuita, endpoint compatible con OpenAI).
 # El secreto LLM_MODEL manda sobre llm.model; el respaldo es un Flash-Lite gratuito.

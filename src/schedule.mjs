@@ -1,64 +1,24 @@
-import { addDays, addMinutesLocal, dayKeyOfDateStr, localToIso, minutesOfTime, timeOfMinutes } from './dates.mjs';
+import { addDays, dayKeyOfDateStr, localToIso, minutesOfTime, timeOfMinutes } from './dates.mjs';
+import { NETWORKS } from './state.mjs';
 
-/** Horas locales por red para un dia (busca el grupo de config.slots que incluye el dia). */
-export function slotTimesFor(cfg, dayKey) {
-  for (const group of Object.values(cfg.slots ?? {})) {
-    if (Array.isArray(group?.days) && group.days.includes(dayKey)) return group.times ?? {};
-  }
-  return null;
+/** Minutos desde medianoche de la hora unica de publicacion (config.publish_time). */
+export function publishMinutes(cfg) {
+  return minutesOfTime(cfg.publish_time ?? '11:30');
 }
 
-/** Siguiente multiplo de 30 minutos estrictamente mayor al momento dado. */
-export function nextHalfHour(minutes) {
-  return (Math.floor(minutes / 30) + 1) * 30;
+export function publishTimeLabel(cfg) {
+  return timeOfMinutes(publishMinutes(cfg));
 }
 
-/**
- * Plan de horarios por red para un video aprobado.
- * Si el horario de la red ya paso, se mueve al siguiente multiplo de 30 minutos;
- * si con el movimiento se pasa de session.late_cutoff, la red queda OMITIDO.
- */
-export function planNetworks(cfg, { dateStr, dayKey, approvedAtMinutes }) {
-  const times = slotTimesFor(cfg, dayKey);
-  if (!times) return {};
-  const cutoff = minutesOfTime(cfg.session.late_cutoff ?? '20:00');
-  const plan = {};
-  for (const [network, scheduledTime] of Object.entries(times)) {
-    const slot = minutesOfTime(scheduledTime);
-    let atDate = dateStr;
-    let minutes = slot;
-    let moved = false;
-    if (slot <= approvedAtMinutes) {
-      moved = true;
-      minutes = nextHalfHour(approvedAtMinutes);
-      const wrapped = addMinutesLocal(dateStr, 0, minutes);
-      atDate = wrapped.dateStr;
-      minutes = wrapped.minutes;
-    }
-    const withinDay = atDate === dateStr;
-    if (!withinDay || minutes > cutoff) {
-      plan[network] = {
-        status: 'OMITIDO',
-        scheduledTime,
-        dateStr,
-        time: timeOfMinutes(slot),
-        at: null,
-        moved: false,
-        reason: `pasada la hora limite (${timeOfMinutes(cutoff)})`,
-      };
-      continue;
-    }
-    plan[network] = {
-      status: 'PLANEADO',
-      scheduledTime,
-      dateStr: atDate,
-      time: timeOfMinutes(minutes),
-      minutes,
-      at: localToIso(atDate, minutes, cfg.timezone),
-      moved,
-    };
-  }
-  return plan;
+/** Plan de un dia de publicacion: las 5 redes a la misma hora. null si es dia de descanso. */
+export function planForDate(cfg, dateStr) {
+  if (!cfg.calendar?.[dayKeyOfDateStr(dateStr)]) return null;
+  const minutes = publishMinutes(cfg);
+  const time = timeOfMinutes(minutes);
+  const at = localToIso(dateStr, minutes, cfg.timezone);
+  return Object.fromEntries(
+    NETWORKS.map((network) => [network, { status: 'PLANEADO', dateStr, minutes, time, at, moved: false }]),
+  );
 }
 
 /** Siguiente dia de publicacion (dia presente en config.calendar) despues de una fecha. */
@@ -70,27 +30,34 @@ export function nextPublicationDate(cfg, fromDateStr) {
   return null;
 }
 
-/** Plan de un dia futuro: todos los slots intactos (sin mover nada). */
 export function futureDayPlan(cfg, dateStr) {
-  const dayKey = dayKeyOfDateStr(dateStr);
-  if (!slotTimesFor(cfg, dayKey)) return null;
-  return planNetworks(cfg, { dateStr, dayKey, approvedAtMinutes: -1 });
+  return planForDate(cfg, dateStr);
 }
 
 /**
- * Plan para publicar un video pendiente: hoy si aun hay horarios libres
- * (y el dia no esta ocupado), si no el siguiente dia de publicacion.
+ * Plan al aprobar: hoy a la hora unica si el dia es de publicacion y la hora aun no pasa;
+ * si no, el siguiente dia de publicacion.
  */
-export function planPendingPublication(cfg, { now, todayBusy }) {
+export function planApproval(cfg, now) {
+  const today = planForDate(cfg, now.dateStr);
+  if (today && now.minutes < publishMinutes(cfg)) return { targetDate: now.dateStr, plan: today, moved: false };
+  const next = nextPublicationDate(cfg, now.dateStr);
+  if (!next) return null;
+  return { targetDate: next, plan: planForDate(cfg, next), moved: true };
+}
+
+/** "Publicar ahora": hoy a la hora unica si se puede y el dia no esta ocupado; si no, el siguiente dia. */
+export function planPendingNow(cfg, { now, todayBusy }) {
   if (!todayBusy) {
-    const today = planNetworks(cfg, { dateStr: now.dateStr, dayKey: now.dayKey, approvedAtMinutes: now.minutes });
-    if (Object.values(today).some((entry) => entry.status !== 'OMITIDO')) return { targetDate: now.dateStr, plan: today };
+    const today = planForDate(cfg, now.dateStr);
+    if (today && now.minutes < publishMinutes(cfg)) return { targetDate: now.dateStr, plan: today };
   }
-  let target = now.dateStr;
-  while (true) {
-    target = nextPublicationDate(cfg, target);
-    if (!target) return null;
-    const plan = futureDayPlan(cfg, target);
-    if (plan) return { targetDate: target, plan };
-  }
+  const next = nextPublicationDate(cfg, now.dateStr);
+  return next ? { targetDate: next, plan: planForDate(cfg, next) } : null;
+}
+
+/** "Programar mañana 11:30": siguiente dia de publicacion del calendario (siempre despues de hoy). */
+export function planPendingNext(cfg, now) {
+  const next = nextPublicationDate(cfg, now.dateStr);
+  return next ? { targetDate: next, plan: planForDate(cfg, next) } : null;
 }

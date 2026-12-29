@@ -1,4 +1,5 @@
 import { CAMARAS, escenaInfo } from './catalogo.mjs';
+import { rand01, seedOf } from '../stock.mjs';
 
 const PARTE_OBJETIVO = 2.5;
 
@@ -38,6 +39,7 @@ export function spansFromTimeline(timeline) {
  * misma escena en modo protegido, resultado y cierre con cta_card.
  */
 export function buildMontaje({ cfg, timeline, storyboard, music, dateStr }) {
+  const seed = seedOf(dateStr ?? 'x');
   const MAX_VISUAL = Number(cfg.escenas?.max_cambio_visual_seconds ?? 3.0);
   const MIN_VISUAL = Number(cfg.escenas?.min_cambio_visual_seconds ?? 1.5);
   const totalEnd = Number((timeline.durationSeconds + (cfg.video.hold_seconds ?? 0.7)).toFixed(2));
@@ -88,9 +90,19 @@ export function buildMontaje({ cfg, timeline, storyboard, music, dateStr }) {
     if (dur > MAX_VISUAL) {
       const partes = Math.max(2, Math.round(dur / PARTE_OBJETIVO));
       const camaras = escenaInfo(s.escena)?.camaras ?? CAMARAS;
+      // Cortes internos con variacion de +/-0.3 s sembrada por fecha (menos robotico).
+      const bounds = [];
+      for (let k = 0; k <= partes; k += 1) {
+        let b = s.start + (dur * k) / partes;
+        if (k > 0 && k < partes) {
+          b += (rand01(seed + k * 3.7 + s.start * 1.3) - 0.5) * 0.6;
+          b = Math.max(s.start + 0.9, Math.min(s.end - 0.9, b));
+        }
+        bounds.push(b);
+      }
       for (let k = 0; k < partes; k += 1) {
-        const a = s.start + (dur * k) / partes;
-        const b = s.start + (dur * (k + 1)) / partes;
+        const a = bounds[k];
+        const b = bounds[k + 1];
         tomas.push({ ...s, start: a, end: b, camara: camaras[(k + 1) % camaras.length], texto: k === 0 ? s.texto : '' });
       }
     } else {
@@ -124,7 +136,7 @@ export function buildMontaje({ cfg, timeline, storyboard, music, dateStr }) {
       duration: Number((t.end - t.start).toFixed(2)),
       mode: t.modo,
       camera: cam,
-      transition: i === 0 ? 'cut' : transiciones[(i + (dateStr?.length ?? 0)) % transiciones.length],
+      transition: i === 0 ? 'cut' : transiciones[Math.floor(rand01(seed + i * 7.7 + 0.31) * transiciones.length) % transiciones.length],
       texto: t.texto || '',
       frase: t.frase,
     };

@@ -1,11 +1,12 @@
 name: Aprobar y publicar
 
-# Cada 5 minutos de 08:05 a 10:00 hora de Mexico (UTC-6), martes a sabado.
+# Cada 10 minutos de 08:10 a 11:00 hora de Mexico (UTC-6), martes a sabado.
+# 08:10-11:00 CDMX = 14:10-17:00 UTC. Si no hay botones ni vencimientos, termina en segundos.
 on:
   schedule:
-    - cron: '5,10,15,20,25,30,35,40,45,50,55 14 * * 2,3,4,5,6'
-    - cron: '0,5,10,15,20,25,30,35,40,45,50,55 15 * * 2,3,4,5,6'
-    - cron: '0 16 * * 2,3,4,5,6'
+    - cron: '10,20,30,40,50 14 * * 2,3,4,5,6'
+    - cron: '*/10 15,16 * * 2,3,4,5,6'
+    - cron: '0 17 * * 2,3,4,5,6'
   workflow_dispatch:
     inputs:
       fecha_simulada:
@@ -28,7 +29,7 @@ concurrency:
 jobs:
   aprobar:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
 
@@ -49,6 +50,14 @@ jobs:
         with:
           path: tools/piper/voices
           key: piper-es-mx-v1
+
+      - name: Cache de la biblioteca de stock (solo si hay que regenerar)
+        uses: actions/cache@v4
+        with:
+          path: tools/stock-cache
+          key: stock-cache-aprobar-v1-${{ github.run_id }}
+          restore-keys: |
+            stock-cache-v1-
 
       - name: Dependencias del sistema (solo si hay que regenerar)
         run: |
@@ -85,6 +94,8 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GOOGLE_AI_STUDIO_API_KEY: ${{ secrets.GOOGLE_AI_STUDIO_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          COVERR_API_KEY: ${{ secrets.COVERR_API_KEY }}
           LLM_MODEL: ${{ secrets.LLM_MODEL }}
           STATE_BACKEND: git
         run: |

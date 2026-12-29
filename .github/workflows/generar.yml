@@ -1,6 +1,7 @@
 name: Generar video del dia
 
 # 08:00 hora de Mexico (UTC-6 todo el ano) de martes a sabado (descanso domingo y lunes).
+# Hora unica de publicacion: 11:30 (config.yaml: publish_time). Aprobacion hasta las 11:00.
 on:
   schedule:
     - cron: '0 14 * * 2,3,4,5,6'
@@ -52,6 +53,14 @@ jobs:
           path: tools/piper/voices
           key: piper-es-mx-v1
 
+      - name: Cache de la biblioteca de stock (clips y respuestas de API)
+        uses: actions/cache@v4
+        with:
+          path: tools/stock-cache
+          key: stock-cache-v1-${{ github.run_id }}
+          restore-keys: |
+            stock-cache-v1-
+
       - name: Dependencias del sistema (ffmpeg, audio y navegador)
         run: |
           set +e
@@ -90,6 +99,8 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GOOGLE_AI_STUDIO_API_KEY: ${{ secrets.GOOGLE_AI_STUDIO_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          COVERR_API_KEY: ${{ secrets.COVERR_API_KEY }}
           LLM_MODEL: ${{ secrets.LLM_MODEL }}
           STATE_BACKEND: git
         run: |

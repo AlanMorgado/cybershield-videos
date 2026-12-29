@@ -19,6 +19,7 @@ import { buildStoryboard } from './escenas/storyboard.mjs';
 import { buildMontaje } from './escenas/montaje.mjs';
 import { bundleEscenas, LOOPS, prepareRunAssets, renderEscenas } from './escenas/render.mjs';
 import { NETWORKS, VIDEO_STATUS, emptyNetworks, getDay, readState, saveState } from './state.mjs';
+import { assignStock } from './stock.mjs';
 import { synthesize } from './tts.mjs';
 
 const log = createLogger('generate');
@@ -182,6 +183,7 @@ function buildEscenasProps({ cfg, spec, script, timeline, montaje, audioSrc }) {
       transition: s.transition,
       texto: s.texto,
       frase: s.frase,
+      stock: s.stock ?? null,
     })),
     audioSrc,
     logoSrc: 'work/logo.png',
@@ -334,6 +336,24 @@ export async function runGenerate({ dryRun = false, fechaSimulada = null, forceR
   const montaje = buildMontaje({ cfg, timeline, storyboard, music, dateStr: now.dateStr });
   log.info(`montaje: ${montaje.shots.length} tomas · ${montaje.sequence.join(' > ')} · ${montaje.durationSeconds} s`);
 
+  let stock = null;
+  try {
+    stock = await assignStock({ cfg, timeline, montaje, dateStr: now.dateStr });
+    if (stock) {
+      for (const copy of stock.copies) {
+        const dest = path.join(workDir, copy.to);
+        fs.mkdirSync(path.dirname(dest), { recursive: true });
+        fs.copyFileSync(copy.from, dest);
+        fs.copyFileSync(copy.bgFrom, path.join(workDir, copy.bgTo));
+      }
+      log.info(`stock: ${stock.clips.length} clips (${stock.sources.join(', ')}), ${stock.heroShots} tomas protagonistas · ${stock.credit}`);
+    } else {
+      log.info('stock: biblioteca vacía o deshabilitada; el video usa solo simulación.');
+    }
+  } catch (err) {
+    log.warn(`stock: no se pudo usar (${err.message}); el video sigue con el fondo procedural.`);
+  }
+
   const startedAudio = Date.now();
   const audio = await mixAudio({ cfg, workVideoDir, timeline, music, log, extraCues: montaje.extraCues });
   const audioSeconds = secondsSince(startedAudio);
@@ -393,6 +413,10 @@ export async function runGenerate({ dryRun = false, fechaSimulada = null, forceR
   }
 
   const createdAt = new Date().toISOString();
+  const descriptions = buildPosts(script, cfg, { dateStr: now.dateStr, index: INDEX });
+  if (stock?.credit) {
+    for (const network of Object.keys(descriptions)) descriptions[network] = `${descriptions[network]}\n\n${stock.credit}`;
+  }
   const metadata = {
     date: now.dateStr,
     index: INDEX,
@@ -415,7 +439,15 @@ export async function runGenerate({ dryRun = false, fechaSimulada = null, forceR
     site: cfg.brand.site,
     hashtags: script.hashtags,
     narration,
-    descriptions: buildPosts(script, cfg, { dateStr: now.dateStr, index: INDEX }),
+    descriptions,
+    stock: stock
+      ? {
+          credit: stock.credit,
+          sources: stock.sources,
+          heroShots: stock.heroShots,
+          clips: stock.clips,
+        }
+      : null,
     links: Object.fromEntries(NETWORKS.map((net) => [net, utmLink(cfg, net, now.dateStr, INDEX)])),
     storyboard: {
       escenas: storyboard.escenas.map((e) => ({ frase: e.frase, escena: e.escena, modo: e.modo, camara: e.camara, texto: e.texto, kind: e.kind })),

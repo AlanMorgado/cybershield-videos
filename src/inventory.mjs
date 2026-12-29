@@ -14,7 +14,7 @@ function readJson(file) {
   }
 }
 
-/** Videos encontrados en out/AAAA-MM-DD/video_N.mp4 con su metadata (si existe). */
+/** Videos encontrados en out/AAAA-MM-DD/video_N.mp4 con su metadata (si existe). Solo en local. */
 export function scanOut() {
   const outRoot = abs('out');
   if (!fs.existsSync(outRoot)) return [];
@@ -47,49 +47,80 @@ export function isPreviousFormat(meta) {
   return !meta?.audio?.music?.file;
 }
 
-function networkPending(info, videoStatus) {
-  if ([VIDEO_STATUS.DESCARTADO, VIDEO_STATUS.PUBLICADO, VIDEO_STATUS.OMITIDO].includes(videoStatus)) return false;
-  if (!info) return true;
-  const status = info.status;
-  if ([NETWORK_STATUS.PUBLICADO, NETWORK_STATUS.PROGRAMADO, NETWORK_STATUS.OMITIDO, NETWORK_STATUS.DESCARTADO].includes(status)) return false;
-  if (status === NETWORK_STATUS.NO_SUBIDO) return !info.plannedAt;
-  return true;
+export function providerLabel(provider) {
+  if (provider === 'buffer') return 'Buffer';
+  if (provider === 'zernio') return 'Zernio';
+  return 'el panel';
 }
 
 /**
- * Inventario de videos pendientes de publicar (al menos una red pendiente).
- * Una red es pendiente si esta NO_SUBIDO sin plan, BORRADOR o ERROR.
- * Un video sin registro en state.json cuenta como NO_SUBIDO en todas sus redes.
- * El video del dia en curso generado por la sesion (con seriesId) no entra: lo maneja la sesion.
+ * Motivo por el que una red sigue pendiente (null si ya quedo resuelta).
+ * Pendiente = sin subir, borrador, error, omitido por no aprobar a tiempo, o programado que no salio.
  */
-export function buildInventory({ state, todayDateStr = null, includeDisk = true }) {
-  const items = [];
-  const entries = includeDisk ? scanOut() : [];
-  if (!includeDisk) {
-    for (const [dateStr, day] of Object.entries(state.days ?? {})) {
-      for (const [key, record] of Object.entries(day.videos ?? {})) {
-        if (!record) continue;
-        const index = Number(key);
-        entries.push({ dateStr, index, video: record.video, metadata: record.metadata ?? null, meta: record.meta ?? null });
+export function networkPendingReason(network, info, { nowMs, overdueMinutes }) {
+  if (!info) return 'sin subir';
+  switch (info.status) {
+    case NETWORK_STATUS.PUBLICADO:
+    case NETWORK_STATUS.DESCARTADO:
+      return null;
+    case NETWORK_STATUS.ERROR:
+      return `error: ${info.error ?? 'fallo al publicar'}`;
+    case NETWORK_STATUS.BORRADOR:
+      return `borrador en ${providerLabel(info.provider)} sin publicar`;
+    case NETWORK_STATUS.OMITIDO:
+      return 'no aprobado a tiempo';
+    case NETWORK_STATUS.PROGRAMADO: {
+      const at = Date.parse(info.plannedAt ?? '');
+      if (Number.isFinite(at) && at + overdueMinutes * 60000 < nowMs) {
+        return `programado ${info.plannedDate ?? ''} ${info.plannedTime ?? ''} y no salio`.replace(/\s+/g, ' ');
       }
+      return null;
+    }
+    case NETWORK_STATUS.NO_SUBIDO:
+    default:
+      return 'sin subir';
+  }
+}
+
+/**
+ * Inventario de videos pendientes (al menos una red pendiente).
+ * No entran los DESCARTADO ni el video del dia que aun espera aprobacion dentro de la ventana.
+ */
+export function buildPendingItems({ cfg, state, now, entries: extraEntries = [] }) {
+  const overdueMinutes = Number(cfg.pendientes?.overdue_minutes ?? 15);
+  const nowMs = now?.ms ?? Date.now();
+  const entries = [];
+  for (const [dateStr, day] of Object.entries(state.days ?? {})) {
+    for (const [key, record] of Object.entries(day.videos ?? {})) {
+      if (!record) continue;
+      entries.push({ dateStr, index: Number(key), record });
     }
   }
+  for (const extra of extraEntries) {
+    if (entries.some((e) => e.dateStr === extra.dateStr && e.index === extra.index)) continue;
+    entries.push({ dateStr: extra.dateStr, index: extra.index, record: null, fallback: extra });
+  }
   entries.sort((a, b) => (a.dateStr === b.dateStr ? a.index - b.index : a.dateStr.localeCompare(b.dateStr)));
+
+  const items = [];
   for (const entry of entries) {
-    if (entry.meta?.dryRun === true) continue; // salidas de prueba (--dry-run): no son videos reales
-    const record = state.days?.[entry.dateStr]?.videos?.[String(entry.index)] ?? null;
-    const inProgress = record?.seriesId && [VIDEO_STATUS.GENERADO, VIDEO_STATUS.PENDIENTE_APROBACION, VIDEO_STATUS.ERROR].includes(record.status);
-    if (todayDateStr && entry.dateStr === todayDateStr && inProgress) continue;
+    const record = entry.record ?? null;
     const status = record?.status ?? VIDEO_STATUS.GENERADO;
-    const networks = record?.networks ?? emptyNetworks();
-    const pendingNetworks = NETWORKS.filter((network) => networkPending(networks[network], status));
-    if (!pendingNetworks.length) continue;
-    const meta = entry.meta ?? null;
+    if (status === VIDEO_STATUS.DESCARTADO) continue;
+    const meta = record?.meta ?? entry.fallback?.meta ?? null;
+    if (meta?.dryRun === true) continue;
+    const networks = record?.networks ?? entry.fallback?.networks ?? emptyNetworks();
+    if (status === VIDEO_STATUS.PENDIENTE_APROBACION && entry.dateStr === now?.dateStr) continue;
+    const pendientes = NETWORKS.map((network) => ({
+      network,
+      reason: networkPendingReason(network, networks[network], { nowMs, overdueMinutes }),
+    })).filter((p) => p.reason);
+    if (!pendientes.length) continue;
     items.push({
       dateStr: entry.dateStr,
       index: entry.index,
-      video: record?.video ?? entry.video,
-      metadataFile: record?.metadata ?? entry.metadata,
+      video: record?.video ?? entry.fallback?.video ?? `out/${entry.dateStr}/video_${entry.index}.mp4`,
+      metadataFile: record?.metadata ?? entry.fallback?.metadata ?? null,
       meta,
       title: record?.title ?? meta?.title ?? `video_${entry.index}`,
       series: record?.series ?? meta?.series ?? meta?.theme ?? null,
@@ -98,13 +129,15 @@ export function buildInventory({ state, todayDateStr = null, includeDisk = true 
       createdAt: record?.generatedAt ?? meta?.generatedAt ?? null,
       previousFormat: isPreviousFormat(meta),
       networks,
-      pendingNetworks,
+      fileId: record?.fileId ?? record?.approval?.fileId ?? null,
+      pendientes,
+      pendingNetworks: pendientes.map((p) => p.network),
     });
   }
   return items;
 }
 
-/** Crea el registro en state.json para un video del inventario que no lo tenia. */
+/** Crea el registro en state.json para un video pendiente que no lo tenia. */
 export function ensureRecord(state, item) {
   if (!state.days[item.dateStr]) state.days[item.dateStr] = { videos: {} };
   const day = state.days[item.dateStr];
@@ -115,6 +148,7 @@ export function ensureRecord(state, item) {
       title: item.title,
       video: item.video,
       metadata: item.metadataFile,
+      meta: item.meta ?? null,
       durationSeconds: item.meta?.durationSeconds ?? null,
       generatedAt: item.createdAt,
       regenerations: 0,
@@ -123,6 +157,7 @@ export function ensureRecord(state, item) {
   }
   const record = day.videos[String(item.index)];
   if (!record.networks) record.networks = emptyNetworks();
+  if (!record.meta && item.meta) record.meta = item.meta;
   return record;
 }
 

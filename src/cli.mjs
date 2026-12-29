@@ -8,13 +8,12 @@ const log = createLogger('cli');
 const USAGE = [
   'Uso: node src/cli.mjs generar [--dry-run] [--fecha-simulada "AAAA-MM-DD HH:MM"] [--forzar]',
   '     node src/cli.mjs aprobar [--dry-run] [--fecha-simulada "AAAA-MM-DD HH:MM"]',
+  '     node src/cli.mjs vigilar [--dry-run] [--fecha-simulada "AAAA-MM-DD HH:MM"] [--simular N] [--comando pendientes|estado]',
   '     node src/cli.mjs generate [--dry-run] [--fecha-simulada "AAAA-MM-DD HH:MM"]',
-  '     node src/cli.mjs voice-lab [--timeout-min 15] [--variants G,J,D]',
+  '     node src/cli.mjs stock-semilla [--dry-run] [--max N]',
   '     node src/cli.mjs audio catalog [--aceptar-sugeridos] [--fuente X] [--licencia X] [--url-licencia X] [--mood "archivo=mood"]',
   '     node src/cli.mjs audio sfx',
   '     node src/cli.mjs channels',
-  '     node src/cli.mjs remotos [--timeout-min 15] [--solo-enviar] [--escuchar]',
-  '     node src/cli.mjs descartar [--dry-run]',
 ].join('\n');
 
 function valueOf(rest, index, flag) {
@@ -28,19 +27,15 @@ function parseArgs(argv) {
   const opts = {
     dryRun: false,
     fechaSimulada: null,
-    timeScale: 1,
-    timeoutMinutes: 30,
-    variants: null,
     acceptSuggested: false,
     fuente: null,
     licencia: null,
     urlLicencia: null,
     moods: [],
-    only: null,
-    force: false,
-    soloEnviar: false,
-    escuchar: false,
     forzar: false,
+    simular: 0,
+    comando: null,
+    max: null,
   };
   let sub = null;
   for (let i = 0; i < rest.length; i += 1) {
@@ -48,14 +43,10 @@ function parseArgs(argv) {
     if (arg === '--dry-run') opts.dryRun = true;
     else if (arg === '--aceptar-sugeridos') opts.acceptSuggested = true;
     else if (arg === '--fecha-simulada') opts.fechaSimulada = valueOf(rest, ++i, arg);
-    else if (arg === '--time-scale') opts.timeScale = Number(valueOf(rest, ++i, arg));
-    else if (arg === '--timeout-min') opts.timeoutMinutes = Number(valueOf(rest, ++i, arg));
-    else if (arg === '--variants') opts.variants = valueOf(rest, ++i, arg).split(',').map((v) => v.trim()).filter(Boolean);
-    else if (arg === '--only') opts.only = valueOf(rest, ++i, arg).split(',').map((v) => v.trim()).filter(Boolean);
-    else if (arg === '--force') opts.force = true;
-    else if (arg === '--solo-enviar') opts.soloEnviar = true;
-    else if (arg === '--escuchar') opts.escuchar = true;
     else if (arg === '--forzar') opts.forzar = true;
+    else if (arg === '--simular') opts.simular = Number(valueOf(rest, ++i, arg));
+    else if (arg === '--comando') opts.comando = valueOf(rest, ++i, arg);
+    else if (arg === '--max') opts.max = Number(valueOf(rest, ++i, arg));
     else if (arg === '--fuente') opts.fuente = valueOf(rest, ++i, arg);
     else if (arg === '--licencia') opts.licencia = valueOf(rest, ++i, arg);
     else if (arg === '--url-licencia') opts.urlLicencia = valueOf(rest, ++i, arg);
@@ -78,9 +69,19 @@ async function main() {
     await runAprobar(opts);
     return;
   }
+  if (command === 'vigilar') {
+    const { runVigilante } = await import('./vigilante.mjs');
+    await runVigilante(opts);
+    return;
+  }
   if (command === 'generate') {
     const { runGenerate } = await import('./generate.mjs');
     await runGenerate(opts);
+    return;
+  }
+  if (command === 'stock-semilla') {
+    const { runStockSemilla } = await import('./stock.mjs');
+    await runStockSemilla(opts);
     return;
   }
   if (command === 'audio' && sub === 'catalog') {
@@ -91,21 +92,6 @@ async function main() {
   if (command === 'audio' && sub === 'sfx') {
     const { runAudioSfx } = await import('./audio/sfx.mjs');
     runAudioSfx();
-    return;
-  }
-  if (command === 'voice-lab') {
-    const { runVoiceLab } = await import('./voice-lab.mjs');
-    await runVoiceLab({ timeoutMinutes: opts.timeoutMinutes, variants: opts.variants });
-    return;
-  }
-  if (command === 'remotos') {
-    const { runRemotos } = await import('./remotos.mjs');
-    await runRemotos({ timeoutMinutes: opts.timeoutMinutes, soloEnviar: opts.soloEnviar, escuchar: opts.escuchar });
-    return;
-  }
-  if (command === 'descartar') {
-    const { runDescartar } = await import('./limpieza.mjs');
-    await runDescartar({ dryRun: opts.dryRun });
     return;
   }
   if (command === 'channels') {
@@ -128,4 +114,3 @@ main().catch(async (err) => {
   if (!sent) log.warn('No se pudo avisar por Telegram (revisa TELEGRAM_BOT_TOKEN y TELEGRAM_CHAT_ID).');
   process.exitCode = 1;
 });
-

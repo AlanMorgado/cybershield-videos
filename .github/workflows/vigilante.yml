@@ -1,30 +1,49 @@
-name: Vigilante de publicaciones
+name: Vigilante de pendientes
 
-# Cron en UTC. Mexico no tiene horario de verano: CDMX es UTC-6 todo el ano.
-#   16:00-23:30 UTC  = 10:00-17:30 CDMX  (cada 30 minutos)
-#   00:00-03:00 UTC  = 18:00-21:00 CDMX  (cada 30 minutos)
+# Mexico no tiene horario de verano: CDMX es UTC-6 todo el ano.
+#   14:00 UTC        = 08:00 CDMX  (resumen de pendientes del dia)
+#   17:45 UTC        = 11:45 CDMX
+#   18:15-23:45 UTC  = 12:15-17:45 CDMX (cada 30 min)
+#   00:15-01:45 UTC  = 18:15-19:45 CDMX (cada 30 min)
+#   02:15 UTC        = 20:15 CDMX
+# Procesa botones y comandos (/pendientes, /estado) y recuerda lo pendiente (max 8 veces por video al dia).
 on:
   schedule:
-    - cron: '0,30 16-23 * * *'
-    - cron: '0 0-3 * * *'
+    - cron: '0 14 * * *'
+    - cron: '45 17 * * *'
+    - cron: '15,45 18-23 * * *'
+    - cron: '15,45 0-1 * * *'
+    - cron: '15 2 * * *'
   workflow_dispatch:
     inputs:
       simular:
-        description: 'Prueba: numero de posts falsos a fallar (0 = normal)'
+        description: 'Prueba: numero de pendientes falsos (0 = normal)'
         required: false
         default: '0'
+      comando:
+        description: 'Prueba: pendientes o estado (como si lo escribieras en Telegram)'
+        required: false
+        default: ''
+      dry_run:
+        description: 'true = sin Telegram ni cambios de estado'
+        required: false
+        default: 'false'
+      fecha_simulada:
+        description: 'Opcional "AAAA-MM-DD HH:MM" (hora de Mexico)'
+        required: false
+        default: ''
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
-  group: cybershield-vigilante
+  group: cybershield-estado
   cancel-in-progress: false
 
 jobs:
   vigilar:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - name: Descargar el codigo
         uses: actions/checkout@v4
@@ -38,18 +57,17 @@ jobs:
       - name: Dependencias
         run: npm ci --omit=dev --no-audit --no-fund
 
-      - name: Restaurar contadores de avisos
-        uses: actions/cache@v4
-        with:
-          path: watcher/.watcher-state
-          key: watcher-state-${{ github.run_id }}
-          restore-keys: |
-            watcher-state-
-
-      - name: Revisar Buffer y Zernio
+      - name: Vigilar pendientes
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: node watcher/watcher.mjs ${{ inputs.simular != '' && inputs.simular != '0' && format('--simular {0}', inputs.simular) || '' }}
+          STATE_BACKEND: git
+        run: |
+          ARGS=()
+          if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS+=(--dry-run); fi
+          if [ -n "${{ inputs.fecha_simulada }}" ]; then ARGS+=(--fecha-simulada "${{ inputs.fecha_simulada }}"); fi
+          if [ -n "${{ inputs.simular }}" ] && [ "${{ inputs.simular }}" != "0" ]; then ARGS+=(--simular "${{ inputs.simular }}"); fi
+          if [ -n "${{ inputs.comando }}" ]; then ARGS+=(--comando "${{ inputs.comando }}"); fi
+          node src/cli.mjs vigilar "${ARGS[@]}"
