@@ -2,11 +2,11 @@ import { localToIso, minutesOfTime, weekdayName } from './dates.mjs';
 import { buildPendingItems, ensureRecord } from './inventory.mjs';
 import { planLine, reportLines } from './lines.mjs';
 import { createLogger } from './logger.mjs';
-import { PUBLISH_MODE, publishNetworks } from './publish.mjs';
+import { PUBLISH_MODE } from './publish.mjs';
+import { publishWithRetries } from './publish-run.mjs';
 import { planPendingNext, planPendingNow, publishTimeLabel } from './schedule.mjs';
 import { NETWORKS, NETWORK_STATUS, VIDEO_STATUS, getDay } from './state.mjs';
 import { answerCallback, clearKeyboard, inlineKeyboard, sendMessage, sendVideoByFileId } from './telegram.mjs';
-import { ensureVideoFile } from './video-file.mjs';
 
 const log = createLogger('pendientes');
 
@@ -136,18 +136,7 @@ async function publishPending(ctx, item, target) {
   ctx.save();
   let report = null;
   try {
-    if (!ctx.dryRun) await ensureVideoFile(video, log);
-    report = await publishNetworks({
-      cfg,
-      state: ctx.state,
-      save: () => ctx.save(),
-      video,
-      meta: item.meta,
-      dateStr: item.dateStr,
-      index: item.index,
-      dryRun: ctx.dryRun,
-      log,
-    });
+    report = await publishWithRetries(ctx, { video, meta: item.meta, dateStr: item.dateStr, index: item.index });
   } catch (err) {
     log.error(`publicacion del pendiente ${item.dateStr} video_${item.index}: ${err.message}`);
     report = { mode: PUBLISH_MODE, publishMode: cfg.publish_mode, errors: [err.message], warnings: [], limits: [], done: [], skipped: [] };

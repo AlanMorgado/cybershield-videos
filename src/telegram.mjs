@@ -20,10 +20,12 @@ export function inlineKeyboard(rows) {
   };
 }
 
-async function call(method, { body = null, form = null, timeoutMs = 25000 } = {}) {
+const RETRYABLE = /fetch failed|ECONNRESET|ETIMEDOUT|socket|aborted due to timeout|timeout|EAI_AGAIN/i;
+
+async function call(method, { body = null, form = null, timeoutMs = 40000 } = {}) {
   const url = `${API}/bot${botToken()}/${method}`;
   let lastErr = null;
-  for (let attempt = 1; attempt <= 3; attempt += 1) {
+  for (let attempt = 1; attempt <= 4; attempt += 1) {
     try {
       const payload = body ? { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : { body: form };
       const res = await fetch(url, { method: 'POST', ...payload, signal: AbortSignal.timeout(timeoutMs) });
@@ -32,9 +34,9 @@ async function call(method, { body = null, form = null, timeoutMs = 25000 } = {}
       return data.result;
     } catch (err) {
       lastErr = err;
-      // Solo se reintenta si fallo la red (no si Telegram respondio con error).
-      if (!/fetch failed|ECONNRESET|ETIMEDOUT|socket/i.test(err.message)) throw err;
-      await new Promise((resolve) => setTimeout(resolve, 1500 * attempt));
+      // Solo se reintenta si fallo la red o vencio el tiempo (no si Telegram respondio con error).
+      if (!RETRYABLE.test(err.message)) throw err;
+      await new Promise((resolve) => setTimeout(resolve, 2000 * attempt));
     }
   }
   throw lastErr;
@@ -114,17 +116,27 @@ export function editCaption(chatId, messageId, caption, keyboard = null) {
 }
 
 /** Descarga un archivo de Telegram por file_id (limite de la Bot API: 20 MB). */
-export async function downloadFile(fileId, destPath) {
-  const info = await call('getFile', { body: { file_id: fileId } });
-  const filePath = info?.file_path;
-  if (!filePath) throw new Error('Telegram getFile no devolvio la ruta del archivo.');
-  const url = `${API}/file/bot${botToken()}/${filePath}`;
-  const res = await fetch(url, { signal: AbortSignal.timeout(180000) });
-  if (!res.ok) throw new Error(`Telegram getFile: HTTP ${res.status}`);
-  const buffer = Buffer.from(await res.arrayBuffer());
-  fs.mkdirSync(path.dirname(destPath), { recursive: true });
-  fs.writeFileSync(destPath, buffer);
-  return { path: destPath, size: buffer.length };
+export async function downloadFile(fileId, destPath, { attempts = 4 } = {}) {
+  let lastErr = null;
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+    try {
+      const info = await call('getFile', { body: { file_id: fileId }, timeoutMs: 60000 });
+      const filePath = info?.file_path;
+      if (!filePath) throw new Error('Telegram getFile no devolvio la ruta del archivo.');
+      const url = `${API}/file/bot${botToken()}/${filePath}`;
+      const res = await fetch(url, { signal: AbortSignal.timeout(300000) });
+      if (!res.ok) throw new Error(`Telegram getFile: HTTP ${res.status}`);
+      const buffer = Buffer.from(await res.arrayBuffer());
+      if (!buffer.length) throw new Error('Telegram devolvio el archivo vacio.');
+      fs.mkdirSync(path.dirname(destPath), { recursive: true });
+      fs.writeFileSync(destPath, buffer);
+      return { path: destPath, size: buffer.length };
+    } catch (err) {
+      lastErr = err;
+      if (attempt < attempts) await new Promise((resolve) => setTimeout(resolve, 2500 * attempt));
+    }
+  }
+  throw new Error(`No se pudo descargar el video de Telegram tras ${attempts} intentos: ${lastErr?.message ?? 'sin detalle'}`);
 }
 
 /** Reenvia un video ya subido usando su file_id (sin volver a subir el archivo). */

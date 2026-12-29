@@ -10,7 +10,8 @@ import { isCloud } from './osutil.mjs';
 import { storyboardResumen } from './escenas/storyboard.mjs';
 import { planLine, reportLines } from './lines.mjs';
 import { handlePendingAction, pendingItems, remindPending, sendAllPending, sendDailyPendingSummary } from './pendientes.mjs';
-import { PUBLISH_MODE, publishNetworks } from './publish.mjs';
+import { PUBLISH_MODE } from './publish.mjs';
+import { publishWithRetries } from './publish-run.mjs';
 import { planApproval, publishDelayMinutes, publishTimeLabel } from './schedule.mjs';
 import { refreshNetworkStatuses } from './status.mjs';
 import { NETWORKS, NETWORK_STATUS, VIDEO_STATUS, readState, saveState } from './state.mjs';
@@ -243,18 +244,7 @@ async function approveToday(ctx, cb, dateStr) {
   try {
     const meta = metadataOfVideo(video);
     if (!meta) throw new Error('Falta la metadata del video para publicar.');
-    if (!ctx.dryRun) await ensureVideoFile(video, log);
-    report = await publishNetworks({
-      cfg,
-      state: ctx.state,
-      save: () => ctx.save(),
-      video,
-      meta,
-      dateStr,
-      index: INDEX,
-      dryRun: ctx.dryRun,
-      log,
-    });
+    report = await publishWithRetries(ctx, { video, meta, dateStr, index: INDEX });
   } catch (err) {
     log.error(`publicación del video de hoy: ${err.message}`);
     report = { mode: PUBLISH_MODE, publishMode: cfg.publish_mode, errors: [err.message], warnings: [], limits: [], done: [], skipped: [] };
@@ -721,6 +711,52 @@ async function maybeAutoGenerate(ctx) {
 }
 
 /**
+ * Reintenta automaticamente la publicacion de videos ya aprobados a los que les falto alguna red
+ * (por ejemplo si se corto la red o Telegram al descargar). Nunca duplica lo que ya salio.
+ */
+async function autoRetryPublish(ctx) {
+  const { cfg, now } = ctx;
+  if (ctx.dryRun) return;
+  const RETRYABLE = /aborted|timeout|timed out|ECONNRESET|ETIMEDOUT|fetch failed|socket|EAI_AGAIN|EPIPE|502|503|504/i;
+  for (const [dateStr, day] of Object.entries(ctx.state.days ?? {})) {
+    for (const [key, video] of Object.entries(day.videos ?? {})) {
+      if (!video || video.status !== VIDEO_STATUS.APROBADO) continue;
+      const pendingNets = Object.entries(video.networks ?? {}).filter(
+        ([, info]) =>
+          info?.status === NETWORK_STATUS.NO_SUBIDO ||
+          (info?.status === NETWORK_STATUS.ERROR && RETRYABLE.test(String(info.error ?? ''))),
+      );
+      if (!pendingNets.length) continue;
+      if (video.lastAutoRetryAt && Date.now() - Date.parse(video.lastAutoRetryAt) < 10 * 60000) continue;
+      const meta = metadataOfVideo(video);
+      if (!meta) continue;
+      const plan = planApproval(cfg, now);
+      for (const [network, info] of pendingNets) {
+        const entry = plan.plan?.[network];
+        video.networks[network] = {
+          status: NETWORK_STATUS.NO_SUBIDO,
+          plannedAt: entry?.at ?? info?.plannedAt,
+          plannedDate: plan.targetDate,
+          plannedTime: entry?.time ?? info?.plannedTime,
+          moved: false,
+        };
+      }
+      video.lastAutoRetryAt = new Date().toISOString();
+      ctx.save();
+      log.info(`reintento automatico de publicacion de ${dateStr} video_${key}: ${pendingNets.map(([n]) => n).join(', ')}.`);
+      const report = await publishWithRetries(ctx, { video, meta, dateStr, index: Number(key) });
+      const nets = Object.values(video.networks ?? {});
+      if (nets.length && nets.every((i) => [NETWORK_STATUS.PUBLICADO, NETWORK_STATUS.PROGRAMADO, NETWORK_STATUS.BORRADOR].includes(i?.status))) {
+        video.status = nets.every((i) => i?.status === NETWORK_STATUS.PUBLICADO) ? VIDEO_STATUS.PUBLICADO : VIDEO_STATUS.PROGRAMADO;
+      }
+      ctx.save();
+      await sendMessage(ctx.chatId, approvalSummaryText(cfg, video, plan, report, ctx.dryRun));
+      break;
+    }
+  }
+}
+
+/**
  * Bot autonomo: long polling a Telegram (publica en cuanto tocas un boton), recordatorios de
  * pendientes y disparo de generar.yml a las 08:00. Antes de terminar se relanza solo.
  */
@@ -748,6 +784,7 @@ export async function runBot({ dryRun = false, fechaSimulada = null, minutes = n
     if (Date.now() - lastReminder >= reminderEvery) {
       try {
         await maybeAutoGenerate(ctx);
+        await autoRetryPublish(ctx);
         await sendDailyPendingSummary(ctx);
         await remindPending(ctx);
       } catch (err) {
