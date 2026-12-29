@@ -1,5 +1,5 @@
 import type { FC } from 'react';
-import { AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { GRAIN_URI } from '../grain';
 import { groupSubtitles, rgba } from '../text';
 import { C, FONT_MONO, FONT_SANS, SAFE, clamp, easeOut, seg, toneColor } from './kit';
@@ -144,10 +144,7 @@ export const Montaje: FC<MontajeProps> = (props) => {
       ) : null}
 
       <div style={{ position: 'absolute', top: SAFE.top, left: SAFE.left, right: SAFE.right, display: 'flex', alignItems: 'center', justifyContent: 'space-between', opacity: hookOn ? 0 : seg(t, 0.45, 0.85) }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <Img src={staticFile(props.logoSrc)} style={{ height: 40, width: 'auto', objectFit: 'contain' }} />
-          <span style={{ fontFamily: FONT_SANS, fontWeight: 800, fontSize: 24, color: rgba(C.text, 0.92), letterSpacing: 0 }}>{props.brandName}</span>
-        </div>
+        <span style={{ fontFamily: FONT_SANS, fontWeight: 800, fontSize: 26, color: rgba(C.text, 0.92), letterSpacing: -0.4 }}>{props.brandName}</span>
         <span style={{ fontFamily: FONT_MONO, fontSize: 18, letterSpacing: 2.6, color: rgba(props.accent, 0.85), textTransform: 'uppercase' }}>{props.theme}</span>
       </div>
 

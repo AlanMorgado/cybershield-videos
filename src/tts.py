@@ -254,20 +254,64 @@ def resample_to_44k(samples: np.ndarray, sample_rate: int, ffmpeg: str, work: Pa
     return data
 
 
+def time_stretch(x: np.ndarray, speed: float, frame_ms: float = 32.0, tol_ms: float = 10.0) -> np.ndarray:
+    """Cambia la velocidad sin alterar el tono (WSOLA simple en numpy, sin filtros externos)."""
+    if abs(speed - 1.0) < 0.02 or len(x) < 8192:
+        return x
+    n = int(SR * frame_ms / 1000.0)
+    hop = n // 2
+    tol = max(1, int(SR * tol_ms / 1000.0))
+    win = np.hanning(n)
+    out_len = int(len(x) / speed) + n
+    out = np.zeros(out_len)
+    norm = np.zeros(out_len)
+    in_step = hop * speed
+    in_pos = 0.0
+    out_pos = 0
+    prev = None
+    while out_pos + n <= out_len:
+        base = int(round(in_pos))
+        if base + n >= len(x):
+            break
+        if prev is not None:
+            lo = max(0, base - tol)
+            hi = min(len(x) - n, base + tol)
+            best_pos = base
+            best_score = -1e18
+            ref = prev
+            step = max(1, tol // 5)
+            for cand in range(lo, hi + 1, step):
+                seg = x[cand : cand + len(ref)]
+                if len(seg) < len(ref):
+                    break
+                score = float(np.dot(seg, ref))
+                if score > best_score:
+                    best_score = score
+                    best_pos = cand
+            base = best_pos
+        seg = x[base : base + n]
+        out[out_pos : out_pos + n] += seg * win
+        norm[out_pos : out_pos + n] += win
+        prev = seg[hop : hop + hop]
+        in_pos += in_step
+        out_pos += hop
+    mask = norm > 1e-6
+    y = np.zeros_like(out)
+    y[mask] = out[mask] / norm[mask]
+    return y[: out_pos + n]
+
+
 def gemini_synth(utterances, model, voice_name, rate, ffmpeg, work):
-    """Sintetiza con Gemini TTS (API v1beta). Solo funciona si la cuenta tiene acceso; el plan gratuito no lo incluye."""
+    """Sintetiza con Gemini TTS (API v1beta). El texto se envia literal (solo el guion); el ritmo se ajusta despues."""
     api_key = os.environ.get("GOOGLE_AI_STUDIO_API_KEY") or os.environ.get("GEMINI_API_KEY")
     if not api_key:
         raise RuntimeError("Falta GOOGLE_AI_STUDIO_API_KEY para Gemini TTS")
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     speed = parse_rate(rate)
-    percent = int(round((speed - 1.0) * 100))
-    pace = f"un {percent}% mas rapido" if percent > 0 else (f"un {abs(percent)}% mas pausado" if percent < 0 else "a ritmo natural")
     results = []
     for index, item in enumerate(utterances):
-        prompt = f"Lee exactamente este texto en espanol de Mexico, tono profesional, {pace}, sin agregar ni quitar palabras:\n{item['text']}"
         body = {
-            "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+            "contents": [{"role": "user", "parts": [{"text": str(item["text"])}]}],
             "generationConfig": {
                 "responseModalities": ["AUDIO"],
                 "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice_name or "Kore"}}},
@@ -319,6 +363,7 @@ def gemini_synth(utterances, model, voice_name, rate, ffmpeg, work):
         if proc.returncode != 0:
             raise RuntimeError("ffmpeg no pudo decodificar el audio de Gemini TTS")
         audio, _ = sf.read(io.BytesIO(proc.stdout), dtype="float64", always_2d=False)
+        audio = time_stretch(audio, speed)
         duration = len(audio) / SR
         fitted = fit_word_times([], item.get("tokens", []), duration)
         boundaries = [

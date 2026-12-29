@@ -1,5 +1,5 @@
 import type { FC } from 'react';
-import { AbsoluteFill, Img, staticFile } from 'remotion';
+import { AbsoluteFill } from 'remotion';
 import { Bar, C, FONT_MONO, FONT_SANS, Glass, IconCheck, IconCloud, IconFile, IconLock, IconServer, IconShield, IconX, Pill, SceneBackground, easeInOut, rgba, seg } from './kit';
 import type { SceneProps } from './types';
 
@@ -253,9 +253,8 @@ export const CtaCard: FC<SceneProps> = ({ p, ctx }) => {
     <AbsoluteFill style={{ backgroundColor: C.bg }}>
       <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(100% 62% at 50% 6%, rgba(4,48,50,0.5) 0%, rgba(2,4,6,1) 72%)' }} />
       <div style={{ position: 'absolute', inset: 0, background: `radial-gradient(44% 28% at 50% 40%, ${rgba(ctx.accent, 0.09 + 0.02 * Math.sin(p * 6.28))} 0%, transparent 72%)` }} />
-      <div style={{ position: 'absolute', left: 0, right: 0, top: 420, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 22, opacity: enter, transform: `translateY(${(1 - enter) * 24}px)` }}>
-        <Img src={staticFile(ctx.logoSrc)} style={{ height: 170, width: 'auto', objectFit: 'contain' }} />
-        <div style={{ fontFamily: FONT_SANS, fontWeight: 800, fontSize: 52, color: C.text, letterSpacing: -1 }}>{ctx.brandName}</div>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 480, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 24, opacity: enter, transform: `translateY(${(1 - enter) * 24}px)` }}>
+        <div style={{ fontFamily: FONT_SANS, fontWeight: 800, fontSize: 54, color: C.text, letterSpacing: -1 }}>{ctx.brandName}</div>
         <div style={{ width: 120, height: 3, borderRadius: 2, background: 'rgba(255,255,255,0.25)' }} />
         <div style={{ marginTop: 18, fontFamily: FONT_MONO, fontSize: 24, letterSpacing: 5, color: rgba(ctx.accent, 0.9), textTransform: 'uppercase' }}>Diagnóstico gratuito</div>
         <div style={{ marginTop: 10, padding: '24px 44px', borderRadius: 999, background: ctx.accent, color: '#021014', fontFamily: FONT_SANS, fontWeight: 800, fontSize: 46, lineHeight: 1.1, textAlign: 'center', boxShadow: '0 16px 46px rgba(0,0,0,0.5)', maxWidth: 880 }}>{ctx.cta}</div>

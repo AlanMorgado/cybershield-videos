@@ -2,7 +2,7 @@ timezone: America/Mexico_City
 
 # draft: sube los videos como borrador (Buffer saveToDraft, Zernio isDraft).
 # schedule: programa de verdad segun los slots de abajo.
-publish_mode: draft
+publish_mode: schedule
 
 brand:
   name: CyberShield TI
