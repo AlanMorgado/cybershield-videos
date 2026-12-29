@@ -1308,11 +1308,17 @@
               "submittedAt": "2026-12-29T05:04:04.641Z"
             },
             "instagram": {
-              "status": "NO_SUBIDO",
+              "status": "BORRADOR",
               "plannedAt": "2026-12-29T17:30:00.000Z",
               "plannedDate": "2026-12-29",
               "plannedTime": "11:30",
-              "moved": false
+              "moved": false,
+              "provider": "buffer",
+              "postId": "6b333f455a6ad1030a218bac",
+              "channelId": "6b26d6afb77058c040294efe",
+              "channelName": "cybershieldti",
+              "providerStatus": "draft",
+              "submittedAt": "2026-12-29T05:04:06.044Z"
             },
             "youtube": {
               "status": "PROGRAMADO",
