@@ -529,7 +529,7 @@
       "videos": {
         "1": {
           "index": 1,
-          "status": "GENERADO",
+          "status": "PENDIENTE_APROBACION",
           "seriesId": "tip",
           "series": "Tip práctico",
           "pillar": "Soluciones en la Nube",
@@ -1295,6 +1295,13 @@
             "tiktok": {
               "status": "NO_SUBIDO"
             }
+          },
+          "fileId": "BAACAgEAAxkDAANjazM9tl3kV41MZYr7fUlSM3tDizoAAjkIAAKMiJhF2NYKP3f_ygU9BA",
+          "approval": {
+            "messageId": 99,
+            "chatId": "9182694273",
+            "sentAt": "2026-12-29T04:57:27.233Z",
+            "reminderMessageIds": []
           }
         }
       },
