@@ -1345,5 +1345,33 @@
     "amadozapana-corporate-pop-inspiration-314789.mp3"
   ],
   "telegramOffset": 869161238,
-  "voiceProfile": "J"
+  "voiceProfile": "J",
+  "publishChannels": {
+    "buffer": {
+      "organizationId": "6b26d3c8653994310c37a331",
+      "channels": {
+        "linkedin": {
+          "id": "6b26d91fb77058c0402974c3",
+          "name": "cybershield-ti",
+          "service": "linkedin"
+        },
+        "facebook": {
+          "id": "6b26e23bb77058c04029ca18",
+          "name": "Consultoría TI",
+          "service": "facebook"
+        },
+        "instagram": {
+          "id": "6b26d6afb77058c040294efe",
+          "name": "cybershieldti",
+          "service": "instagram"
+        }
+      },
+      "available": [
+        "facebook:Consultoría TI",
+        "linkedin:cybershield-ti",
+        "instagram:cybershieldti"
+      ],
+      "fetchedAt": "2026-12-29T05:00:26.589Z"
+    }
+  }
 }
