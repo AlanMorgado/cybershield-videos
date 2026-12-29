@@ -964,7 +964,11 @@ export async function runAprobar({ dryRun = false, fechaSimulada = null } = {}) 
     }
     state.telegramOffset = update.update_id + 1;
     save(ctx);
-    await handleUpdate(ctx, update);
+    try {
+      await handleUpdate(ctx, update);
+    } catch (err) {
+      log.error(`boton ${update.callback_query?.data ?? update.update_id}: ${err.message}`);
+    }
   }
   if (updates?.length) log.info(`botones procesados: ${updates.length}.`);
   await checkDeadlineAndReminders(ctx);

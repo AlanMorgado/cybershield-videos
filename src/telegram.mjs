@@ -75,11 +75,17 @@ export async function sendAudio(chatId, audioPath, { caption = '', title = null,
   return call('sendAudio', { form, timeoutMs: 120000 });
 }
 
-export function answerCallback(callbackQueryId, text = '', { alert = false } = {}) {
+export async function answerCallback(callbackQueryId, text = '', { alert = false } = {}) {
   const body = { callback_query_id: callbackQueryId };
   if (text) body.text = text.slice(0, 200);
   if (alert) body.show_alert = true;
-  return call('answerCallbackQuery', { body });
+  try {
+    return await call('answerCallbackQuery', { body });
+  } catch (err) {
+    // Si el usuario toco el boton hace rato, Telegram ya no acepta el acuse; la accion se procesa igual.
+    if (/query is too old|query ID is invalid/i.test(err.message)) return null;
+    throw err;
+  }
 }
 
 export function clearKeyboard(chatId, messageId) {
