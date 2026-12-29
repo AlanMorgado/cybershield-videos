@@ -61,7 +61,7 @@ jobs:
         run: |
           if [ "${{ steps.node-modules.outputs.cache-hit }}" != "true" ]; then npm ci --no-audit --no-fund; fi
 
-      - name: Bot: botones, comandos, recordatorios y generacion diaria
+      - name: "Bot: botones, comandos, recordatorios y generacion diaria"
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
