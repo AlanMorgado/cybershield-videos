@@ -1281,11 +1281,17 @@
           "music": "amadozapana-corporate-pop-inspiration-314789.mp3",
           "networks": {
             "linkedin": {
-              "status": "NO_SUBIDO",
+              "status": "BORRADOR",
               "plannedAt": "2026-12-29T17:30:00.000Z",
               "plannedDate": "2026-12-29",
               "plannedTime": "11:30",
-              "moved": false
+              "moved": false,
+              "provider": "buffer",
+              "postId": "6b333e6f7ea0379e22172b36",
+              "channelId": "6b26d91fb77058c0402974c3",
+              "channelName": "cybershield-ti",
+              "providerStatus": "draft",
+              "submittedAt": "2026-12-29T05:00:31.534Z"
             },
             "facebook": {
               "status": "NO_SUBIDO",
