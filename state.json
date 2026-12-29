@@ -524,6 +524,785 @@
         "pillar": "Seguridad Informática",
         "pillarIndex": null
       }
+    },
+    "2026-12-29": {
+      "videos": {
+        "1": {
+          "index": 1,
+          "status": "GENERADO",
+          "seriesId": "tip",
+          "series": "Tip práctico",
+          "pillar": "Soluciones en la Nube",
+          "title": "Tip práctico de nube para empresas en México",
+          "video": "out/2026-12-29/video_1.mp4",
+          "metadata": "out/2026-12-29/video_1.json",
+          "meta": {
+            "date": "2026-12-29",
+            "index": 1,
+            "weekday": "tue",
+            "weekdayLabel": "MARTES",
+            "isoWeek": 53,
+            "seriesId": "tip",
+            "series": "Tip práctico",
+            "theme": "Tip práctico",
+            "pillar": "Soluciones en la Nube",
+            "service": "Soluciones en la Nube",
+            "title": "Tip práctico de nube para empresas en México",
+            "youtubeTitle": "Tip práctico de nube para empresas en México",
+            "hookLine": "¿Proteges tus accesos en la nube?",
+            "hook": "¿Sabes qué tan segura opera tu empresa en la nube?",
+            "points": [
+              "Por ejemplo, imagina que un colaborador pierde su acceso y nadie bloquea su cuenta a tiempo.",
+              "Puedes activar respaldos automáticos y un control estricto de accesos para proteger cada carpeta compartida.",
+              "Una buena configuración de correo empresarial en cloud reduce riesgos de phishing y accesos no autorizados."
+            ],
+            "cta": "Agenda tu diagnóstico gratuito",
+            "claims": {
+              "hook": [
+                "B02"
+              ],
+              "points": [
+                [
+                  "B10"
+                ],
+                [
+                  "I02",
+                  "I03"
+                ],
+                [
+                  "I02"
+                ]
+              ],
+              "cta": [
+                "B04"
+              ]
+            },
+            "tagline": "Tu información, nuestra prioridad",
+            "site": "cybershieldti.net",
+            "hashtags": [
+              "#ciberseguridad",
+              "#empresas",
+              "#cloud",
+              "#soporte"
+            ],
+            "narration": "¿Sabes qué tan segura opera tu empresa en la nube? Por ejemplo, imagina que un colaborador pierde su acceso y nadie bloquea su cuenta a tiempo. Puedes activar respaldos automáticos y un control estricto de accesos para proteger cada carpeta compartida. Una buena configuración de correo empresarial en cloud reduce riesgos de phishing y accesos no autorizados. Agenda tu diagnóstico gratuito Tu información, nuestra prioridad.",
+            "descriptions": {
+              "linkedin": "Aplica este consejo práctico en la nube de tu empresa esta semana para mejorar el control de accesos y la seguridad de tus carpetas compartidas sin complicaciones técnicas.\n\nAgenda tu diagnóstico gratuito: https://cybershieldti.net/?utm_source=linkedin&utm_medium=video&utm_campaign=cybershield-videos-2026-12-29&utm_content=video_1\n\n#ciberseguridad #empresas #cloud #soporte\n\nMaterial de archivo: Pixabay · Videos by Coverr (coverr.co)",
+              "facebook": "Protege la información de tu negocio en la nube con este consejo rápido sobre respaldos automáticos y control de accesos para operar con mayor tranquilidad.\n\nAgenda tu diagnóstico gratuito: https://cybershieldti.net/?utm_source=facebook&utm_medium=video&utm_campaign=cybershield-videos-2026-12-29&utm_content=video_1\n\n#ciberseguridad #empresas #cloud #soporte\n\nMaterial de archivo: Pixabay · Videos by Coverr (coverr.co)",
+              "instagram": "Mejora la seguridad de tus accesos en la nube y protege los datos de tu empresa con este consejo práctico que puedes aplicar desde hoy mismo.\n\nAgenda tu diagnóstico gratuito: https://cybershieldti.net/?utm_source=instagram&utm_medium=video&utm_campaign=cybershield-videos-2026-12-29&utm_content=video_1\n\n#ciberseguridad #empresas #cloud #soporte\n\nMaterial de archivo: Pixabay · Videos by Coverr (coverr.co)",
+              "youtube": "Descubre un consejo práctico para aplicar en la nube de tu empresa esta semana y reforzar el control de accesos y la seguridad de tus respaldos.\n\nAgenda tu diagnóstico gratuito: https://cybershieldti.net/?utm_source=youtube&utm_medium=video&utm_campaign=cybershield-videos-2026-12-29&utm_content=video_1\n\n#ciberseguridad #empresas #cloud #soporte\n\nMaterial de archivo: Pixabay · Videos by Coverr (coverr.co)",
+              "tiktok": "Tip rápido de nube para empresas. Protege tus accesos y carpetas compartidas esta semana.\n\nAgenda tu diagnóstico gratuito: https://cybershieldti.net/?utm_source=tiktok&utm_medium=video&utm_campaign=cybershield-videos-2026-12-29&utm_content=video_1\n\n#ciberseguridad #empresas #cloud #soporte\n\nMaterial de archivo: Pixabay · Videos by Coverr (coverr.co)"
+            },
+            "stock": {
+              "credit": "Material de archivo: Pixabay · Videos by Coverr (coverr.co)",
+              "sources": [
+                "pixabay",
+                "coverr"
+              ],
+              "heroShots": 4,
+              "clips": [
+                {
+                  "id": "pixabay-36656",
+                  "source": "pixabay",
+                  "author": "CagnoDiMediaProduction",
+                  "pageUrl": "https://pixabay.com/videos/id-36656/",
+                  "license": "Pixabay Content License",
+                  "licenseUrl": "https://pixabay.com/service/license-summary/",
+                  "keywords": [
+                    "servidores con luces"
+                  ]
+                },
+                {
+                  "id": "pixabay-13370",
+                  "source": "pixabay",
+                  "author": "Art-Production",
+                  "pageUrl": "https://pixabay.com/videos/id-13370/",
+                  "license": "Pixabay Content License",
+                  "licenseUrl": "https://pixabay.com/service/license-summary/",
+                  "keywords": [
+                    "tarjeta de circuitos"
+                  ]
+                },
+                {
+                  "id": "pixabay-22564",
+                  "source": "pixabay",
+                  "author": "Moos-Media",
+                  "pageUrl": "https://pixabay.com/videos/id-22564/",
+                  "license": "Pixabay Content License",
+                  "licenseUrl": "https://pixabay.com/service/license-summary/",
+                  "keywords": [
+                    "tarjeta de circuitos"
+                  ]
+                },
+                {
+                  "id": "pixabay-15793",
+                  "source": "pixabay",
+                  "author": "macdanet",
+                  "pageUrl": "https://pixabay.com/videos/id-15793/",
+                  "license": "Pixabay Content License",
+                  "licenseUrl": "https://pixabay.com/service/license-summary/",
+                  "keywords": [
+                    "tarjeta de circuitos"
+                  ]
+                },
+                {
+                  "id": "coverr-zG5oPBH7bf",
+                  "source": "coverr",
+                  "author": "",
+                  "pageUrl": "https://coverr.co/videos/zG5oPBH7bf",
+                  "license": "Coverr License",
+                  "licenseUrl": "https://coverr.co/license",
+                  "keywords": [
+                    "cables de red"
+                  ]
+                }
+              ]
+            },
+            "links": {
+              "linkedin": "https://cybershieldti.net/?utm_source=linkedin&utm_medium=video&utm_campaign=cybershield-videos-2026-12-29&utm_content=video_1",
+              "facebook": "https://cybershieldti.net/?utm_source=facebook&utm_medium=video&utm_campaign=cybershield-videos-2026-12-29&utm_content=video_1",
+              "instagram": "https://cybershieldti.net/?utm_source=instagram&utm_medium=video&utm_campaign=cybershield-videos-2026-12-29&utm_content=video_1",
+              "youtube": "https://cybershieldti.net/?utm_source=youtube&utm_medium=video&utm_campaign=cybershield-videos-2026-12-29&utm_content=video_1",
+              "tiktok": "https://cybershieldti.net/?utm_source=tiktok&utm_medium=video&utm_campaign=cybershield-videos-2026-12-29&utm_content=video_1"
+            },
+            "storyboard": {
+              "escenas": [
+                {
+                  "frase": "¿Sabes qué tan segura opera tu empresa en la nube?",
+                  "escena": "cloud_move",
+                  "modo": "threat",
+                  "camara": "dolly_in",
+                  "texto": "Seguridad en la nube",
+                  "kind": "hook"
+                },
+                {
+                  "frase": "Por ejemplo, imagina que un colaborador pierde su acceso y nadie bloquea su cuenta a tiempo.",
+                  "escena": "password_breach",
+                  "modo": "threat",
+                  "camara": "shake",
+                  "texto": "Acceso no autorizado detectado",
+                  "kind": "point1"
+                },
+                {
+                  "frase": "Puedes activar respaldos automáticos y un control estricto de accesos para proteger cada carpeta compartida.",
+                  "escena": "backup_restore",
+                  "modo": "resolved",
+                  "camara": "push_through",
+                  "texto": "Respaldo y protección total",
+                  "kind": "point2"
+                },
+                {
+                  "frase": "Una buena configuración de correo empresarial en cloud reduce riesgos de phishing y accesos no autorizados.",
+                  "escena": "phishing_email",
+                  "modo": "resolved",
+                  "camara": "rack_focus",
+                  "texto": "Evita correos falsos",
+                  "kind": "point3"
+                },
+                {
+                  "frase": "Agenda tu diagnóstico gratuito",
+                  "escena": "cta_card",
+                  "modo": "resolved",
+                  "camara": "crash_zoom",
+                  "texto": "Diagnóstico de seguridad gratuito",
+                  "kind": "closing"
+                }
+              ],
+              "genericas": 0,
+              "distintas": 4,
+              "ratioGenericas": 0
+            },
+            "montaje": {
+              "shots": [
+                {
+                  "sceneId": "cloud_move",
+                  "start": 0,
+                  "duration": 2.94,
+                  "mode": "threat",
+                  "camera": "dolly_in",
+                  "transition": "cut",
+                  "texto": "Seguridad en la nube",
+                  "frase": "¿Sabes qué tan segura opera tu empresa en la nube?",
+                  "stock": {
+                    "hero": {
+                      "id": "pixabay-13370",
+                      "file": "work/stock/pixabay-13370.mp4",
+                      "seconds": 11.53,
+                      "scale": 1.236,
+                      "posX": -5.1,
+                      "posY": -1.96,
+                      "tint": "#1F8A8A",
+                      "flip": true,
+                      "offsetSeconds": 0.65,
+                      "opacity": 0.42
+                    },
+                    "backdrop": {
+                      "id": "coverr-zG5oPBH7bf",
+                      "file": "work/stock/coverr-zG5oPBH7bf.bg.mp4",
+                      "seconds": 10.8,
+                      "scale": 1.192,
+                      "posX": -2.56,
+                      "posY": 4.01,
+                      "tint": "#3E7CB1",
+                      "flip": true,
+                      "offsetSeconds": 0.83,
+                      "opacity": 0.45
+                    }
+                  }
+                },
+                {
+                  "sceneId": "password_breach",
+                  "start": 2.94,
+                  "duration": 3.32,
+                  "mode": "threat",
+                  "camera": "crash_zoom",
+                  "transition": "flash",
+                  "texto": "Acceso no autorizado detectado",
+                  "frase": "Por ejemplo, imagina que un colaborador pierde su acceso y nadie bloquea su cuenta a tiempo.",
+                  "stock": {
+                    "hero": {
+                      "id": "pixabay-22564",
+                      "file": "work/stock/pixabay-22564.mp4",
+                      "seconds": 11.07,
+                      "scale": 1.093,
+                      "posX": 1.93,
+                      "posY": -4.34,
+                      "tint": "#2CCFCF",
+                      "flip": true,
+                      "offsetSeconds": 0.1,
+                      "opacity": 0.39
+                    },
+                    "backdrop": {
+                      "id": "pixabay-22564",
+                      "file": "work/stock/pixabay-22564.bg.mp4",
+                      "seconds": 11.07,
+                      "scale": 1.23,
+                      "posX": 4.09,
+                      "posY": -4.74,
+                      "tint": "#2CCFCF",
+                      "flip": false,
+                      "offsetSeconds": 0.98,
+                      "opacity": 0.35
+                    }
+                  }
+                },
+                {
+                  "sceneId": "password_breach",
+                  "start": 6.26,
+                  "duration": 2.93,
+                  "mode": "threat",
+                  "camera": "tilt",
+                  "transition": "push",
+                  "texto": "",
+                  "frase": "Por ejemplo, imagina que un colaborador pierde su acceso y nadie bloquea su cuenta a tiempo.",
+                  "stock": {
+                    "backdrop": {
+                      "id": "pixabay-36656",
+                      "file": "work/stock/pixabay-36656.bg.mp4",
+                      "seconds": 10.07,
+                      "scale": 1.056,
+                      "posX": 1.38,
+                      "posY": 3.61,
+                      "tint": "#1F8A8A",
+                      "flip": false,
+                      "offsetSeconds": 0.77,
+                      "opacity": 0.45
+                    }
+                  }
+                },
+                {
+                  "sceneId": "cloud_move",
+                  "start": 9.19,
+                  "duration": 2.3,
+                  "mode": "resolved",
+                  "camera": "orbit",
+                  "transition": "flash",
+                  "texto": "Respaldo y protección total",
+                  "frase": "Puedes activar respaldos automáticos y un control estricto de accesos para proteger cada carpeta compartida.",
+                  "stock": {
+                    "hero": {
+                      "id": "pixabay-22564",
+                      "file": "work/stock/pixabay-22564.mp4",
+                      "seconds": 11.07,
+                      "scale": 1.134,
+                      "posX": 0.9,
+                      "posY": 2.68,
+                      "tint": "#2CCFCF",
+                      "flip": true,
+                      "offsetSeconds": 1.31,
+                      "opacity": 0.37
+                    },
+                    "backdrop": {
+                      "id": "pixabay-15793",
+                      "file": "work/stock/pixabay-15793.bg.mp4",
+                      "seconds": 10.03,
+                      "scale": 1.113,
+                      "posX": -2.17,
+                      "posY": -2.13,
+                      "tint": "#3E7CB1",
+                      "flip": false,
+                      "offsetSeconds": 0.2,
+                      "opacity": 0.37
+                    }
+                  }
+                },
+                {
+                  "sceneId": "backup_restore",
+                  "start": 11.49,
+                  "duration": 2.2,
+                  "mode": "resolved",
+                  "camera": "rack_focus",
+                  "transition": "push",
+                  "texto": "",
+                  "frase": "Puedes activar respaldos automáticos y un control estricto de accesos para proteger cada carpeta compartida.",
+                  "stock": {
+                    "backdrop": {
+                      "id": "pixabay-13370",
+                      "file": "work/stock/pixabay-13370.bg.mp4",
+                      "seconds": 11.53,
+                      "scale": 1.223,
+                      "posX": -2.15,
+                      "posY": 2.49,
+                      "tint": "#3E7CB1",
+                      "flip": false,
+                      "offsetSeconds": 1.01,
+                      "opacity": 0.39
+                    }
+                  }
+                },
+                {
+                  "sceneId": "backup_restore",
+                  "start": 13.69,
+                  "duration": 1.98,
+                  "mode": "resolved",
+                  "camera": "dolly_in",
+                  "transition": "whip",
+                  "texto": "",
+                  "frase": "Puedes activar respaldos automáticos y un control estricto de accesos para proteger cada carpeta compartida.",
+                  "stock": {
+                    "backdrop": {
+                      "id": "pixabay-13370",
+                      "file": "work/stock/pixabay-13370.bg.mp4",
+                      "seconds": 11.53,
+                      "scale": 1.21,
+                      "posX": 4.52,
+                      "posY": 0.81,
+                      "tint": "#1F8A8A",
+                      "flip": true,
+                      "offsetSeconds": 1.07,
+                      "opacity": 0.39
+                    }
+                  }
+                },
+                {
+                  "sceneId": "phishing_email",
+                  "start": 15.67,
+                  "duration": 2.4,
+                  "mode": "resolved",
+                  "camera": "rack_focus",
+                  "transition": "whip",
+                  "texto": "Evita correos falsos",
+                  "frase": "Una buena configuración de correo empresarial en cloud reduce riesgos de phishing y accesos no autorizados.",
+                  "stock": {
+                    "hero": {
+                      "id": "pixabay-15793",
+                      "file": "work/stock/pixabay-15793.mp4",
+                      "seconds": 10.03,
+                      "scale": 1.136,
+                      "posX": 6.69,
+                      "posY": 1.31,
+                      "tint": "#3E7CB1",
+                      "flip": true,
+                      "offsetSeconds": 0.05,
+                      "opacity": 0.4
+                    },
+                    "backdrop": {
+                      "id": "pixabay-36656",
+                      "file": "work/stock/pixabay-36656.bg.mp4",
+                      "seconds": 10.07,
+                      "scale": 1.221,
+                      "posX": 3.13,
+                      "posY": 4.74,
+                      "tint": "#1F8A8A",
+                      "flip": false,
+                      "offsetSeconds": 1.25,
+                      "opacity": 0.39
+                    }
+                  }
+                },
+                {
+                  "sceneId": "phishing_email",
+                  "start": 18.07,
+                  "duration": 2.11,
+                  "mode": "resolved",
+                  "camera": "push_through",
+                  "transition": "flash",
+                  "texto": "",
+                  "frase": "Una buena configuración de correo empresarial en cloud reduce riesgos de phishing y accesos no autorizados.",
+                  "stock": {
+                    "backdrop": {
+                      "id": "pixabay-13370",
+                      "file": "work/stock/pixabay-13370.bg.mp4",
+                      "seconds": 11.53,
+                      "scale": 1.058,
+                      "posX": -4.61,
+                      "posY": 2.27,
+                      "tint": "#3E7CB1",
+                      "flip": false,
+                      "offsetSeconds": 0.21,
+                      "opacity": 0.38
+                    }
+                  }
+                },
+                {
+                  "sceneId": "phishing_email",
+                  "start": 20.18,
+                  "duration": 2.61,
+                  "mode": "resolved",
+                  "camera": "dolly_in",
+                  "transition": "zoom",
+                  "texto": "",
+                  "frase": "Una buena configuración de correo empresarial en cloud reduce riesgos de phishing y accesos no autorizados.",
+                  "stock": {
+                    "backdrop": {
+                      "id": "pixabay-36656",
+                      "file": "work/stock/pixabay-36656.bg.mp4",
+                      "seconds": 10.07,
+                      "scale": 1.093,
+                      "posX": -4.91,
+                      "posY": -4.4,
+                      "tint": "#3E7CB1",
+                      "flip": true,
+                      "offsetSeconds": 0.79,
+                      "opacity": 0.42
+                    }
+                  }
+                },
+                {
+                  "sceneId": "cta_card",
+                  "start": 22.79,
+                  "duration": 4.71,
+                  "mode": "resolved",
+                  "camera": "dolly_in",
+                  "transition": "flash",
+                  "texto": "",
+                  "frase": "cierre",
+                  "stock": {
+                    "backdrop": {
+                      "id": "coverr-zG5oPBH7bf",
+                      "file": "work/stock/coverr-zG5oPBH7bf.bg.mp4",
+                      "seconds": 10.8,
+                      "scale": 1.063,
+                      "posX": 5.04,
+                      "posY": -3.78,
+                      "tint": "#2CCFCF",
+                      "flip": true,
+                      "offsetSeconds": 1.13,
+                      "opacity": 0.33
+                    }
+                  }
+                }
+              ],
+              "sequence": [
+                "cloud_move:threat",
+                "password_breach:threat",
+                "password_breach:threat",
+                "cloud_move:resolved",
+                "backup_restore:resolved",
+                "backup_restore:resolved",
+                "phishing_email:resolved",
+                "phishing_email:resolved",
+                "phishing_email:resolved",
+                "cta_card:resolved"
+              ],
+              "distinctScenes": 4,
+              "durationSeconds": 27.5,
+              "bpm": 129.2
+            },
+            "audio": {
+              "voice": "gemini-3.8-flash-lite-tts",
+              "voiceProfile": "J",
+              "voiceLabel": "J: Gemini TTS (Kore) (gemini gemini-3.8-flash-lite-tts (Kore))",
+              "voiceRate": "+0%",
+              "voicePitch": "+0Hz",
+              "voiceStats": {
+                "engine": "gemini",
+                "utterances": 1,
+                "durationSeconds": 27.032,
+                "lufs": -20.65,
+                "truePeakDb": -3.75,
+                "normalizeGainDb": 2.05,
+                "postprocess": true
+              },
+              "music": {
+                "file": "assets/audio/musica/fran-ruiz-ways-501150.mp3",
+                "title": "fran ruiz ways",
+                "bpm": 129.2,
+                "durationSeconds": 121.87,
+                "mood": "ligero",
+                "source": "Pixabay",
+                "license": "Pixabay Content License",
+                "licenseUrl": "https://pixabay.com/service/license-summary/",
+                "url": null,
+                "outOfRange": false
+              },
+              "sfx": [
+                {
+                  "file": "assets/audio/sfx/golpe_grave.wav",
+                  "at": 0
+                },
+                {
+                  "file": "assets/audio/sfx/barrido_escaneo.wav",
+                  "at": 0.18
+                },
+                {
+                  "file": "assets/audio/sfx/blip_1.wav",
+                  "at": 3.26
+                },
+                {
+                  "file": "assets/audio/sfx/tecleo.wav",
+                  "at": 3.56
+                },
+                {
+                  "file": "assets/audio/sfx/blip_2.wav",
+                  "at": 9.507
+                },
+                {
+                  "file": "assets/audio/sfx/tecleo.wav",
+                  "at": 9.807
+                },
+                {
+                  "file": "assets/audio/sfx/blip_3.wav",
+                  "at": 15.99
+                },
+                {
+                  "file": "assets/audio/sfx/tecleo.wav",
+                  "at": 16.29
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 3.065
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 9.312
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 15.795
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 22.616
+                },
+                {
+                  "file": "assets/audio/firma/firma.wav",
+                  "at": 24.733
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 0.588
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 2.77
+                },
+                {
+                  "file": "assets/audio/sfx/blip_1.wav",
+                  "at": 4.102
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 6.09
+                },
+                {
+                  "file": "assets/audio/sfx/blip_1.wav",
+                  "at": 7.285
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 9.02
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 9.65
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 11.32
+                },
+                {
+                  "file": "assets/audio/sfx/barrido_escaneo.wav",
+                  "at": 12.15
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 13.52
+                },
+                {
+                  "file": "assets/audio/sfx/barrido_escaneo.wav",
+                  "at": 14.284
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 15.5
+                },
+                {
+                  "file": "assets/audio/sfx/blip_1.wav",
+                  "at": 16.51
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 17.9
+                },
+                {
+                  "file": "assets/audio/sfx/blip_1.wav",
+                  "at": 18.808
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 20.01
+                },
+                {
+                  "file": "assets/audio/sfx/blip_1.wav",
+                  "at": 21.093
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 22.62
+                },
+                {
+                  "file": "assets/audio/sfx/golpe_grave.wav",
+                  "at": 23.025
+                },
+                {
+                  "file": "assets/audio/sfx/golpe_grave.wav",
+                  "at": 22.84
+                }
+              ],
+              "mix": {
+                "musicGainDb": -20,
+                "musicPauseGainDb": -8,
+                "sfxGainDb": -12,
+                "targetLufs": -14,
+                "truePeakDb": -1.5,
+                "lufs": -14.09,
+                "truePeak": -1.7,
+                "voiceActiveRmsDb": -20.88
+              },
+              "mixSeconds": 3
+            },
+            "audioFinal": {
+              "lufs": -14.08,
+              "truePeakDb": -1.69
+            },
+            "contactSheet": "out/2026-12-29/contacto.jpg",
+            "contrast": {
+              "passed": true,
+              "minRatio": 4.78,
+              "threshold": 4.5,
+              "frames": [
+                {
+                  "t": 3,
+                  "main": 4.78,
+                  "subs": 18.23
+                },
+                {
+                  "t": 8,
+                  "main": 6.72,
+                  "subs": 17.13
+                },
+                {
+                  "t": 14,
+                  "main": 6.47,
+                  "subs": 19.08
+                },
+                {
+                  "t": 20,
+                  "main": 10.02,
+                  "subs": 19.13
+                }
+              ]
+            },
+            "timeline": {
+              "closingStart": 22.791,
+              "taglineStart": 24.733,
+              "segments": [
+                {
+                  "kind": "hook",
+                  "start": 0,
+                  "end": 3.24
+                },
+                {
+                  "kind": "point1",
+                  "start": 3.24,
+                  "end": 9.487
+                },
+                {
+                  "kind": "point2",
+                  "start": 9.487,
+                  "end": 15.97
+                },
+                {
+                  "kind": "point3",
+                  "start": 15.97,
+                  "end": 22.791
+                },
+                {
+                  "kind": "closing",
+                  "start": 22.791,
+                  "end": 26.8
+                }
+              ]
+            },
+            "video": "out/2026-12-29/video_1.mp4",
+            "durationSeconds": 27.52,
+            "validation": {
+              "durationSeconds": 27.52,
+              "width": 1080,
+              "height": 1920,
+              "fps": 30,
+              "audioCodec": "aac",
+              "hasAudio": true
+            },
+            "llm": {
+              "label": "gemini-3.5-flash-lite (respaldo gemini-3.5-flash-lite) en Google AI Studio",
+              "tokensPerSecond": 44.84,
+              "failedValidations": 2
+            },
+            "generatedAt": "2026-12-29T18:33:10.754Z",
+            "dryRun": false
+          },
+          "sizeBytes": 11241815,
+          "durationSeconds": 27.52,
+          "generatedAt": "2026-12-29T18:33:10.754Z",
+          "updatedAt": "2026-12-29T18:33:10.754Z",
+          "regenerations": 0,
+          "music": "fran-ruiz-ways-501150.mp3",
+          "networks": {
+            "linkedin": {
+              "status": "NO_SUBIDO"
+            },
+            "facebook": {
+              "status": "NO_SUBIDO"
+            },
+            "instagram": {
+              "status": "NO_SUBIDO"
+            },
+            "youtube": {
+              "status": "NO_SUBIDO"
+            },
+            "tiktok": {
+              "status": "NO_SUBIDO"
+            }
+          }
+        }
+      },
+      "plan": {
+        "seriesId": "tip",
+        "pillar": "Soluciones en la Nube",
+        "pillarIndex": null
+      }
     }
   },
   "saturdayPillarIndex": 0,
@@ -531,7 +1310,8 @@
     "bykenneth-cyber-eclipse-353492.mp3",
     "icedavidbeats-dark-trap-beat-for-gaming-modern-powerful-amp-intense-612691.mp3",
     "icedavidbeats-trap-beat-exotic-futuristic-trap-beat-night-amp-urban-612680.mp3",
-    "amadozapana-corporate-pop-inspiration-314789.mp3"
+    "amadozapana-corporate-pop-inspiration-314789.mp3",
+    "fran-ruiz-ways-501150.mp3"
   ],
   "telegramOffset": null,
   "voiceProfile": "J",
