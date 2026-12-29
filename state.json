@@ -524,13 +524,793 @@
         "pillar": "Seguridad Informática",
         "pillarIndex": null
       }
+    },
+    "2026-12-29": {
+      "videos": {
+        "1": {
+          "index": 1,
+          "status": "GENERADO",
+          "seriesId": "tip",
+          "series": "Tip práctico",
+          "pillar": "Soluciones en la Nube",
+          "title": "Controla tus accesos en la nube",
+          "video": "out/2026-12-29/video_1.mp4",
+          "metadata": "out/2026-12-29/video_1.json",
+          "meta": {
+            "date": "2026-12-29",
+            "index": 1,
+            "weekday": "tue",
+            "weekdayLabel": "MARTES",
+            "isoWeek": 53,
+            "seriesId": "tip",
+            "series": "Tip práctico",
+            "theme": "Tip práctico",
+            "pillar": "Soluciones en la Nube",
+            "service": "Soluciones en la Nube",
+            "title": "Controla tus accesos en la nube",
+            "youtubeTitle": "Controla tus accesos en la nube",
+            "hookLine": "¿Proteges tus accesos en la nube?",
+            "hook": "¿Sabes quién entra realmente a tu cloud empresarial hoy?",
+            "points": [
+              "Por ejemplo, revisa permisos obsoletos para evitar accesos no autorizados a tus archivos.",
+              "Migra a Microsoft trescientos sesenta y cinco o Google Workspace para centralizar el control de tu operación.",
+              "Establece respaldos automáticos y verifica que cada backup funcione de forma correcta."
+            ],
+            "cta": "Agenda tu diagnóstico gratuito",
+            "claims": {
+              "hook": [
+                "B02"
+              ],
+              "points": [
+                [
+                  "I02"
+                ],
+                [
+                  "I02"
+                ],
+                [
+                  "I03"
+                ]
+              ],
+              "cta": [
+                "B04"
+              ]
+            },
+            "tagline": "Tu información, nuestra prioridad",
+            "site": "cybershieldti.net",
+            "hashtags": [
+              "#ciberseguridad",
+              "#empresas",
+              "#cloud",
+              "#soporte",
+              "#mexico"
+            ],
+            "narration": "¿Sabes quién entra realmente a tu cloud empresarial hoy? Por ejemplo, revisa permisos obsoletos para evitar accesos no autorizados a tus archivos. Migra a Microsoft trescientos sesenta y cinco o Google Workspace para centralizar el control de tu operación. Establece respaldos automáticos y verifica que cada backup funcione de forma correcta. Agenda tu diagnóstico gratuito Tu información, nuestra prioridad.",
+            "descriptions": {
+              "linkedin": "Optimiza la seguridad de tu informacion empresarial revisando los permisos de acceso y configurando respaldos confiables en la nube esta misma semana para proteger la continuidad de tu negocio.\n\nAgenda tu diagnóstico gratuito: https://cybershieldti.net/?utm_source=linkedin&utm_medium=video&utm_campaign=cybershield-videos-2026-12-29&utm_content=video_1\n\n#ciberseguridad #empresas #cloud #soporte #mexico\n\nMaterial de archivo: Pixabay · Videos by Coverr (coverr.co)",
+              "facebook": "Mejora el control de accesos en tu empresa con herramientas basadas en la nube y respaldos seguros para evitar sorpresas desagradables en tu operacion diaria.\n\nAgenda tu diagnóstico gratuito: https://cybershieldti.net/?utm_source=facebook&utm_medium=video&utm_campaign=cybershield-videos-2026-12-29&utm_content=video_1\n\n#ciberseguridad #empresas #cloud #soporte #mexico\n\nMaterial de archivo: Pixabay · Videos by Coverr (coverr.co)",
+              "instagram": "Protege tus accesos y archivos en la nube con buenas practicas de administracion y respaldos automáticos para tu empresa.\n\nAgenda tu diagnóstico gratuito: https://cybershieldti.net/?utm_source=instagram&utm_medium=video&utm_campaign=cybershield-videos-2026-12-29&utm_content=video_1\n\n#ciberseguridad #empresas #cloud #soporte #mexico\n\nMaterial de archivo: Pixabay · Videos by Coverr (coverr.co)",
+              "youtube": "Descubre como mejorar el control de accesos y la administracion de tu informacion en la nube para mantener tu empresa segura y operando sin contratiempos.\n\nAgenda tu diagnóstico gratuito: https://cybershieldti.net/?utm_source=youtube&utm_medium=video&utm_campaign=cybershield-videos-2026-12-29&utm_content=video_1\n\n#ciberseguridad #empresas #cloud #soporte #mexico\n\nMaterial de archivo: Pixabay · Videos by Coverr (coverr.co)",
+              "tiktok": "Controla los accesos y protege la informacion en la nube de tu empresa esta semana.\n\nAgenda tu diagnóstico gratuito: https://cybershieldti.net/?utm_source=tiktok&utm_medium=video&utm_campaign=cybershield-videos-2026-12-29&utm_content=video_1\n\n#ciberseguridad #empresas #cloud #soporte #mexico\n\nMaterial de archivo: Pixabay · Videos by Coverr (coverr.co)"
+            },
+            "stock": {
+              "credit": "Material de archivo: Pixabay · Videos by Coverr (coverr.co)",
+              "sources": [
+                "pixabay",
+                "coverr"
+              ],
+              "heroShots": 4,
+              "clips": [
+                {
+                  "id": "pixabay-36656",
+                  "source": "pixabay",
+                  "author": "CagnoDiMediaProduction",
+                  "pageUrl": "https://pixabay.com/videos/id-36656/",
+                  "license": "Pixabay Content License",
+                  "licenseUrl": "https://pixabay.com/service/license-summary/",
+                  "keywords": [
+                    "servidores con luces"
+                  ]
+                },
+                {
+                  "id": "pixabay-13370",
+                  "source": "pixabay",
+                  "author": "Art-Production",
+                  "pageUrl": "https://pixabay.com/videos/id-13370/",
+                  "license": "Pixabay Content License",
+                  "licenseUrl": "https://pixabay.com/service/license-summary/",
+                  "keywords": [
+                    "tarjeta de circuitos"
+                  ]
+                },
+                {
+                  "id": "pixabay-22564",
+                  "source": "pixabay",
+                  "author": "Moos-Media",
+                  "pageUrl": "https://pixabay.com/videos/id-22564/",
+                  "license": "Pixabay Content License",
+                  "licenseUrl": "https://pixabay.com/service/license-summary/",
+                  "keywords": [
+                    "tarjeta de circuitos"
+                  ]
+                },
+                {
+                  "id": "pixabay-15793",
+                  "source": "pixabay",
+                  "author": "macdanet",
+                  "pageUrl": "https://pixabay.com/videos/id-15793/",
+                  "license": "Pixabay Content License",
+                  "licenseUrl": "https://pixabay.com/service/license-summary/",
+                  "keywords": [
+                    "tarjeta de circuitos"
+                  ]
+                },
+                {
+                  "id": "coverr-zG5oPBH7bf",
+                  "source": "coverr",
+                  "author": "",
+                  "pageUrl": "https://coverr.co/videos/zG5oPBH7bf",
+                  "license": "Coverr License",
+                  "licenseUrl": "https://coverr.co/license",
+                  "keywords": [
+                    "cables de red"
+                  ]
+                }
+              ]
+            },
+            "links": {
+              "linkedin": "https://cybershieldti.net/?utm_source=linkedin&utm_medium=video&utm_campaign=cybershield-videos-2026-12-29&utm_content=video_1",
+              "facebook": "https://cybershieldti.net/?utm_source=facebook&utm_medium=video&utm_campaign=cybershield-videos-2026-12-29&utm_content=video_1",
+              "instagram": "https://cybershieldti.net/?utm_source=instagram&utm_medium=video&utm_campaign=cybershield-videos-2026-12-29&utm_content=video_1",
+              "youtube": "https://cybershieldti.net/?utm_source=youtube&utm_medium=video&utm_campaign=cybershield-videos-2026-12-29&utm_content=video_1",
+              "tiktok": "https://cybershieldti.net/?utm_source=tiktok&utm_medium=video&utm_campaign=cybershield-videos-2026-12-29&utm_content=video_1"
+            },
+            "storyboard": {
+              "escenas": [
+                {
+                  "frase": "¿Sabes quién entra realmente a tu cloud empresarial hoy?",
+                  "escena": "cloud_move",
+                  "modo": "threat",
+                  "camara": "dolly_in",
+                  "texto": "Controla tu nube empresarial",
+                  "kind": "hook"
+                },
+                {
+                  "frase": "Por ejemplo, revisa permisos obsoletos para evitar accesos no autorizados a tus archivos.",
+                  "escena": "password_breach",
+                  "modo": "threat",
+                  "camara": "rack_focus",
+                  "texto": "Evita accesos no autorizados",
+                  "kind": "point1"
+                },
+                {
+                  "frase": "Migra a Microsoft trescientos sesenta y cinco o Google Workspace para centralizar el control de tu operación.",
+                  "escena": "cloud_move",
+                  "modo": "resolved",
+                  "camara": "push_through",
+                  "texto": "Centraliza tu operación cloud",
+                  "kind": "point2"
+                },
+                {
+                  "frase": "Establece respaldos automáticos y verifica que cada backup funcione de forma correcta.",
+                  "escena": "backup_restore",
+                  "modo": "resolved",
+                  "camara": "orbit",
+                  "texto": "Asegura tus respaldos automáticos",
+                  "kind": "point3"
+                },
+                {
+                  "frase": "Agenda tu diagnóstico gratuito",
+                  "escena": "cta_card",
+                  "modo": "resolved",
+                  "camara": "crash_zoom",
+                  "texto": "Agenda diagnóstico gratuito",
+                  "kind": "closing"
+                }
+              ],
+              "genericas": 0,
+              "distintas": 3,
+              "ratioGenericas": 0
+            },
+            "montaje": {
+              "shots": [
+                {
+                  "sceneId": "cloud_move",
+                  "start": 0,
+                  "duration": 1.65,
+                  "mode": "threat",
+                  "camera": "orbit",
+                  "transition": "cut",
+                  "texto": "Controla tu nube empresarial",
+                  "frase": "¿Sabes quién entra realmente a tu cloud empresarial hoy?",
+                  "stock": {
+                    "hero": {
+                      "id": "pixabay-13370",
+                      "file": "work/stock/pixabay-13370.mp4",
+                      "seconds": 11.53,
+                      "scale": 1.236,
+                      "posX": -5.1,
+                      "posY": -1.96,
+                      "tint": "#1F8A8A",
+                      "flip": true,
+                      "offsetSeconds": 0.65,
+                      "opacity": 0.42
+                    },
+                    "backdrop": {
+                      "id": "coverr-zG5oPBH7bf",
+                      "file": "work/stock/coverr-zG5oPBH7bf.bg.mp4",
+                      "seconds": 10.8,
+                      "scale": 1.192,
+                      "posX": -2.56,
+                      "posY": 4.01,
+                      "tint": "#3E7CB1",
+                      "flip": true,
+                      "offsetSeconds": 0.83,
+                      "opacity": 0.45
+                    }
+                  }
+                },
+                {
+                  "sceneId": "cloud_move",
+                  "start": 1.65,
+                  "duration": 1.73,
+                  "mode": "threat",
+                  "camera": "speed_ramp",
+                  "transition": "flash",
+                  "texto": "",
+                  "frase": "¿Sabes quién entra realmente a tu cloud empresarial hoy?",
+                  "stock": {
+                    "backdrop": {
+                      "id": "pixabay-22564",
+                      "file": "work/stock/pixabay-22564.bg.mp4",
+                      "seconds": 11.07,
+                      "scale": 1.23,
+                      "posX": 4.09,
+                      "posY": -4.74,
+                      "tint": "#2CCFCF",
+                      "flip": false,
+                      "offsetSeconds": 0.98,
+                      "opacity": 0.35
+                    }
+                  }
+                },
+                {
+                  "sceneId": "password_breach",
+                  "start": 3.38,
+                  "duration": 2.83,
+                  "mode": "threat",
+                  "camera": "dolly_in",
+                  "transition": "push",
+                  "texto": "Evita accesos no autorizados",
+                  "frase": "Por ejemplo, revisa permisos obsoletos para evitar accesos no autorizados a tus archivos.",
+                  "stock": {
+                    "hero": {
+                      "id": "pixabay-22564",
+                      "file": "work/stock/pixabay-22564.mp4",
+                      "seconds": 11.07,
+                      "scale": 1.063,
+                      "posX": 1.65,
+                      "posY": -1.1,
+                      "tint": "#3E7CB1",
+                      "flip": false,
+                      "offsetSeconds": 1.26,
+                      "opacity": 0.37
+                    },
+                    "backdrop": {
+                      "id": "pixabay-36656",
+                      "file": "work/stock/pixabay-36656.bg.mp4",
+                      "seconds": 10.07,
+                      "scale": 1.056,
+                      "posX": 1.38,
+                      "posY": 3.61,
+                      "tint": "#1F8A8A",
+                      "flip": false,
+                      "offsetSeconds": 0.77,
+                      "opacity": 0.45
+                    }
+                  }
+                },
+                {
+                  "sceneId": "password_breach",
+                  "start": 6.21,
+                  "duration": 3.05,
+                  "mode": "threat",
+                  "camera": "crash_zoom",
+                  "transition": "flash",
+                  "texto": "",
+                  "frase": "Por ejemplo, revisa permisos obsoletos para evitar accesos no autorizados a tus archivos.",
+                  "stock": {
+                    "backdrop": {
+                      "id": "pixabay-15793",
+                      "file": "work/stock/pixabay-15793.bg.mp4",
+                      "seconds": 10.03,
+                      "scale": 1.113,
+                      "posX": -2.17,
+                      "posY": -2.13,
+                      "tint": "#3E7CB1",
+                      "flip": false,
+                      "offsetSeconds": 0.2,
+                      "opacity": 0.37
+                    }
+                  }
+                },
+                {
+                  "sceneId": "cloud_move",
+                  "start": 9.27,
+                  "duration": 2.26,
+                  "mode": "resolved",
+                  "camera": "orbit",
+                  "transition": "push",
+                  "texto": "Centraliza tu operación cloud",
+                  "frase": "Migra a Microsoft trescientos sesenta y cinco o Google Workspace para centralizar el control de tu operación.",
+                  "stock": {
+                    "hero": {
+                      "id": "pixabay-13370",
+                      "file": "work/stock/pixabay-13370.mp4",
+                      "seconds": 11.53,
+                      "scale": 1.166,
+                      "posX": -0.41,
+                      "posY": 0.66,
+                      "tint": "#1F8A8A",
+                      "flip": true,
+                      "offsetSeconds": 0.09,
+                      "opacity": 0.35
+                    },
+                    "backdrop": {
+                      "id": "pixabay-13370",
+                      "file": "work/stock/pixabay-13370.bg.mp4",
+                      "seconds": 11.53,
+                      "scale": 1.223,
+                      "posX": -2.15,
+                      "posY": 2.49,
+                      "tint": "#3E7CB1",
+                      "flip": false,
+                      "offsetSeconds": 1.01,
+                      "opacity": 0.39
+                    }
+                  }
+                },
+                {
+                  "sceneId": "cloud_move",
+                  "start": 11.53,
+                  "duration": 2.45,
+                  "mode": "resolved",
+                  "camera": "speed_ramp",
+                  "transition": "whip",
+                  "texto": "",
+                  "frase": "Migra a Microsoft trescientos sesenta y cinco o Google Workspace para centralizar el control de tu operación.",
+                  "stock": {
+                    "backdrop": {
+                      "id": "pixabay-13370",
+                      "file": "work/stock/pixabay-13370.bg.mp4",
+                      "seconds": 11.53,
+                      "scale": 1.21,
+                      "posX": 4.52,
+                      "posY": 0.81,
+                      "tint": "#1F8A8A",
+                      "flip": true,
+                      "offsetSeconds": 1.07,
+                      "opacity": 0.39
+                    }
+                  }
+                },
+                {
+                  "sceneId": "cloud_move",
+                  "start": 13.98,
+                  "duration": 2.15,
+                  "mode": "resolved",
+                  "camera": "dolly_in",
+                  "transition": "whip",
+                  "texto": "",
+                  "frase": "Migra a Microsoft trescientos sesenta y cinco o Google Workspace para centralizar el control de tu operación.",
+                  "stock": {
+                    "backdrop": {
+                      "id": "pixabay-36656",
+                      "file": "work/stock/pixabay-36656.bg.mp4",
+                      "seconds": 10.07,
+                      "scale": 1.221,
+                      "posX": 3.13,
+                      "posY": 4.74,
+                      "tint": "#1F8A8A",
+                      "flip": false,
+                      "offsetSeconds": 1.25,
+                      "opacity": 0.39
+                    }
+                  }
+                },
+                {
+                  "sceneId": "backup_restore",
+                  "start": 16.13,
+                  "duration": 3.15,
+                  "mode": "resolved",
+                  "camera": "orbit",
+                  "transition": "flash",
+                  "texto": "Asegura tus respaldos automáticos",
+                  "frase": "Establece respaldos automáticos y verifica que cada backup funcione de forma correcta.",
+                  "stock": {
+                    "hero": {
+                      "id": "coverr-zG5oPBH7bf",
+                      "file": "work/stock/coverr-zG5oPBH7bf.mp4",
+                      "seconds": 10.8,
+                      "scale": 1.062,
+                      "posX": 5.58,
+                      "posY": 4.24,
+                      "tint": "#1F8A8A",
+                      "flip": true,
+                      "offsetSeconds": 1.33,
+                      "opacity": 0.32
+                    },
+                    "backdrop": {
+                      "id": "pixabay-13370",
+                      "file": "work/stock/pixabay-13370.bg.mp4",
+                      "seconds": 11.53,
+                      "scale": 1.058,
+                      "posX": -4.61,
+                      "posY": 2.27,
+                      "tint": "#3E7CB1",
+                      "flip": false,
+                      "offsetSeconds": 0.21,
+                      "opacity": 0.38
+                    }
+                  }
+                },
+                {
+                  "sceneId": "backup_restore",
+                  "start": 19.28,
+                  "duration": 2.87,
+                  "mode": "resolved",
+                  "camera": "rack_focus",
+                  "transition": "zoom",
+                  "texto": "",
+                  "frase": "Establece respaldos automáticos y verifica que cada backup funcione de forma correcta.",
+                  "stock": {
+                    "backdrop": {
+                      "id": "pixabay-36656",
+                      "file": "work/stock/pixabay-36656.bg.mp4",
+                      "seconds": 10.07,
+                      "scale": 1.093,
+                      "posX": -4.91,
+                      "posY": -4.4,
+                      "tint": "#3E7CB1",
+                      "flip": true,
+                      "offsetSeconds": 0.79,
+                      "opacity": 0.42
+                    }
+                  }
+                },
+                {
+                  "sceneId": "cta_card",
+                  "start": 22.15,
+                  "duration": 4.94,
+                  "mode": "resolved",
+                  "camera": "dolly_in",
+                  "transition": "flash",
+                  "texto": "",
+                  "frase": "cierre",
+                  "stock": {
+                    "backdrop": {
+                      "id": "coverr-zG5oPBH7bf",
+                      "file": "work/stock/coverr-zG5oPBH7bf.bg.mp4",
+                      "seconds": 10.8,
+                      "scale": 1.063,
+                      "posX": 5.04,
+                      "posY": -3.78,
+                      "tint": "#2CCFCF",
+                      "flip": true,
+                      "offsetSeconds": 1.13,
+                      "opacity": 0.33
+                    }
+                  }
+                }
+              ],
+              "sequence": [
+                "cloud_move:threat",
+                "cloud_move:threat",
+                "password_breach:threat",
+                "password_breach:threat",
+                "cloud_move:resolved",
+                "cloud_move:resolved",
+                "cloud_move:resolved",
+                "backup_restore:resolved",
+                "backup_restore:resolved",
+                "cta_card:resolved"
+              ],
+              "distinctScenes": 3,
+              "durationSeconds": 27.09,
+              "bpm": 110
+            },
+            "audio": {
+              "voice": "gemini-3.8-flash-lite-tts",
+              "voiceProfile": "J",
+              "voiceLabel": "J: Gemini TTS (Kore) (gemini gemini-3.8-flash-lite-tts (Kore))",
+              "voiceRate": "+0%",
+              "voicePitch": "+0Hz",
+              "voiceStats": {
+                "engine": "gemini",
+                "utterances": 1,
+                "durationSeconds": 26.609,
+                "lufs": -20.41,
+                "truePeakDb": -3.87,
+                "normalizeGainDb": 2.17,
+                "postprocess": true
+              },
+              "music": {
+                "file": "assets/audio/musica/amadozapana-corporate-pop-inspiration-314789.mp3",
+                "title": "amadozapana corporate pop inspiration",
+                "bpm": 110,
+                "durationSeconds": 99.34,
+                "mood": "ligero",
+                "source": "Pixabay",
+                "license": "Pixabay Content License",
+                "licenseUrl": "https://pixabay.com/service/license-summary/",
+                "url": null,
+                "outOfRange": false
+              },
+              "sfx": [
+                {
+                  "file": "assets/audio/sfx/golpe_grave.wav",
+                  "at": 0
+                },
+                {
+                  "file": "assets/audio/sfx/barrido_escaneo.wav",
+                  "at": 0.18
+                },
+                {
+                  "file": "assets/audio/sfx/blip_1.wav",
+                  "at": 3.698
+                },
+                {
+                  "file": "assets/audio/sfx/tecleo.wav",
+                  "at": 3.998
+                },
+                {
+                  "file": "assets/audio/sfx/blip_2.wav",
+                  "at": 9.586
+                },
+                {
+                  "file": "assets/audio/sfx/tecleo.wav",
+                  "at": 9.886
+                },
+                {
+                  "file": "assets/audio/sfx/blip_3.wav",
+                  "at": 16.45
+                },
+                {
+                  "file": "assets/audio/sfx/tecleo.wav",
+                  "at": 16.75
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 3.503
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 9.391
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 16.255
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 21.974
+                },
+                {
+                  "file": "assets/audio/firma/firma.wav",
+                  "at": 24.207
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 0.33
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 1.48
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 1.996
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 3.21
+                },
+                {
+                  "file": "assets/audio/sfx/blip_1.wav",
+                  "at": 4.37
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 6.04
+                },
+                {
+                  "file": "assets/audio/sfx/blip_1.wav",
+                  "at": 7.277
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 9.1
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 9.722
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 11.36
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 12.02
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 13.81
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 14.41
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 15.96
+                },
+                {
+                  "file": "assets/audio/sfx/barrido_escaneo.wav",
+                  "at": 17.075
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 19.11
+                },
+                {
+                  "file": "assets/audio/sfx/barrido_escaneo.wav",
+                  "at": 20.141
+                },
+                {
+                  "file": "assets/audio/sfx/whoosh.wav",
+                  "at": 21.98
+                },
+                {
+                  "file": "assets/audio/sfx/golpe_grave.wav",
+                  "at": 22.397
+                },
+                {
+                  "file": "assets/audio/sfx/golpe_grave.wav",
+                  "at": 22.2
+                }
+              ],
+              "mix": {
+                "musicGainDb": -20,
+                "musicPauseGainDb": -8,
+                "sfxGainDb": -12,
+                "targetLufs": -14,
+                "truePeakDb": -1.5,
+                "lufs": -14.15,
+                "truePeak": -1.7,
+                "voiceActiveRmsDb": -20.59
+              },
+              "mixSeconds": 3.6
+            },
+            "audioFinal": {
+              "lufs": -14.16,
+              "truePeakDb": -1.67
+            },
+            "contactSheet": "out/2026-12-29/contacto.jpg",
+            "contrast": {
+              "passed": true,
+              "minRatio": 4.84,
+              "threshold": 4.5,
+              "frames": [
+                {
+                  "t": 3,
+                  "main": 5.08,
+                  "subs": 18.89
+                },
+                {
+                  "t": 8,
+                  "main": 6.7,
+                  "subs": 14.83
+                },
+                {
+                  "t": 14,
+                  "main": 4.84,
+                  "subs": 19.16
+                },
+                {
+                  "t": 20,
+                  "main": 7.58,
+                  "subs": 19.1
+                }
+              ]
+            },
+            "timeline": {
+              "closingStart": 22.149,
+              "taglineStart": 24.207,
+              "segments": [
+                {
+                  "kind": "hook",
+                  "start": 0,
+                  "end": 3.678
+                },
+                {
+                  "kind": "point1",
+                  "start": 3.678,
+                  "end": 9.566
+                },
+                {
+                  "kind": "point2",
+                  "start": 9.566,
+                  "end": 16.43
+                },
+                {
+                  "kind": "point3",
+                  "start": 16.43,
+                  "end": 22.149
+                },
+                {
+                  "kind": "closing",
+                  "start": 22.149,
+                  "end": 26.394
+                }
+              ]
+            },
+            "video": "out/2026-12-29/video_1.mp4",
+            "durationSeconds": 27.115,
+            "validation": {
+              "durationSeconds": 27.115,
+              "width": 1080,
+              "height": 1920,
+              "fps": 30,
+              "audioCodec": "aac",
+              "hasAudio": true
+            },
+            "llm": {
+              "label": "gemini-3.5-flash-lite (respaldo gemini-3.5-flash-lite) en Google AI Studio",
+              "tokensPerSecond": 67.94,
+              "failedValidations": 0
+            },
+            "generatedAt": "2026-12-29T04:57:22.634Z",
+            "dryRun": false
+          },
+          "sizeBytes": 10173877,
+          "durationSeconds": 27.115,
+          "generatedAt": "2026-12-29T04:57:22.634Z",
+          "updatedAt": "2026-12-29T04:57:22.634Z",
+          "regenerations": 0,
+          "music": "amadozapana-corporate-pop-inspiration-314789.mp3",
+          "networks": {
+            "linkedin": {
+              "status": "NO_SUBIDO"
+            },
+            "facebook": {
+              "status": "NO_SUBIDO"
+            },
+            "instagram": {
+              "status": "NO_SUBIDO"
+            },
+            "youtube": {
+              "status": "NO_SUBIDO"
+            },
+            "tiktok": {
+              "status": "NO_SUBIDO"
+            }
+          }
+        }
+      },
+      "plan": {
+        "seriesId": "tip",
+        "pillar": "Soluciones en la Nube",
+        "pillarIndex": null
+      }
     }
   },
   "saturdayPillarIndex": 0,
   "musicLastUsed": [
     "bykenneth-cyber-eclipse-353492.mp3",
     "icedavidbeats-dark-trap-beat-for-gaming-modern-powerful-amp-intense-612691.mp3",
-    "icedavidbeats-trap-beat-exotic-futuristic-trap-beat-night-amp-urban-612680.mp3"
+    "icedavidbeats-trap-beat-exotic-futuristic-trap-beat-night-amp-urban-612680.mp3",
+    "amadozapana-corporate-pop-inspiration-314789.mp3"
   ],
   "telegramOffset": 869161238,
   "voiceProfile": "J"
