@@ -1329,11 +1329,17 @@
               "submittedAt": "2026-12-29T05:00:40.915Z"
             },
             "tiktok": {
-              "status": "NO_SUBIDO",
+              "status": "BORRADOR",
               "plannedAt": "2026-12-29T17:30:00.000Z",
               "plannedDate": "2026-12-29",
               "plannedTime": "11:30",
-              "moved": false
+              "moved": false,
+              "provider": "zernio",
+              "postId": "6b333e7ade2ab5f574846888",
+              "accountId": "6b26e3d65136f6798fc3bfdb",
+              "channelName": "cybershield.ti",
+              "providerStatus": "draft",
+              "submittedAt": "2026-12-29T05:00:43.010Z"
             }
           },
           "fileId": "BAACAgEAAxkDAANjazM9tl3kV41MZYr7fUlSM3tDizoAAjkIAAKMiJhF2NYKP3f_ygU9BA",
