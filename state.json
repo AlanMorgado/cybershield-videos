@@ -502,11 +502,17 @@
               "submittedAt": "2026-12-29T19:49:00.089Z"
             },
             "facebook": {
-              "status": "NO_SUBIDO",
+              "status": "PROGRAMADO",
               "plannedAt": "2026-12-29T20:00:00.000Z",
               "plannedDate": "2026-12-29",
               "plannedTime": "14:00",
-              "moved": false
+              "moved": false,
+              "provider": "buffer",
+              "postId": "6b340ead83506ddadde4cf38",
+              "channelId": "6b26e23bb77058c04029ca18",
+              "channelName": "Consultoría TI",
+              "providerStatus": "scheduled",
+              "submittedAt": "2026-12-29T19:49:02.057Z"
             },
             "instagram": {
               "status": "NO_SUBIDO",
