@@ -5,7 +5,7 @@
       "videos": {
         "1": {
           "index": 1,
-          "status": "PROGRAMADO",
+          "status": "PUBLICADO",
           "seriesId": "alerta",
           "series": "Alerta de la semana",
           "pillar": "Seguridad Informática",
@@ -489,7 +489,7 @@
           "music": "icedavidbeats-trap-beat-exotic-futuristic-trap-beat-night-amp-urban-612680.mp3",
           "networks": {
             "linkedin": {
-              "status": "PROGRAMADO",
+              "status": "PUBLICADO",
               "plannedAt": "2026-12-29T20:00:00.000Z",
               "plannedDate": "2026-12-29",
               "plannedTime": "14:00",
@@ -498,12 +498,13 @@
               "postId": "6b340eab131484acae230f00",
               "channelId": "6b26d91fb77058c0402974c3",
               "channelName": "cybershield-ti",
-              "providerStatus": "scheduled",
+              "providerStatus": "sent",
               "submittedAt": "2026-12-29T19:49:00.089Z",
-              "checkedAt": "2026-12-29T19:59:06.403Z"
+              "checkedAt": "2026-12-29T20:04:14.400Z",
+              "postUrl": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7543767908053766144"
             },
             "facebook": {
-              "status": "PROGRAMADO",
+              "status": "PUBLICADO",
               "plannedAt": "2026-12-29T20:00:00.000Z",
               "plannedDate": "2026-12-29",
               "plannedTime": "14:00",
@@ -512,12 +513,13 @@
               "postId": "6b340ead83506ddadde4cf38",
               "channelId": "6b26e23bb77058c04029ca18",
               "channelName": "Consultoría TI",
-              "providerStatus": "scheduled",
+              "providerStatus": "sent",
               "submittedAt": "2026-12-29T19:49:02.057Z",
-              "checkedAt": "2026-12-29T19:59:06.468Z"
+              "checkedAt": "2026-12-29T20:04:14.468Z",
+              "postUrl": "https://www.facebook.com/reel/2199290974001047/"
             },
             "instagram": {
-              "status": "PROGRAMADO",
+              "status": "PUBLICADO",
               "plannedAt": "2026-12-29T20:00:00.000Z",
               "plannedDate": "2026-12-29",
               "plannedTime": "14:00",
@@ -526,9 +528,10 @@
               "postId": "6b340eaf8c7ad6599febd4fa",
               "channelId": "6b26d6afb77058c040294efe",
               "channelName": "cybershieldti",
-              "providerStatus": "scheduled",
+              "providerStatus": "sent",
               "submittedAt": "2026-12-29T19:49:03.480Z",
-              "checkedAt": "2026-12-29T19:59:06.535Z"
+              "checkedAt": "2026-12-29T20:04:14.553Z",
+              "postUrl": "https://www.instagram.com/reel/Dhi4q-1MnH8/"
             },
             "youtube": {
               "status": "PUBLICADO",
@@ -546,7 +549,7 @@
               "postUrl": "https://www.youtube.com/watch?v=T3J_18dtsjQ"
             },
             "tiktok": {
-              "status": "PROGRAMADO",
+              "status": "PUBLICADO",
               "plannedAt": "2026-12-29T20:00:00.000Z",
               "plannedDate": "2026-12-29",
               "plannedTime": "14:00",
@@ -555,9 +558,10 @@
               "postId": "6b340eb7d9ef929f58aa4946",
               "accountId": "6b26e3d65136f6798fc3bfdb",
               "channelName": "cybershield.ti",
-              "providerStatus": "pending",
+              "providerStatus": "published",
               "submittedAt": "2026-12-29T19:49:13.160Z",
-              "checkedAt": "2026-12-29T19:59:07.166Z"
+              "checkedAt": "2026-12-29T20:04:14.998Z",
+              "postUrl": "https://www.tiktok.com/@cybershield.ti/video/7724818734359006471"
             }
           },
           "fileId": "BAACAgEAAxkDAANbazMJLvmYzyH-qrCkyVJPIiBm3ZYAAg0IAAKMiJhFh3ijvXWBUrM9BA",
