@@ -1291,7 +1291,8 @@
               "channelId": "6b26d91fb77058c0402974c3",
               "channelName": "cybershield-ti",
               "providerStatus": "draft",
-              "submittedAt": "2026-12-29T05:00:31.534Z"
+              "submittedAt": "2026-12-29T05:00:31.534Z",
+              "checkedAt": "2026-12-29T05:03:57.274Z"
             },
             "facebook": {
               "status": "ERROR",
@@ -1316,7 +1317,7 @@
               "postId": null
             },
             "youtube": {
-              "status": "BORRADOR",
+              "status": "PROGRAMADO",
               "plannedAt": "2026-12-29T17:30:00.000Z",
               "plannedDate": "2026-12-29",
               "plannedTime": "11:30",
@@ -1325,11 +1326,12 @@
               "postId": "6b333e7805fe49be82b0f0a4",
               "accountId": "6b26e2f05dae411b58385e44",
               "channelName": "cybershieldti",
-              "providerStatus": "draft",
-              "submittedAt": "2026-12-29T05:00:40.915Z"
+              "providerStatus": "pending",
+              "submittedAt": "2026-12-29T05:00:40.915Z",
+              "checkedAt": "2026-12-29T05:03:57.690Z"
             },
             "tiktok": {
-              "status": "BORRADOR",
+              "status": "PROGRAMADO",
               "plannedAt": "2026-12-29T17:30:00.000Z",
               "plannedDate": "2026-12-29",
               "plannedTime": "11:30",
@@ -1338,8 +1340,9 @@
               "postId": "6b333e7ade2ab5f574846888",
               "accountId": "6b26e3d65136f6798fc3bfdb",
               "channelName": "cybershield.ti",
-              "providerStatus": "draft",
-              "submittedAt": "2026-12-29T05:00:43.010Z"
+              "providerStatus": "pending",
+              "submittedAt": "2026-12-29T05:00:43.010Z",
+              "checkedAt": "2026-12-29T05:03:58.061Z"
             }
           },
           "fileId": "BAACAgEAAxkDAANjazM9tl3kV41MZYr7fUlSM3tDizoAAjkIAAKMiJhF2NYKP3f_ygU9BA",
