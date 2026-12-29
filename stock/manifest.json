@@ -1,7 +1,103 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T04:37:14.050Z",
-  "lastSeedDate": null,
+  "updatedAt": "2026-12-29T04:45:04.394Z",
+  "lastSeedDate": "2026-12-28",
   "lastRenewMonth": "2026-12",
-  "clips": []
+  "clips": [
+    {
+      "id": "pixabay-36656",
+      "source": "pixabay",
+      "sourceId": "36656",
+      "title": "wheel, alloy wheel, rim, car wheel, automotive, auto part, warehouse, storage, shelving, metal rack, inventory, spare pa",
+      "pageUrl": "https://pixabay.com/videos/id-36656/",
+      "downloadUrl": "https://cdn.pixabay.com/video/2020/04/20/36656-411363929_large.mp4",
+      "author": "CagnoDiMediaProduction",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "keywords": [
+        "servidores con luces"
+      ],
+      "durationSeconds": 10.07,
+      "width": 1080,
+      "height": 1920,
+      "bytes": 1551971,
+      "addedAt": "2026-12-29T04:44:18.183Z"
+    },
+    {
+      "id": "pixabay-13370",
+      "source": "pixabay",
+      "sourceId": "13370",
+      "title": "circuit board, printed circuit board, motherboard, microchip, image sensor, camera sensor, semiconductor, electronics, c",
+      "pageUrl": "https://pixabay.com/videos/id-13370/",
+      "downloadUrl": "https://cdn.pixabay.com/video/2017/12/14/13370-247710847_large.mp4",
+      "author": "Art-Production",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "keywords": [
+        "tarjeta de circuitos"
+      ],
+      "durationSeconds": 11.53,
+      "width": 1080,
+      "height": 1919,
+      "bytes": 1318206,
+      "addedAt": "2026-12-29T04:44:27.667Z"
+    },
+    {
+      "id": "pixabay-22564",
+      "source": "pixabay",
+      "sourceId": "22564",
+      "title": "computer fan, cooling fan, circuit board, graphics card, computer hardware, electronics, electronic component, PCB, micr",
+      "pageUrl": "https://pixabay.com/videos/id-22564/",
+      "downloadUrl": "https://cdn.pixabay.com/video/2019/04/03/22564-328615746_large.mp4",
+      "author": "Moos-Media",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "keywords": [
+        "tarjeta de circuitos"
+      ],
+      "durationSeconds": 11.07,
+      "width": 1080,
+      "height": 1920,
+      "bytes": 796944,
+      "addedAt": "2026-12-29T04:44:47.057Z"
+    },
+    {
+      "id": "pixabay-15793",
+      "source": "pixabay",
+      "sourceId": "15793",
+      "title": "graphics card, GPU, gaming computer, computer hardware, motherboard, cooling fan, computer case, circuit board, LED ligh",
+      "pageUrl": "https://pixabay.com/videos/id-15793/",
+      "downloadUrl": "https://cdn.pixabay.com/video/2018/04/25/15793-266811392_large.mp4",
+      "author": "macdanet",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "keywords": [
+        "tarjeta de circuitos"
+      ],
+      "durationSeconds": 10.03,
+      "width": 1080,
+      "height": 1920,
+      "bytes": 562164,
+      "addedAt": "2026-12-29T04:44:54.913Z"
+    },
+    {
+      "id": "coverr-zG5oPBH7bf",
+      "source": "coverr",
+      "sourceId": "zG5oPBH7bf",
+      "title": "Detailed Close-Up of Power Cable Being Plugged into Router",
+      "pageUrl": "https://coverr.co/videos/zG5oPBH7bf",
+      "downloadUrl": "https://cdn.coverr.co/videos/coverr-close-up-view-of-router-ports/1080p.mp4?download=true",
+      "author": "",
+      "license": "Coverr License",
+      "licenseUrl": "https://coverr.co/license",
+      "keywords": [
+        "cables de red"
+      ],
+      "durationSeconds": 10.8,
+      "width": 1080,
+      "height": 1920,
+      "bytes": 852963,
+      "addedAt": "2026-12-29T04:45:01.342Z"
+    }
+  ]
 }
