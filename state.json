@@ -1292,7 +1292,7 @@
               "channelName": "cybershield-ti",
               "providerStatus": "draft",
               "submittedAt": "2026-12-29T05:00:31.534Z",
-              "checkedAt": "2026-12-29T05:03:57.274Z"
+              "checkedAt": "2026-12-29T05:05:45.073Z"
             },
             "facebook": {
               "status": "BORRADOR",
@@ -1305,7 +1305,8 @@
               "channelId": "6b26e23bb77058c04029ca18",
               "channelName": "Consultoría TI",
               "providerStatus": "draft",
-              "submittedAt": "2026-12-29T05:04:04.641Z"
+              "submittedAt": "2026-12-29T05:04:04.641Z",
+              "checkedAt": "2026-12-29T05:05:45.211Z"
             },
             "instagram": {
               "status": "BORRADOR",
@@ -1318,7 +1319,8 @@
               "channelId": "6b26d6afb77058c040294efe",
               "channelName": "cybershieldti",
               "providerStatus": "draft",
-              "submittedAt": "2026-12-29T05:04:06.044Z"
+              "submittedAt": "2026-12-29T05:04:06.044Z",
+              "checkedAt": "2026-12-29T05:05:45.357Z"
             },
             "youtube": {
               "status": "PROGRAMADO",
@@ -1332,7 +1334,7 @@
               "channelName": "cybershieldti",
               "providerStatus": "pending",
               "submittedAt": "2026-12-29T05:00:40.915Z",
-              "checkedAt": "2026-12-29T05:03:57.690Z"
+              "checkedAt": "2026-12-29T05:05:45.802Z"
             },
             "tiktok": {
               "status": "PROGRAMADO",
@@ -1346,7 +1348,7 @@
               "channelName": "cybershield.ti",
               "providerStatus": "pending",
               "submittedAt": "2026-12-29T05:00:43.010Z",
-              "checkedAt": "2026-12-29T05:03:58.061Z"
+              "checkedAt": "2026-12-29T05:05:46.131Z"
             }
           },
           "fileId": "BAACAgEAAxkDAANjazM9tl3kV41MZYr7fUlSM3tDizoAAjkIAAKMiJhF2NYKP3f_ygU9BA",
@@ -1443,5 +1445,12 @@
   "pendingSummary": {
     "date": "2026-12-29",
     "at": "2026-12-29T05:00:46.045Z"
+  },
+  "pendingReminders": {
+    "date": "2026-12-29",
+    "counts": {}
+  },
+  "pendingMessages": {
+    "2026-12-28#1": 104
   }
 }
