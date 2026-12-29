@@ -14,6 +14,7 @@ import { PUBLISH_MODE, publishNetworks } from './publish.mjs';
 import { planApproval, publishDelayMinutes, publishTimeLabel } from './schedule.mjs';
 import { refreshNetworkStatuses } from './status.mjs';
 import { NETWORKS, NETWORK_STATUS, VIDEO_STATUS, readState, saveState } from './state.mjs';
+import { remoteEnabled, resetRemoteState } from './state-branch.mjs';
 import {
   answerCallback,
   clearKeyboard,
@@ -686,4 +687,113 @@ export async function runAprobar({ dryRun = false, fechaSimulada = null, accion 
     }
   }
   ctx.save();
+}
+
+const sleepMs = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/** Relee la rama estado para ver cambios hechos por otros flujos (generar, mantenimiento). */
+function freshState(ctx) {
+  if (remoteEnabled()) resetRemoteState();
+  ctx.state = readState(ctx.stateFile);
+  return ctx.state;
+}
+
+/** A las 08:00 de un dia de publicacion, si aun no hay video de hoy, dispara generar.yml. */
+async function maybeAutoGenerate(ctx) {
+  const { cfg, now } = ctx;
+  if (now.simulated || ctx.dryRun) return;
+  if (now.minutes < minutesOfTime(cfg.session.start)) return;
+  const spec = resolveDay(cfg, now, ctx.state);
+  if (!spec) return;
+  if (ctx.state.days?.[now.dateStr]?.videos?.[String(INDEX)]) return;
+  if (ctx.state.autoGenDate === now.dateStr) return;
+  ctx.state.autoGenDate = now.dateStr;
+  ctx.save();
+  try {
+    const { dispatchWorkflow } = await import('./despacho.mjs');
+    await dispatchWorkflow('generar.yml');
+    log.info(`08:00: se dispara generar.yml para ${now.dateStr}.`);
+  } catch (err) {
+    log.warn(`no se pudo disparar generar.yml: ${err.message}`);
+    ctx.state.autoGenDate = null;
+    ctx.save();
+  }
+}
+
+/**
+ * Bot autonomo: long polling a Telegram (publica en cuanto tocas un boton), recordatorios de
+ * pendientes y disparo de generar.yml a las 08:00. Antes de terminar se relanza solo.
+ */
+export async function runBot({ dryRun = false, fechaSimulada = null, minutes = null, accion = null } = {}) {
+  const cfg = loadConfig();
+  const stateFile = stateFileFor(fechaSimulada);
+  if (!ownerChatId()) throw new Error('Falta TELEGRAM_CHAT_ID en los secretos.');
+  const total = Number(minutes ?? cfg.bot?.minutes ?? 330);
+  const deadline = Date.now() + total * 60000;
+  const pollSeconds = Number(cfg.bot?.poll_seconds ?? 25);
+  const refreshEvery = Number(cfg.bot?.refresh_minutes ?? 5) * 60000;
+  const reminderEvery = Number(cfg.pendientes?.every_min ?? 15) * 60000;
+  const ctx = makeCtx({ cfg, stateFile, fechaSimulada, dryRun });
+  let lastRefresh = 0;
+  let lastReminder = 0;
+  let chained = false;
+  log.info(`bot iniciado (${total} min, sondeo ${pollSeconds} s, modo ${dryRun ? 'dry-run' : 'real'})`);
+  while (Date.now() < deadline) {
+    ctx.now = clockFor(cfg, fechaSimulada);
+    freshState(ctx);
+    if (Date.now() - lastRefresh >= refreshEvery) {
+      await refreshStatuses(ctx);
+      lastRefresh = Date.now();
+    }
+    if (Date.now() - lastReminder >= reminderEvery) {
+      try {
+        await maybeAutoGenerate(ctx);
+        await sendDailyPendingSummary(ctx);
+        await remindPending(ctx);
+      } catch (err) {
+        log.warn(`recordatorios: ${err.message}`);
+      }
+      ctx.save();
+      lastReminder = Date.now();
+    }
+    if (accion) {
+      const chat = Number(ctx.chatId);
+      log.info(`accion simulada: ${accion}`);
+      await handleUpdate(ctx, {
+        callback_query: { id: 'sim', data: accion, from: { id: chat }, message: { chat: { id: chat }, message_id: null } },
+      });
+      accion = null;
+    }
+    let updates = [];
+    try {
+      updates = await getUpdates({ offset: ctx.state.telegramOffset ?? undefined, timeoutSeconds: pollSeconds });
+    } catch (err) {
+      log.warn(`getUpdates: ${err.message}`);
+      await sleepMs(4000);
+    }
+    if (updates?.length) {
+      freshState(ctx);
+      await processUpdates(ctx, updates);
+      ctx.save();
+    }
+    if (!chained && Date.now() > deadline - 5 * 60000) {
+      chained = true;
+      try {
+        const { dispatchWorkflow } = await import('./despacho.mjs');
+        await dispatchWorkflow('aprobar.yml');
+      } catch (err) {
+        log.error(`no se pudo encadenar el siguiente turno del bot: ${err.message}`);
+      }
+    }
+  }
+  if (!chained) {
+    try {
+      const { dispatchWorkflow } = await import('./despacho.mjs');
+      await dispatchWorkflow('aprobar.yml');
+      chained = true;
+    } catch (err) {
+      log.error(`no se pudo encadenar el siguiente turno del bot: ${err.message}`);
+    }
+  }
+  log.info('bot: turno terminado.');
 }

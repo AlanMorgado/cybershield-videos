@@ -1,18 +1,19 @@
-name: Aprobar y publicar
+name: Bot de Telegram (aprobar y publicar)
 
-# Sondeo de Telegram cada 15 minutos de 08:00 a 21:00 hora de Mexico (UTC-6), todos los dias.
-#   14:00-23:45 UTC = 08:00-17:45 CDMX
-#   00:00-02:45 UTC = 18:00-20:45 CDMX
-#   03:00 UTC       = 21:00 CDMX
-# Procesa botones (Publicar publica en las 5 redes a los pocos minutos), comandos (/pendientes, /estado)
-# y recordatorios de pendientes. Si no hay nada, termina en segundos.
+# Bot autonomo: long polling a Telegram durante ~5.5 h y se relanza solo (auto-encadenado).
+# Publica en las 5 redes a los pocos minutos de tocar Publicar, manda recordatorios de pendientes
+# y dispara generar.yml a las 08:00 (hora de Mexico) en los dias de publicacion.
+# El cron es solo un respaldo por si el encadenado se corta.
 on:
   schedule:
-    - cron: '*/15 14-23 * * *'
-    - cron: '*/15 0-2 * * *'
-    - cron: '0 3 * * *'
+    - cron: '0 14 * * *'   # 08:00 CDMX
+    - cron: '0 2 * * *'    # 20:00 CDMX
   workflow_dispatch:
     inputs:
+      minutes:
+        description: 'Duracion del turno en minutos (vacio = 330)'
+        required: false
+        default: ''
       fecha_simulada:
         description: 'Opcional "AAAA-MM-DD HH:MM" (hora de Mexico)'
         required: false
@@ -31,13 +32,13 @@ permissions:
   actions: write
 
 concurrency:
-  group: cybershield-estado
+  group: cybershield-bot
   cancel-in-progress: false
 
 jobs:
-  aprobar:
+  bot:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
 
@@ -60,7 +61,7 @@ jobs:
         run: |
           if [ "${{ steps.node-modules.outputs.cache-hit }}" != "true" ]; then npm ci --no-audit --no-fund; fi
 
-      - name: Leer botones y publicar
+      - name: Bot: botones, comandos, recordatorios y generacion diaria
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
@@ -74,4 +75,5 @@ jobs:
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS+=(--dry-run); fi
           if [ -n "${{ inputs.fecha_simulada }}" ]; then ARGS+=(--fecha-simulada "${{ inputs.fecha_simulada }}"); fi
           if [ -n "${{ inputs.accion }}" ]; then ARGS+=(--accion "${{ inputs.accion }}"); fi
-          node src/cli.mjs aprobar "${ARGS[@]}"
+          if [ -n "${{ inputs.minutes }}" ]; then ARGS+=(--minutes "${{ inputs.minutes }}"); fi
+          node src/cli.mjs bot "${ARGS[@]}"

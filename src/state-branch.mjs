@@ -65,6 +65,13 @@ export function loadRemoteState() {
   return cached;
 }
 
+/** Fuerza releer la rama estado (lo usa el bot en su bucle para ver cambios de otros flujos). */
+export function resetRemoteState() {
+  ready = false;
+  cached = null;
+  cachedLoaded = false;
+}
+
 export function saveRemoteState(state) {
   ensureWorktree();
   const file = path.join(WORKTREE, STATE_FILE);

@@ -78,6 +78,12 @@ session:
   start: "08:00"
   lead_days: 0
 
+# Bot de Telegram autonomo (aprobar.yml): long polling y se relanza solo antes de terminar.
+bot:
+  minutes: 330            # duracion de cada turno (el maximo por job en GitHub es 6 h)
+  poll_seconds: 25        # long polling a Telegram
+  refresh_minutes: 5      # cada cuanto confirma por API el estado real de las redes
+
 # Pendientes: el sondeo de Telegram (aprobar.yml) procesa botones/comandos y recuerda lo no resuelto.
 pendientes:
   every_min: 15

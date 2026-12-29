@@ -37,6 +37,7 @@ function parseArgs(argv) {
     comando: null,
     accion: null,
     max: null,
+    minutes: null,
     musica: null,
     bufferIds: [],
     zernioIds: [],
@@ -54,6 +55,7 @@ function parseArgs(argv) {
     else if (arg === '--comando') opts.comando = valueOf(rest, ++i, arg);
     else if (arg === '--accion') opts.accion = valueOf(rest, ++i, arg);
     else if (arg === '--musica') opts.musica = valueOf(rest, ++i, arg);
+    else if (arg === '--minutes') opts.minutes = Number(valueOf(rest, ++i, arg));
     else if (arg === '--buffer') opts.bufferIds = valueOf(rest, ++i, arg).split(',').map((v) => v.trim()).filter(Boolean);
     else if (arg === '--zernio') opts.zernioIds = valueOf(rest, ++i, arg).split(',').map((v) => v.trim()).filter(Boolean);
     else if (arg === '--dia') opts.dia = valueOf(rest, ++i, arg);
@@ -79,6 +81,11 @@ async function main() {
   if (command === 'aprobar') {
     const { runAprobar } = await import('./flujo.mjs');
     await runAprobar(opts);
+    return;
+  }
+  if (command === 'bot') {
+    const { runBot } = await import('./flujo.mjs');
+    await runBot(opts);
     return;
   }
   if (command === 'generate') {
