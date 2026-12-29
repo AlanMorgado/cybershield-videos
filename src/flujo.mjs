@@ -750,12 +750,20 @@ export async function procesarTelegram(ctx, { refresh = true } = {}) {
   return updates.length;
 }
 
-export async function runAprobar({ dryRun = false, fechaSimulada = null } = {}) {
+export async function runAprobar({ dryRun = false, fechaSimulada = null, accion = null } = {}) {
   const cfg = loadConfig();
   const stateFile = stateFileFor(fechaSimulada);
   const ctx = makeCtx({ cfg, stateFile, fechaSimulada, dryRun });
   if (!ctx.chatId) throw new Error('Falta TELEGRAM_CHAT_ID en los secretos.');
   await procesarTelegram(ctx);
+  // Gancho de prueba (solo ejecucion manual): simula el toque de un boton, p. ej. "ok|2026-12-29".
+  if (accion) {
+    const chat = Number(ctx.chatId);
+    log.info(`accion simulada: ${accion}`);
+    await handleUpdate(ctx, {
+      callback_query: { id: 'sim', data: accion, from: { id: chat }, message: { chat: { id: chat }, message_id: null } },
+    });
+  }
   await checkDeadline(ctx);
   if (!dryRun) {
     try {

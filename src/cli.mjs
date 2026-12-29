@@ -35,6 +35,7 @@ function parseArgs(argv) {
     forzar: false,
     simular: 0,
     comando: null,
+    accion: null,
     max: null,
   };
   let sub = null;
@@ -46,6 +47,7 @@ function parseArgs(argv) {
     else if (arg === '--forzar') opts.forzar = true;
     else if (arg === '--simular') opts.simular = Number(valueOf(rest, ++i, arg));
     else if (arg === '--comando') opts.comando = valueOf(rest, ++i, arg);
+    else if (arg === '--accion') opts.accion = valueOf(rest, ++i, arg);
     else if (arg === '--max') opts.max = Number(valueOf(rest, ++i, arg));
     else if (arg === '--fuente') opts.fuente = valueOf(rest, ++i, arg);
     else if (arg === '--licencia') opts.licencia = valueOf(rest, ++i, arg);
