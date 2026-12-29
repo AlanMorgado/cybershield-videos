@@ -1316,11 +1316,17 @@
               "postId": null
             },
             "youtube": {
-              "status": "NO_SUBIDO",
+              "status": "BORRADOR",
               "plannedAt": "2026-12-29T17:30:00.000Z",
               "plannedDate": "2026-12-29",
               "plannedTime": "11:30",
-              "moved": false
+              "moved": false,
+              "provider": "zernio",
+              "postId": "6b333e7805fe49be82b0f0a4",
+              "accountId": "6b26e2f05dae411b58385e44",
+              "channelName": "cybershieldti",
+              "providerStatus": "draft",
+              "submittedAt": "2026-12-29T05:00:40.915Z"
             },
             "tiktok": {
               "status": "NO_SUBIDO",
