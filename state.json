@@ -490,37 +490,37 @@
           "networks": {
             "linkedin": {
               "status": "NO_SUBIDO",
-              "plannedAt": "2026-12-29T19:55:00.000Z",
+              "plannedAt": "2026-12-29T20:00:00.000Z",
               "plannedDate": "2026-12-29",
-              "plannedTime": "13:55",
+              "plannedTime": "14:00",
               "moved": false
             },
             "facebook": {
               "status": "NO_SUBIDO",
-              "plannedAt": "2026-12-29T19:55:00.000Z",
+              "plannedAt": "2026-12-29T20:00:00.000Z",
               "plannedDate": "2026-12-29",
-              "plannedTime": "13:55",
+              "plannedTime": "14:00",
               "moved": false
             },
             "instagram": {
               "status": "NO_SUBIDO",
-              "plannedAt": "2026-12-29T19:55:00.000Z",
+              "plannedAt": "2026-12-29T20:00:00.000Z",
               "plannedDate": "2026-12-29",
-              "plannedTime": "13:55",
+              "plannedTime": "14:00",
               "moved": false
             },
             "youtube": {
               "status": "NO_SUBIDO",
-              "plannedAt": "2026-12-29T19:55:00.000Z",
+              "plannedAt": "2026-12-29T20:00:00.000Z",
               "plannedDate": "2026-12-29",
-              "plannedTime": "13:55",
+              "plannedTime": "14:00",
               "moved": false
             },
             "tiktok": {
               "status": "NO_SUBIDO",
-              "plannedAt": "2026-12-29T19:55:00.000Z",
+              "plannedAt": "2026-12-29T20:00:00.000Z",
               "plannedDate": "2026-12-29",
-              "plannedTime": "13:55",
+              "plannedTime": "14:00",
               "moved": false
             }
           },
@@ -537,7 +537,8 @@
             "action": "pendiente",
             "at": "2026-12-29T19:41:25.077Z",
             "targetDate": "2026-12-29"
-          }
+          },
+          "lastAutoRetryAt": "2026-12-29T19:48:53.620Z"
         }
       },
       "plan": {
