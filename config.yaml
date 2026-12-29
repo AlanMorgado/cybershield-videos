@@ -169,7 +169,7 @@ voice:
   profiles:
     G: { label: "Piper claude high (mujer, local)", engine: piper, model: es_MX-claude-high.onnx, lexicon: true, pauses: true, postprocess: true }
     H: { label: "Piper ald medium (hombre, local)", engine: piper, model: es_MX-ald-medium.onnx, lexicon: true, pauses: true, postprocess: true }
-    J: { label: "Gemini TTS (Kore)", engine: gemini, model: gemini-3.8-flash-lite-tts, voiceName: Kore, rate: "+30%", lexicon: true, pauses: false, postprocess: true }  # gratis: una sola peticion por video; +30% para durar 25-35 s
+    J: { label: "Gemini TTS (Kore)", engine: gemini, model: gemini-3.8-flash-lite-tts, voiceName: Kore, rate: "+5%", lexicon: true, pauses: false, postprocess: true }  # gratis: texto literal (solo guion), una peticion por video, ritmo +5%
     C: { label: "Dalia con lexico, pausas y posproceso", es: es-MX-DaliaNeural, lexicon: true, pauses: true, postprocess: true }
     D: { label: "Jorge con lexico, pausas y posproceso", es: es-MX-JorgeNeural, lexicon: true, pauses: true, postprocess: true }
 
