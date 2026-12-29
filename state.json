@@ -1392,6 +1392,27 @@
         "instagram:cybershieldti"
       ],
       "fetchedAt": "2026-12-29T05:00:26.589Z"
+    },
+    "zernio": {
+      "accounts": {
+        "youtube": {
+          "accountId": "6b26e2f05dae411b58385e44",
+          "platform": "youtube",
+          "username": "cybershieldti",
+          "displayName": "CyberShield TI"
+        },
+        "tiktok": {
+          "accountId": "6b26e3d65136f6798fc3bfdb",
+          "platform": "tiktok",
+          "username": "cybershield.ti",
+          "displayName": "CyberShield TI"
+        }
+      },
+      "available": [
+        "youtube:cybershieldti",
+        "tiktok:cybershield.ti"
+      ],
+      "fetchedAt": "2026-12-29T05:00:36.643Z"
     }
   }
 }
