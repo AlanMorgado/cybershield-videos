@@ -2,7 +2,7 @@ import { createLogger } from './logger.mjs';
 import { sendTelegram } from './notify.mjs';
 
 const log = createLogger('minutos');
-const WORKFLOWS = ['generar.yml', 'aprobar.yml', 'vigilante.yml', 'stock-semilla.yml'];
+const WORKFLOWS = ['generar.yml', 'aprobar.yml', 'stock-semilla.yml'];
 const FREE_MINUTES = 2000;
 
 /**
@@ -62,9 +62,8 @@ export async function computeConsumo({ repo = process.env.GITHUB_REPOSITORY, tok
     lines.push(
       '',
       'La proyeccion pasa de 1,500 min. Para bajarla:',
-      '1) Hacer publico el repositorio: minutos ilimitados sin costo (no hay secretos en el repo).',
-      '2) Subir aprobar.yml a cada 20 minutos (mitad de ejecuciones).',
-      '3) Quitar el cron de las 08:00 del vigilante (el resumen de pendientes ya lo manda aprobar.yml a las 08:10).',
+      '1) El repositorio es publico: los minutos de Actions son ilimitados sin costo (no hay secretos en el repo).',
+      '2) Bajar bot.minutes en config.yaml (turnos mas cortos = menos espera entre reinicios, mismos minutos).',
     );
   }
   return { ok: true, weekly, monthly, minutes, counts, avgSeconds, apiFailed, text: lines.join('\n') };
