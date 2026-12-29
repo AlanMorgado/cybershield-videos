@@ -221,7 +221,7 @@ export async function listPosts(organizationId, statuses = ['draft', 'needs_appr
 export async function deletePost(postId) {
   idOf(postId, 'postId');
   const data = await graphql(
-    `mutation BorrarPost { deletePost(input: { id: ${gqlString(postId)} }) { __typename ... on DeletePostSuccess { id } ... on InvalidInputError { message } ... on NotFoundError { message } ... on UnauthorizedError { message } ... on UnexpectedError { message } } }`,
+    `mutation BorrarPost { deletePost(input: { id: ${gqlString(postId)} }) { __typename ... on DeletePostSuccess { id } ... on VoidMutationError { message } } }`,
   );
   const result = data?.deletePost;
   if (result?.__typename === 'DeletePostSuccess') return { id: result.id ?? postId };
