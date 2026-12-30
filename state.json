@@ -1365,7 +1365,8 @@
               "channelId": "6b26d91fb77058c0402974c3",
               "channelName": "cybershield-ti",
               "providerStatus": "scheduled",
-              "submittedAt": "2026-12-30T15:03:39.389Z"
+              "submittedAt": "2026-12-30T15:03:39.389Z",
+              "checkedAt": "2026-12-30T15:04:21.879Z"
             },
             "facebook": {
               "status": "PROGRAMADO",
@@ -1378,7 +1379,8 @@
               "channelId": "6b26e23bb77058c04029ca18",
               "channelName": "Consultoría TI",
               "providerStatus": "scheduled",
-              "submittedAt": "2026-12-30T15:03:41.188Z"
+              "submittedAt": "2026-12-30T15:03:41.188Z",
+              "checkedAt": "2026-12-30T15:04:21.937Z"
             },
             "instagram": {
               "status": "PROGRAMADO",
@@ -1391,7 +1393,8 @@
               "channelId": "6b26d6afb77058c040294efe",
               "channelName": "cybershieldti",
               "providerStatus": "scheduled",
-              "submittedAt": "2026-12-30T15:03:43.162Z"
+              "submittedAt": "2026-12-30T15:03:43.162Z",
+              "checkedAt": "2026-12-30T15:04:22.004Z"
             },
             "youtube": {
               "status": "PROGRAMADO",
@@ -1403,8 +1406,9 @@
               "postId": "6b351d54180cba327ce72f95",
               "accountId": "6b26e2f05dae411b58385e44",
               "channelName": "cybershieldti",
-              "providerStatus": "scheduled",
-              "submittedAt": "2026-12-30T15:03:49.876Z"
+              "providerStatus": "pending",
+              "submittedAt": "2026-12-30T15:03:49.876Z",
+              "checkedAt": "2026-12-30T15:04:22.260Z"
             },
             "tiktok": {
               "status": "PROGRAMADO",
@@ -1416,8 +1420,9 @@
               "postId": "6b351d572911e34632af3d95",
               "accountId": "6b26e3d65136f6798fc3bfdb",
               "channelName": "cybershield.ti",
-              "providerStatus": "scheduled",
-              "submittedAt": "2026-12-30T15:03:53.221Z"
+              "providerStatus": "pending",
+              "submittedAt": "2026-12-30T15:03:53.221Z",
+              "checkedAt": "2026-12-30T15:04:22.554Z"
             }
           },
           "fileId": "BAACAgEAAxkDAANxazP87M8YKrRMkZ97qXJyMLeQbmQAAskJAALk4KFFP_jC1sRs0uc9BA",
