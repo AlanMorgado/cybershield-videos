@@ -1425,6 +1425,12 @@
             "status": "ready",
             "source": "out/2026-12-29/video_1.mp4",
             "uploadedAt": "2026-12-30T15:03:37.718Z"
+          },
+          "zernioMedia": {
+            "id": "dGVtcC8xNzk4NjQzMDI1NzU3X2MxOWFmMjhhMDZkYzVkNjVfdmlkZW9fMS5tcDQ",
+            "url": "https://media.zernio.com/temp/1798643025757_c19af28a06dc5d65_video_1.mp4",
+            "source": "out/2026-12-29/video_1.mp4",
+            "uploadedAt": "2026-12-30T15:03:47.132Z"
           }
         }
       },
