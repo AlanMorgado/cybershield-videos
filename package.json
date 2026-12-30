@@ -9,7 +9,7 @@
   },
   "scripts": {
     "generate": "node src/cli.mjs generate",
-    "test": "node --test \"tests/*.test.mjs\"",
+    "test": "node --test tests/tono.test.mjs tests/reglas.test.mjs tests/estado-muestras.test.mjs",
     "muestras": "node src/cli.mjs muestras"
   },
   "dependencies": {
