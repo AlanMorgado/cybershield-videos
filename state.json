@@ -603,7 +603,7 @@
       "videos": {
         "1": {
           "index": 1,
-          "status": "APROBADO",
+          "status": "PUBLICADO",
           "seriesId": "tip",
           "series": "Tip práctico",
           "pillar": "Soluciones en la Nube",
@@ -1415,7 +1415,7 @@
               "postUrl": "https://www.youtube.com/watch?v=9WJ2GJViILI"
             },
             "tiktok": {
-              "status": "PROGRAMADO",
+              "status": "PUBLICADO",
               "plannedAt": "2026-12-30T15:15:00.000Z",
               "plannedDate": "2026-12-30",
               "plannedTime": "09:15",
@@ -1424,9 +1424,10 @@
               "postId": "6b351d572911e34632af3d95",
               "accountId": "6b26e3d65136f6798fc3bfdb",
               "channelName": "cybershield.ti",
-              "providerStatus": "uploading",
+              "providerStatus": "published",
               "submittedAt": "2026-12-30T15:03:53.221Z",
-              "checkedAt": "2026-12-30T15:24:55.538Z"
+              "checkedAt": "2026-12-30T15:35:12.633Z",
+              "postUrl": "https://www.tiktok.com/@cybershield.ti/video/7725116069874093313"
             }
           },
           "fileId": "BAACAgEAAxkDAANxazP87M8YKrRMkZ97qXJyMLeQbmQAAskJAALk4KFFP_jC1sRs0uc9BA",
