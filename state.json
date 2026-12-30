@@ -603,7 +603,7 @@
       "videos": {
         "1": {
           "index": 1,
-          "status": "PENDIENTE_APROBACION",
+          "status": "APROBADO",
           "seriesId": "tip",
           "series": "Tip práctico",
           "pillar": "Soluciones en la Nube",
@@ -1355,19 +1355,39 @@
           "music": "fran-ruiz-ways-501150.mp3",
           "networks": {
             "linkedin": {
-              "status": "NO_SUBIDO"
+              "status": "NO_SUBIDO",
+              "plannedAt": "2026-12-30T15:15:00.000Z",
+              "plannedDate": "2026-12-30",
+              "plannedTime": "09:15",
+              "moved": false
             },
             "facebook": {
-              "status": "NO_SUBIDO"
+              "status": "NO_SUBIDO",
+              "plannedAt": "2026-12-30T15:15:00.000Z",
+              "plannedDate": "2026-12-30",
+              "plannedTime": "09:15",
+              "moved": false
             },
             "instagram": {
-              "status": "NO_SUBIDO"
+              "status": "NO_SUBIDO",
+              "plannedAt": "2026-12-30T15:15:00.000Z",
+              "plannedDate": "2026-12-30",
+              "plannedTime": "09:15",
+              "moved": false
             },
             "youtube": {
-              "status": "NO_SUBIDO"
+              "status": "NO_SUBIDO",
+              "plannedAt": "2026-12-30T15:15:00.000Z",
+              "plannedDate": "2026-12-30",
+              "plannedTime": "09:15",
+              "moved": false
             },
             "tiktok": {
-              "status": "NO_SUBIDO"
+              "status": "NO_SUBIDO",
+              "plannedAt": "2026-12-30T15:15:00.000Z",
+              "plannedDate": "2026-12-30",
+              "plannedTime": "09:15",
+              "moved": false
             }
           },
           "fileId": "BAACAgEAAxkDAANxazP87M8YKrRMkZ97qXJyMLeQbmQAAskJAALk4KFFP_jC1sRs0uc9BA",
@@ -1376,6 +1396,11 @@
             "chatId": "9182694273",
             "sentAt": "2026-12-29T18:33:16.924Z",
             "reminderMessageIds": []
+          },
+          "decision": {
+            "action": "pendiente",
+            "at": "2026-12-30T15:03:31.180Z",
+            "targetDate": "2026-12-30"
           }
         }
       },
