@@ -13,6 +13,7 @@ import { analizarGuion, CIERRE_PERMITIDO, vozCompleta } from './tono.mjs';
 import { cargarHistorial, entradaDeGuion, evaluarContraHistorial, guardarHistorial, registrarEnHistorial } from './historial.mjs';
 import { ejecutarPaso, guardarEstado, leerEstado, marcarPaso, registrarIncidente, rutaEstado } from './estado-run.mjs';
 import { MUESTRAS } from './muestras-guiones.mjs';
+import { leerTendencias, seleccionarTema } from './temas.mjs';
 import { sendTelegram } from './notify.mjs';
 import { dateInTz } from './dates.mjs';
 
@@ -96,6 +97,27 @@ export async function runMuestras({ fechaParam = null, enviarTelegram = true, re
   log.info(`muestras ${fecha} · publish_mode=${cfg.publish_mode} · mostrar_precio=${Boolean(cfg.mostrar_precio)}`);
   if (cfg.publish_mode !== 'draft') log.warn(`publish_mode es "${cfg.publish_mode}": estas muestras son de prueba y no se publican.`);
 
+  // Tema del dia: cruce de tendencias (5 feeds RSS gratuitos) con el banco; si todos caen, banco.
+  let temaDelDia = estado.temaDelDia ?? null;
+  if (!temaDelDia) {
+    try {
+      const { tendencias, caidos } = await leerTendencias();
+      temaDelDia = seleccionarTema({ tendencias, historial, fecha });
+      estado.temaDelDia = temaDelDia;
+      estado.tendencias = { total: tendencias.length, caidos, ventanaDias: 14 };
+      if (caidos.length) registrarIncidente(estado, { paso: 'tendencias', tipo: 'feed', mensaje: JSON.stringify(caidos) });
+      log.info(
+        `tema del dia: ${temaDelDia?.escenario} (${temaDelDia?.servicio}) · origen ${temaDelDia?.origen}${
+          temaDelDia?.tendencia ? ` · ${temaDelDia.tendencia.fuente} ${temaDelDia.tendencia.fecha}` : ''
+        } · ${tendencias.length} tendencias de 14 dias`,
+      );
+      guardarEstado(estado);
+    } catch (err) {
+      registrarIncidente(estado, { paso: 'tendencias', tipo: 'externo', mensaje: String(err?.message ?? err) });
+      log.warn(`tendencias no disponibles (${err.message}); se usa el banco de temas.`);
+    }
+  }
+
   const resultados = [];
   for (const guion of MUESTRAS) {
     const paso = `muestra:${guion.id}`;
@@ -138,8 +160,14 @@ export async function runMuestras({ fechaParam = null, enviarTelegram = true, re
   if (enviarTelegram) {
     for (const r of resultados) {
       const guion = MUESTRAS.find((m) => m.id === r.id);
+      const tema = estado.temaDelDia;
       const texto = [
         `MUESTRA ${r.nombre} (draft)`,
+        tema
+          ? `Tema del dia: ${tema.escenario} · servicio ${tema.servicio} · origen ${tema.origen}${
+              tema.tendencia ? ` (${tema.tendencia.fuente} ${tema.tendencia.fecha})` : ''
+            }`
+          : 'Tema del dia: banco de temas (tendencias no disponibles)',
         guion ? storyboardTexto(guion, { similitudMaxima: r.similitudMaxima ?? 0, contra: r.contra }) : '',
         '',
         metricasTexto({ metricas: r.metricas, problemas: r.problemas ?? [], ok: r.ok }, r.enlaces),
@@ -151,6 +179,9 @@ export async function runMuestras({ fechaParam = null, enviarTelegram = true, re
         registrarIncidente(estado, { paso: `telegram:${r.id}`, tipo: 'externo', mensaje: 'Telegram no disponible' });
         break;
       }
+      estado.envios = [...(estado.envios ?? []), { at: new Date().toISOString(), muestra: r.id, canal: 'telegram', caracteres: texto.length }];
+      log.info(`vista previa enviada a Telegram: ${r.id} (${texto.length} caracteres).`);
+      guardarEstado(estado);
     }
   }
 

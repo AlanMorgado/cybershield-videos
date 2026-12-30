@@ -1,5 +1,18 @@
 {
-  "fecha": "2026-12-30",
+  "intentos": {
+    "muestra:muestra_alerta": 1,
+    "muestra:muestra_solucion": 1,
+    "muestra:muestra_comparativa": 1,
+    "muestra:muestra_confianza": 1
+  },
+  "incidentes": [
+    {
+      "at": "2026-12-30T23:28:32.362Z",
+      "paso": "tendencias",
+      "tipo": "feed",
+      "mensaje": "[{\"fuente\":\"WeLiveSecurity\",\"motivo\":\"sin elementos en 14 dias\"}]"
+    }
+  ],
   "pasos": {
     "muestra:muestra_alerta": {
       "ok": true,
@@ -275,17 +288,35 @@
     },
     "muestras": {
       "ok": 4,
-      "at": "2026-12-30T23:22:03.393Z",
+      "at": "2026-12-30T23:28:32.371Z",
       "total": 4
     }
   },
+  "fecha": "2026-12-30",
   "creado": "2026-12-30T23:22:03.311Z",
-  "actualizado": "2026-12-30T23:22:03.393Z",
-  "intentos": {
-    "muestra:muestra_alerta": 1,
-    "muestra:muestra_solucion": 1,
-    "muestra:muestra_comparativa": 1,
-    "muestra:muestra_confianza": 1
+  "actualizado": "2026-12-30T23:28:32.371Z",
+  "temaDelDia": {
+    "tema": "correo falso que si abrio el equipo",
+    "servicio": "Ciberseguridad empresarial",
+    "escenario": "correo falso que si abrio el equipo",
+    "dominio": "seguridad",
+    "origen": "tendencia",
+    "tendencia": {
+      "titulo": "Princess Cruises phishing emails use real customer booking data",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-30",
+      "enlace": "https://www.bleepingcomputer.com/news/security/princess-cruises-phishing-emails-use-real-customer-booking-data/"
+    },
+    "motivo": "cruce con la tendencia de BleepingComputer"
   },
-  "incidentes": []
+  "tendencias": {
+    "total": 85,
+    "caidos": [
+      {
+        "fuente": "WeLiveSecurity",
+        "motivo": "sin elementos en 14 dias"
+      }
+    ],
+    "ventanaDias": 14
+  }
 }
