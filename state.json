@@ -1389,7 +1389,7 @@
       "videos": {
         "1": {
           "index": 1,
-          "status": "GENERADO",
+          "status": "PENDIENTE_APROBACION",
           "seriesId": "red_asistida",
           "series": "Así funciona Red Asistida",
           "pillar": "Infraestructura de TI",
@@ -2164,6 +2164,13 @@
             "tiktok": {
               "status": "NO_SUBIDO"
             }
+          },
+          "fileId": "BAACAgEAAxkDAAOBazUTCapqFdy9tGXrUFkvB72JPDwAAg4JAALk4KlFAr9r2Ywhsio9BA",
+          "approval": {
+            "messageId": 129,
+            "chatId": "9182694273",
+            "sentAt": "2026-12-30T14:19:54.746Z",
+            "reminderMessageIds": []
           }
         }
       },
