@@ -1,5 +1,6 @@
 import { isKnownAcronym, loadLexicon } from './lexicon.mjs';
 import { groundScriptClaims, loadClaims, validateScriptClaims } from './claims.mjs';
+import { enlaceUtm, rutaSegura } from './utm.mjs';
 
 const NETWORKS = ['linkedin', 'facebook', 'instagram', 'youtube', 'tiktok'];
 
@@ -158,20 +159,25 @@ function spokenStyleProblems(spoken, lexicon) {
 }
 
 
-export function utmLink(cfg, network, dateStr, index) {
-  const base = /^https?:\/\//i.test(cfg.brand.site) ? cfg.brand.site : `https://${cfg.brand.site}`;
-  const url = new URL(base);
-  url.searchParams.set('utm_source', network);
-  url.searchParams.set('utm_medium', 'video');
-  url.searchParams.set('utm_campaign', `cybershield-videos-${dateStr}`);
-  url.searchParams.set('utm_content', `video_${index}`);
-  return url.toString();
+/**
+ * Enlace con UTM de la seccion 12: utm_source por red, utm_medium=social,
+ * utm_campaign con el slug del tema y utm_content con el id del video.
+ * El destino siempre es una ruta del mapa de landings.
+ */
+export function utmLink(cfg, network, dateStr, index, { servicio = 'Diagnóstico gratuito', tema = null } = {}) {
+  return enlaceUtm({
+    red: network,
+    tema: tema ?? `cybershield-videos-${dateStr}`,
+    videoId: `video_${index}`,
+    servicio,
+    ruta: rutaSegura(servicio),
+  });
 }
 
-export function buildPosts(script, cfg, { dateStr, index }) {
+export function buildPosts(script, cfg, { dateStr, index, servicio = 'Diagnóstico gratuito', tema = null } = {}) {
   const { brand } = cfg;
   const tags = script.hashtags.join(' ');
-  const withLink = (network) => `${brand.cta}: ${utmLink(cfg, network, dateStr, index)}`;
+  const withLink = (network) => `${brand.cta}: ${utmLink(cfg, network, dateStr, index, { servicio, tema })}`;
   const posts = {};
   for (const net of NETWORKS) {
     posts[net] = `${script.descriptions[net]}\n\n${withLink(net)}\n\n${tags}`;

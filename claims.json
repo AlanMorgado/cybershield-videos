@@ -1,78 +1,621 @@
 {
-  "source": "https://cybershieldti.net",
-  "analyzedAt": "2026-12-23",
+  "source": "https://cybershieldti.net/?mx=1",
+  "analyzedAt": "2026-12-30",
+  "refreshedOn": "monday",
   "rules": [
-    "Solo se pueden afirmar hechos cubiertos por una entrada de esta lista y el guion debe citar su id.",
-    "Sin precios, sin cifras inventadas, sin casos de clientes reales o inventados, sin personas ni rostros.",
-    "Los ejemplos deben ser hipotéticos y presentarse con «imagina» o «por ejemplo».",
-    "Red Asistida con IA corre sobre la infraestructura del cliente o a distancia desde México; nunca implica equipo propio de CyberShield TI.",
-    "El lema de marca «Tu información, nuestra prioridad» viene de config.yaml (no es una afirmación del sitio)."
+    "claims.json es la unica fuente de cifras. Ninguna cifra fuera de esta lista puede aparecer en guion ni en pantalla.",
+    "Cada entrada lleva id, texto_exacto, seccion, url, fecha_lectura y tipo (publicado | ejemplo).",
+    "tipo ejemplo = el sitio lo marca como \"Cifras de ejemplo, no resultados medidos\": en pantalla lleva chip EJEMPLO DEL SITIO.",
+    "Los contadores de escenas simuladas llevan chip SIMULACIÓN.",
+    "Si una cifra desaparece o cambia en el sitio, se deja de usar el mismo dia.",
+    "De las tendencias se toma el tema, nunca sus cifras.",
+    "Precios: por defecto no aparecen; solo con mostrar_precio: true, solo el precio del servicio promovido y nunca en el CTA.",
+    "Red Asistida con IA corre sobre la infraestructura del cliente o a distancia desde Mexico; nunca implica equipo propio de CyberShield TI."
   ],
   "claims": [
-    { "id": "B01", "text": "CyberShield TI ofrece ciberseguridad y soporte TI para empresas en México.", "section": "Portada / hero" },
-    { "id": "B02", "text": "Atendemos desde una pyme hasta empresas de más de 2,000 usuarios.", "section": "Portada / hero" },
-    { "id": "B03", "text": "Cobertura en todo México, con base en Tlajomulco de Zúñiga, Jalisco.", "section": "Portada / hero y preguntas frecuentes" },
-    { "id": "B04", "text": "El diagnóstico gratuito no tiene costo ni compromiso.", "section": "Portada / hero y diagnóstico gratuito" },
-    { "id": "B05", "text": "El diagnóstico gratuito revisa tu operación y ordena qué necesita: ciberseguridad, infraestructura o analítica.", "section": "Diagnóstico gratuito" },
-    { "id": "B06", "text": "Respuesta en un máximo de un día hábil.", "section": "Portada, diagnóstico gratuito y preguntas frecuentes" },
-    { "id": "B07", "text": "El servicio se presta casi siempre en remoto y la cobertura es en todo México.", "section": "Preguntas frecuentes" },
-    { "id": "B08", "text": "Se trabaja con tres áreas: Ciberseguridad, Infraestructura y Analítica.", "section": "Portada / tres áreas estratégicas" },
-    { "id": "B09", "text": "Ciberseguridad: protección, continuidad y respuesta.", "section": "Portada / tres áreas estratégicas" },
-    { "id": "B10", "text": "Infraestructura: operación, soporte y disponibilidad.", "section": "Portada / tres áreas estratégicas" },
-    { "id": "B11", "text": "Analítica: indicadores para decidir.", "section": "Portada / tres áreas estratégicas" },
-    { "id": "B12", "text": "Compromisos por escrito, no promesas: aplican igual en cada servicio y en cada plan.", "section": "Por qué elegirnos" },
-    { "id": "B13", "text": "Control: sin cambios sin tu autorización por escrito.", "section": "Por qué elegirnos" },
-    { "id": "B14", "text": "Confidencialidad: NDA antes de revisar información.", "section": "Por qué elegirnos y preguntas frecuentes" },
-    { "id": "B15", "text": "Más de 7 años resguardando información de empresas, con especialidad en ciberseguridad y redes.", "section": "Portada / consultor y preguntas frecuentes" },
-    { "id": "B16", "text": "El consultor es ingeniero en Sistemas Computacionales especializado en ciberseguridad y redes corporativas.", "section": "Portada / consultor" },
-    { "id": "B17", "text": "Trabajamos con pymes y empresas de más de 2,000 usuarios, creciendo por etapas.", "section": "Servicios y preguntas frecuentes" },
-    { "id": "B18", "text": "Cómo trabajamos: tres pasos, Diagnóstico, Propuesta y Ejecución.", "section": "Cómo trabajamos" },
-    { "id": "B19", "text": "Diagnóstico: revisamos tu operación y te decimos qué riesgos hay, sin tocar nada.", "section": "Cómo trabajamos" },
-    { "id": "B20", "text": "Propuesta: recibes alcance, precio y tiempos por escrito, en lenguaje claro.", "section": "Cómo trabajamos" },
-    { "id": "B21", "text": "Ejecución: autorizas por escrito; aplicamos, verificamos y te entregamos evidencia.", "section": "Cómo trabajamos" },
-    { "id": "C01", "text": "Servicio Firewall Empresarial Open Source: instalación, VPN segura y bloqueo de amenazas sin licencias costosas.", "section": "Servicios / Ciberseguridad y Protección" },
-    { "id": "C02", "text": "Servicio Ciberseguridad Empresarial: diagnóstico, riesgos identificados y reporte ejecutivo con recomendaciones.", "section": "Servicios / Ciberseguridad y Protección" },
-    { "id": "C03", "text": "Servicio Auditoría Tecnológica: evaluación del estado de TI con un plan de mejora priorizado.", "section": "Servicios / Ciberseguridad y Protección" },
-    { "id": "C04", "text": "Servicio Evaluación de Vulnerabilidades: escaneo, clasificación de hallazgos y recomendaciones de mitigación.", "section": "Servicios / Ciberseguridad y Protección" },
-    { "id": "C05", "text": "Servicio Plan de Continuidad y DRP: plan para seguir operando y recuperar servicios rápido ante fallas.", "section": "Servicios / Ciberseguridad y Protección" },
-    { "id": "C06", "text": "Implementan firewall empresarial open source sin licencias anuales; la videoteca muestra pfSense, VLAN, VPN y detección de intrusos.", "section": "Preguntas frecuentes y videoteca" },
-    { "id": "I01", "text": "Servicio Administración y Optimización de Redes: diagnóstico, rendimiento y solución de conectividad de tu red.", "section": "Servicios / Infraestructura y Soporte" },
-    { "id": "I02", "text": "Servicio Migración a Microsoft 365 o Google Workspace: correo, archivos y colaboración administrados en la nube.", "section": "Servicios / Infraestructura y Soporte" },
-    { "id": "I03", "text": "Servicio Respaldos y Recuperación de Información: respaldos automáticos, validación de recuperación y monitoreo.", "section": "Servicios / Infraestructura y Soporte" },
-    { "id": "I04", "text": "Servicio Administración de Servidores: gestión segura y continua de los servicios de tu empresa.", "section": "Servicios / Infraestructura y Soporte" },
-    { "id": "I05", "text": "Servicio Monitoreo Preventivo de Infraestructura: supervisión de servidores, red e internet para anticipar fallas.", "section": "Servicios / Infraestructura y Soporte" },
-    { "id": "I06", "text": "Servicio Soporte Remoto Empresarial: incidencias, configuración de software y asistencia sin desplazamientos.", "section": "Servicios / Infraestructura y Soporte" },
-    { "id": "I07", "text": "Servicio Consultoría Especializada en TI: asesoría para decisiones tecnológicas y planeación de proyectos.", "section": "Servicios / Infraestructura y Soporte" },
-    { "id": "I08", "text": "La consultoría se cobra por hora y el soporte remoto por incidente, sin plan mensual.", "section": "Preguntas frecuentes" },
-    { "id": "D01", "text": "Servicio Analítica de Datos para Negocios: ventas, inventarios, finanzas y KPIs en indicadores claros.", "section": "Servicios / Analítica de Datos e Inteligencia" },
-    { "id": "D02", "text": "Servicio Desarrollo de Dashboards Ejecutivos: paneles interactivos en tiempo real para dirección y gerencia.", "section": "Servicios / Analítica de Datos e Inteligencia" },
-    { "id": "D03", "text": "Servicio Automatización de Procesos: reportes automáticos, avisos e integración entre sistemas.", "section": "Servicios / Analítica de Datos e Inteligencia" },
-    { "id": "D04", "text": "Los dashboards se construyen con Microsoft Power BI.", "section": "Servicios / Analítica con Power BI" },
-    { "id": "D05", "text": "El tablero de analítica del sitio usa cifras de ejemplo con fines ilustrativos; el tablero real se construye con tus datos.", "section": "Servicios / Analítica con Power BI" },
-    { "id": "P01", "text": "Planes de soporte mensual: Plan Básico, Plan Profesional y Plan Empresarial, con mensualidad y tiempo de respuesta propio.", "section": "Planes y portada" },
-    { "id": "P02", "text": "Plan Básico: soporte remoto, monitoreo básico, respaldo de información, atención por correo y teléfono; respuesta en un máximo de un día hábil.", "section": "Planes" },
-    { "id": "P03", "text": "Plan Profesional: todo lo del Básico más administración de infraestructura, mantenimiento preventivo, revisión periódica de seguridad, reportes mensuales y atención prioritaria; respuesta en un máximo de 8 horas hábiles.", "section": "Planes" },
-    { "id": "P04", "text": "Plan Empresarial: administración integral de TI, monitoreo continuo, consultoría estratégica, reuniones periódicas de seguimiento, mejora continua y atención prioritaria; respuesta en un máximo de 4 horas hábiles.", "section": "Planes" },
-    { "id": "P05", "text": "El Plan Profesional es el más popular del sitio.", "section": "Planes" },
-    { "id": "R01", "text": "Red Asistida con IA es una revisión experta de tu red, con IA y criterio humano.", "section": "Portada y Red Asistida con IA" },
-    { "id": "R02", "text": "Red Asistida con IA detecta puntos débiles, los ordena por prioridad y entrega un plan de mejoras.", "section": "Red Asistida con IA" },
-    { "id": "R03", "text": "La IA propone; un ingeniero de CyberShield TI revisa cada hallazgo y tú autorizas por escrito.", "section": "Red Asistida con IA" },
-    { "id": "R04", "text": "Ningún cambio se aplica sin tu autorización por escrito y cada cambio indica cómo revertirse.", "section": "Red Asistida con IA" },
-    { "id": "R05", "text": "Red Asistida tiene dos modalidades: sobre tu infraestructura (la recomendada) o a distancia desde México.", "section": "Red Asistida con IA" },
-    { "id": "R06", "text": "En ninguna modalidad de Red Asistida compras equipo; la modalidad se confirma en el diagnóstico gratuito.", "section": "Red Asistida con IA y preguntas frecuentes" },
-    { "id": "R07", "text": "Red Asistida trabaja con seis etapas en orden: conectar, analizar, priorizar, validar, autorizar y aplicar y verificar; la última vuelve al inicio en cada revisión.", "section": "Red Asistida con IA / cómo funciona" },
-    { "id": "R08", "text": "La etapa de conexión es de solo lectura: nada se modifica.", "section": "Red Asistida con IA / cómo funciona" },
-    { "id": "R09", "text": "Red Asistida puede revisar: protección de entrada a la red, redes separadas para oficina, invitados y servidores, equipos de red y Wi-Fi, servidores y versiones sin soporte, contraseñas y accesos débiles, y respaldos de configuración.", "section": "Red Asistida con IA / qué puede revisar" },
-    { "id": "R10", "text": "Red Asistida entrega un diagnóstico claro sin tecnicismos, un plan de mejoras priorizado, un tablero con tus indicadores y cada cambio con su forma de revertirlo.", "section": "Red Asistida con IA / qué recibes" },
-    { "id": "R11", "text": "Sobre tu infraestructura, el análisis ocurre dentro de tu red; a distancia, corre en un equipo en México con datos sin nombres reales, cuentas de solo lectura y confidencialidad.", "section": "Red Asistida con IA / seguridad y privacidad" },
-    { "id": "R12", "text": "Red Asistida sirve desde un negocio de una sola persona hasta empresas con varias sedes en México.", "section": "Red Asistida con IA" },
-    { "id": "R13", "text": "Red Asistida cuenta con revisión continua: cada revisión programada repite el ciclo completo.", "section": "Red Asistida con IA / cómo funciona" },
-    { "id": "S01", "text": "El Simulador interactivo del sitio permite elegir el tamaño de la empresa (de 1 a 10 colaboradores hasta 250+ y multi-sede) y activar módulos para estimar alcance y costo.", "section": "Cotizador / Simulador interactivo" },
-    { "id": "S02", "text": "El simulador estima alcance y costo con los módulos activos; no pronostica niveles de servicio ni resultados de seguridad.", "section": "Cotizador / Simulador interactivo" },
-    { "id": "S03", "text": "El cotizador arma un presupuesto en línea sin registrarte y el resumen se envía por WhatsApp o por correo.", "section": "Cotizador" },
-    { "id": "S04", "text": "Un consultor valida cada recomendación y ningún cambio se aplica sin tu autorización por escrito.", "section": "Cotizador y Red Asistida" },
-    { "id": "G01", "text": "Diagnóstico gratuito en tres pasos: escríbenos por WhatsApp, correo o formulario; revisamos tu caso y respondemos en un máximo de un día hábil; recibes una propuesta con alcance y precio, sin compromiso.", "section": "Diagnóstico gratuito" },
-    { "id": "G02", "text": "Los datos de contacto del sitio son WhatsApp +52 33 2963 9725 y ventas@cybershieldti.net.", "section": "Contacto" },
-    { "id": "G03", "text": "El asistente virtual del sitio funciona en tu navegador con la información del sitio y no guarda la conversación.", "section": "Preguntas frecuentes" }
+    {
+      "id": "B01",
+      "texto_exacto": "CyberShield TI ofrece ciberseguridad y soporte TI para empresas en México.",
+      "seccion": "Portada / hero",
+      "url": "https://cybershieldti.net/?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    },
+    {
+      "id": "B02",
+      "texto_exacto": "Desde pyme hasta empresas de más de 2,000 usuarios",
+      "seccion": "Hero y FAQ",
+      "url": "https://cybershieldti.net/?mx=1",
+      "fecha_lectura": "2026-12-30",
+      "tipo": "publicado"
+    },
+    {
+      "id": "B03",
+      "texto_exacto": "Cobertura en todo México; base en Tlajomulco de Zúñiga, Jalisco",
+      "seccion": "Portada y preguntas frecuentes",
+      "url": "https://cybershieldti.net/?mx=1",
+      "fecha_lectura": "2026-12-30",
+      "tipo": "publicado"
+    },
+    {
+      "id": "B04",
+      "texto_exacto": "$0 diagnóstico inicial",
+      "seccion": "Experiencia que protege",
+      "url": "https://cybershieldti.net/?mx=1",
+      "fecha_lectura": "2026-12-30",
+      "tipo": "publicado"
+    },
+    {
+      "id": "B05",
+      "texto_exacto": "El diagnóstico gratuito revisa tu operación y ordena qué necesita: ciberseguridad, infraestructura o analítica.",
+      "seccion": "Diagnóstico gratuito",
+      "url": "https://cybershieldti.net/?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    },
+    {
+      "id": "B06",
+      "texto_exacto": "1 día hábil respuesta inicial",
+      "seccion": "Experiencia que protege",
+      "url": "https://cybershieldti.net/?mx=1",
+      "fecha_lectura": "2026-12-30",
+      "tipo": "publicado"
+    },
+    {
+      "id": "B07",
+      "texto_exacto": "El servicio se presta casi siempre en remoto y la cobertura es en todo México.",
+      "seccion": "Preguntas frecuentes",
+      "url": "https://cybershieldti.net/?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    },
+    {
+      "id": "B08",
+      "texto_exacto": "Tres áreas estratégicas",
+      "seccion": "Tres áreas",
+      "url": "https://cybershieldti.net/?mx=1",
+      "fecha_lectura": "2026-12-30",
+      "tipo": "publicado"
+    },
+    {
+      "id": "B09",
+      "texto_exacto": "Ciberseguridad: protección, continuidad y respuesta.",
+      "seccion": "Portada / tres áreas estratégicas",
+      "url": "https://cybershieldti.net/?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    },
+    {
+      "id": "B10",
+      "texto_exacto": "Infraestructura: operación, soporte y disponibilidad.",
+      "seccion": "Portada / tres áreas estratégicas",
+      "url": "https://cybershieldti.net/?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    },
+    {
+      "id": "B11",
+      "texto_exacto": "Analítica: indicadores para decidir.",
+      "seccion": "Portada / tres áreas estratégicas",
+      "url": "https://cybershieldti.net/?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    },
+    {
+      "id": "B12",
+      "texto_exacto": "Compromisos por escrito, no promesas: aplican igual en cada servicio y en cada plan.",
+      "seccion": "Por qué elegirnos",
+      "url": "https://cybershieldti.net/?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    },
+    {
+      "id": "B13",
+      "texto_exacto": "Control: sin cambios sin tu autorización por escrito.",
+      "seccion": "Por qué elegirnos",
+      "url": "https://cybershieldti.net/?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    },
+    {
+      "id": "B14",
+      "texto_exacto": "Confidencialidad: NDA antes de revisar información.",
+      "seccion": "Por qué elegirnos y preguntas frecuentes",
+      "url": "https://cybershieldti.net/?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    },
+    {
+      "id": "B15",
+      "texto_exacto": "Más de 7 años protegiendo la información",
+      "seccion": "Quién lidera tu proyecto",
+      "url": "https://cybershieldti.net/?mx=1",
+      "fecha_lectura": "2026-12-30",
+      "tipo": "publicado"
+    },
+    {
+      "id": "B16",
+      "texto_exacto": "El consultor es ingeniero en Sistemas Computacionales especializado en ciberseguridad y redes corporativas.",
+      "seccion": "Portada / consultor",
+      "url": "https://cybershieldti.net/servicios/consultoria-especializada-ti?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    },
+    {
+      "id": "B17",
+      "texto_exacto": "Trabajamos con pymes y empresas de más de 2,000 usuarios, creciendo por etapas.",
+      "seccion": "Servicios y preguntas frecuentes",
+      "url": "https://cybershieldti.net/?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    },
+    {
+      "id": "B18",
+      "texto_exacto": "Tres pasos, sin sorpresas",
+      "seccion": "Cómo trabajamos",
+      "url": "https://cybershieldti.net/?mx=1",
+      "fecha_lectura": "2026-12-30",
+      "tipo": "publicado"
+    },
+    {
+      "id": "B19",
+      "texto_exacto": "Diagnóstico: revisamos tu operación y te decimos qué riesgos hay, sin tocar nada.",
+      "seccion": "Cómo trabajamos",
+      "url": "https://cybershieldti.net/?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    },
+    {
+      "id": "B20",
+      "texto_exacto": "Propuesta: recibes alcance, precio y tiempos por escrito, en lenguaje claro.",
+      "seccion": "Cómo trabajamos",
+      "url": "https://cybershieldti.net/?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    },
+    {
+      "id": "B21",
+      "texto_exacto": "Ejecución: autorizas por escrito; aplicamos, verificamos y te entregamos evidencia.",
+      "seccion": "Cómo trabajamos",
+      "url": "https://cybershieldti.net/?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    },
+    {
+      "id": "C01",
+      "texto_exacto": "Servicio Firewall Empresarial Open Source: instalación, VPN segura y bloqueo de amenazas sin licencias costosas.",
+      "seccion": "Servicios / Ciberseguridad y Protección",
+      "url": "https://cybershieldti.net/?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    },
+    {
+      "id": "C02",
+      "texto_exacto": "Servicio Ciberseguridad Empresarial: diagnóstico, riesgos identificados y reporte ejecutivo con recomendaciones.",
+      "seccion": "Servicios / Ciberseguridad y Protección",
+      "url": "https://cybershieldti.net/?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    },
+    {
+      "id": "C03",
+      "texto_exacto": "Servicio Auditoría Tecnológica: evaluación del estado de TI con un plan de mejora priorizado.",
+      "seccion": "Servicios / Ciberseguridad y Protección",
+      "url": "https://cybershieldti.net/?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    },
+    {
+      "id": "C04",
+      "texto_exacto": "Servicio Evaluación de Vulnerabilidades: escaneo, clasificación de hallazgos y recomendaciones de mitigación.",
+      "seccion": "Servicios / Ciberseguridad y Protección",
+      "url": "https://cybershieldti.net/?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    },
+    {
+      "id": "C05",
+      "texto_exacto": "Servicio Plan de Continuidad y DRP: plan para seguir operando y recuperar servicios rápido ante fallas.",
+      "seccion": "Servicios / Ciberseguridad y Protección",
+      "url": "https://cybershieldti.net/?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    },
+    {
+      "id": "C06",
+      "texto_exacto": "Implementan firewall empresarial open source sin licencias anuales; la videoteca muestra pfSense, VLAN, VPN y detección de intrusos.",
+      "seccion": "Preguntas frecuentes y videoteca",
+      "url": "https://cybershieldti.net/?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    },
+    {
+      "id": "C10",
+      "texto_exacto": "Servicios desde 7,500 a 20,000 MXN",
+      "seccion": "Servicios y precios",
+      "url": "https://cybershieldti.net/?mx=1",
+      "fecha_lectura": "2026-12-30",
+      "tipo": "publicado"
+    },
+    {
+      "id": "C11",
+      "texto_exacto": "Red Asistida desde 5,500 MXN",
+      "seccion": "Red Asistida con IA",
+      "url": "https://cybershieldti.net/red-asistida?mx=1",
+      "fecha_lectura": "2026-12-30",
+      "tipo": "publicado"
+    },
+    {
+      "id": "D01",
+      "texto_exacto": "Servicio Analítica de Datos para Negocios: ventas, inventarios, finanzas y KPIs en indicadores claros.",
+      "seccion": "Servicios / Analítica de Datos e Inteligencia",
+      "url": "https://cybershieldti.net/servicios/analitica-de-datos?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    },
+    {
+      "id": "D02",
+      "texto_exacto": "Servicio Desarrollo de Dashboards Ejecutivos: paneles interactivos en tiempo real para dirección y gerencia.",
+      "seccion": "Servicios / Analítica de Datos e Inteligencia",
+      "url": "https://cybershieldti.net/servicios/analitica-de-datos?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    },
+    {
+      "id": "D03",
+      "texto_exacto": "Servicio Automatización de Procesos: reportes automáticos, avisos e integración entre sistemas.",
+      "seccion": "Servicios / Analítica de Datos e Inteligencia",
+      "url": "https://cybershieldti.net/servicios/analitica-de-datos?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    },
+    {
+      "id": "D04",
+      "texto_exacto": "Los dashboards se construyen con Microsoft Power BI.",
+      "seccion": "Servicios / Analítica con Power BI",
+      "url": "https://cybershieldti.net/servicios/analitica-de-datos?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    },
+    {
+      "id": "D05",
+      "texto_exacto": "El tablero de analítica del sitio usa cifras de ejemplo con fines ilustrativos; el tablero real se construye con tus datos.",
+      "seccion": "Servicios / Analítica con Power BI",
+      "url": "https://cybershieldti.net/servicios/analitica-de-datos?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    },
+    {
+      "id": "E01",
+      "texto_exacto": "1,284 riesgos detenidos",
+      "seccion": "Analítica / tablero de ejemplo",
+      "url": "https://cybershieldti.net/servicios/analitica-de-datos?mx=1",
+      "fecha_lectura": "2026-12-30",
+      "tipo": "ejemplo",
+      "chip": "EJEMPLO DEL SITIO"
+    },
+    {
+      "id": "E02",
+      "texto_exacto": "3.2 GB datos en riesgo",
+      "seccion": "Analítica / tablero de ejemplo",
+      "url": "https://cybershieldti.net/servicios/analitica-de-datos?mx=1",
+      "fecha_lectura": "2026-12-30",
+      "tipo": "ejemplo",
+      "chip": "EJEMPLO DEL SITIO"
+    },
+    {
+      "id": "E03",
+      "texto_exacto": "0 incidentes abiertos",
+      "seccion": "Analítica / tablero de ejemplo",
+      "url": "https://cybershieldti.net/servicios/analitica-de-datos?mx=1",
+      "fecha_lectura": "2026-12-30",
+      "tipo": "ejemplo",
+      "chip": "EJEMPLO DEL SITIO"
+    },
+    {
+      "id": "E04",
+      "texto_exacto": "Muchos puntos débiles",
+      "seccion": "Analítica / tablero de ejemplo",
+      "url": "https://cybershieldti.net/servicios/analitica-de-datos?mx=1",
+      "fecha_lectura": "2026-12-30",
+      "tipo": "ejemplo",
+      "chip": "EJEMPLO DEL SITIO"
+    },
+    {
+      "id": "G01",
+      "texto_exacto": "Diagnóstico gratuito en tres pasos: escríbenos por WhatsApp, correo o formulario; revisamos tu caso y respondemos en un máximo de un día hábil; recibes una propuesta con alcance y precio, sin compromiso.",
+      "seccion": "Diagnóstico gratuito",
+      "url": "https://cybershieldti.net/?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    },
+    {
+      "id": "G02",
+      "texto_exacto": "Teléfono +52 33 2963 9725; correo ventas@cybershieldti.net",
+      "seccion": "Contacto",
+      "url": "https://cybershieldti.net/?mx=1",
+      "fecha_lectura": "2026-12-30",
+      "tipo": "publicado"
+    },
+    {
+      "id": "G03",
+      "texto_exacto": "El asistente virtual del sitio funciona en tu navegador con la información del sitio y no guarda la conversación.",
+      "seccion": "Preguntas frecuentes",
+      "url": "https://cybershieldti.net/?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    },
+    {
+      "id": "I01",
+      "texto_exacto": "Servicio Administración y Optimización de Redes: diagnóstico, rendimiento y solución de conectividad de tu red.",
+      "seccion": "Servicios / Infraestructura y Soporte",
+      "url": "https://cybershieldti.net/?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    },
+    {
+      "id": "I02",
+      "texto_exacto": "Servicio Migración a Microsoft 365 o Google Workspace: correo, archivos y colaboración administrados en la nube.",
+      "seccion": "Servicios / Infraestructura y Soporte",
+      "url": "https://cybershieldti.net/?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    },
+    {
+      "id": "I03",
+      "texto_exacto": "Servicio Respaldos y Recuperación de Información: respaldos automáticos, validación de recuperación y monitoreo.",
+      "seccion": "Servicios / Infraestructura y Soporte",
+      "url": "https://cybershieldti.net/?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    },
+    {
+      "id": "I04",
+      "texto_exacto": "Servicio Administración de Servidores: gestión segura y continua de los servicios de tu empresa.",
+      "seccion": "Servicios / Infraestructura y Soporte",
+      "url": "https://cybershieldti.net/?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    },
+    {
+      "id": "I05",
+      "texto_exacto": "Servicio Monitoreo Preventivo de Infraestructura: supervisión de servidores, red e internet para anticipar fallas.",
+      "seccion": "Servicios / Infraestructura y Soporte",
+      "url": "https://cybershieldti.net/?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    },
+    {
+      "id": "I06",
+      "texto_exacto": "Servicio Soporte Remoto Empresarial: incidencias, configuración de software y asistencia sin desplazamientos.",
+      "seccion": "Servicios / Infraestructura y Soporte",
+      "url": "https://cybershieldti.net/?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    },
+    {
+      "id": "I07",
+      "texto_exacto": "Servicio Consultoría Especializada en TI: asesoría para decisiones tecnológicas y planeación de proyectos.",
+      "seccion": "Servicios / Infraestructura y Soporte",
+      "url": "https://cybershieldti.net/?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    },
+    {
+      "id": "I08",
+      "texto_exacto": "La consultoría se cobra por hora y el soporte remoto por incidente, sin plan mensual.",
+      "seccion": "Preguntas frecuentes",
+      "url": "https://cybershieldti.net/?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    },
+    {
+      "id": "I09",
+      "texto_exacto": "Soporte remoto 600 MXN por incidente",
+      "seccion": "Planes y precios",
+      "url": "https://cybershieldti.net/?mx=1",
+      "fecha_lectura": "2026-12-30",
+      "tipo": "publicado"
+    },
+    {
+      "id": "I10",
+      "texto_exacto": "Consultoría 1,200 MXN por hora",
+      "seccion": "Planes y precios",
+      "url": "https://cybershieldti.net/?mx=1",
+      "fecha_lectura": "2026-12-30",
+      "tipo": "publicado"
+    },
+    {
+      "id": "I11",
+      "texto_exacto": "Monitoreo 4,500 MXN al mes",
+      "seccion": "Planes y precios",
+      "url": "https://cybershieldti.net/?mx=1",
+      "fecha_lectura": "2026-12-30",
+      "tipo": "publicado"
+    },
+    {
+      "id": "P01",
+      "texto_exacto": "Planes de soporte mensual: Plan Básico, Plan Profesional y Plan Empresarial, con mensualidad y tiempo de respuesta propio.",
+      "seccion": "Planes y portada",
+      "url": "https://cybershieldti.net/?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    },
+    {
+      "id": "P02",
+      "texto_exacto": "Plan Básico: soporte remoto, monitoreo básico, respaldo de información, atención por correo y teléfono; respuesta en un máximo de un día hábil.",
+      "seccion": "Planes",
+      "url": "https://cybershieldti.net/?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    },
+    {
+      "id": "P03",
+      "texto_exacto": "8 horas hábiles",
+      "seccion": "Plazos por plan",
+      "url": "https://cybershieldti.net/?mx=1",
+      "fecha_lectura": "2026-12-30",
+      "tipo": "publicado"
+    },
+    {
+      "id": "P04",
+      "texto_exacto": "4 horas hábiles",
+      "seccion": "Plazos por plan",
+      "url": "https://cybershieldti.net/?mx=1",
+      "fecha_lectura": "2026-12-30",
+      "tipo": "publicado"
+    },
+    {
+      "id": "P05",
+      "texto_exacto": "El Plan Profesional es el más popular del sitio.",
+      "seccion": "Planes",
+      "url": "https://cybershieldti.net/?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    },
+    {
+      "id": "P06",
+      "texto_exacto": "Mensualidades de planes: 4,500 / 9,500 / 18,000 MXN",
+      "seccion": "Planes",
+      "url": "https://cybershieldti.net/?mx=1",
+      "fecha_lectura": "2026-12-30",
+      "tipo": "publicado"
+    },
+    {
+      "id": "R01",
+      "texto_exacto": "Red Asistida con IA es una revisión experta de tu red, con IA y criterio humano.",
+      "seccion": "Portada y Red Asistida con IA",
+      "url": "https://cybershieldti.net/red-asistida?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    },
+    {
+      "id": "R02",
+      "texto_exacto": "Red Asistida con IA detecta puntos débiles, los ordena por prioridad y entrega un plan de mejoras.",
+      "seccion": "Red Asistida con IA",
+      "url": "https://cybershieldti.net/red-asistida?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    },
+    {
+      "id": "R03",
+      "texto_exacto": "La IA propone; un ingeniero de CyberShield TI revisa cada hallazgo y tú autorizas por escrito.",
+      "seccion": "Red Asistida con IA",
+      "url": "https://cybershieldti.net/red-asistida?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    },
+    {
+      "id": "R04",
+      "texto_exacto": "Ningún cambio se aplica sin tu autorización por escrito y cada cambio indica cómo revertirse.",
+      "seccion": "Red Asistida con IA",
+      "url": "https://cybershieldti.net/red-asistida?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    },
+    {
+      "id": "R05",
+      "texto_exacto": "Red Asistida tiene dos modalidades: sobre tu infraestructura (la recomendada) o a distancia desde México.",
+      "seccion": "Red Asistida con IA",
+      "url": "https://cybershieldti.net/red-asistida?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    },
+    {
+      "id": "R06",
+      "texto_exacto": "En ninguna modalidad de Red Asistida compras equipo; la modalidad se confirma en el diagnóstico gratuito.",
+      "seccion": "Red Asistida con IA y preguntas frecuentes",
+      "url": "https://cybershieldti.net/red-asistida?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    },
+    {
+      "id": "R07",
+      "texto_exacto": "Red Asistida trabaja con seis etapas en orden: conectar, analizar, priorizar, validar, autorizar y aplicar y verificar; la última vuelve al inicio en cada revisión.",
+      "seccion": "Red Asistida con IA / cómo funciona",
+      "url": "https://cybershieldti.net/red-asistida?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    },
+    {
+      "id": "R08",
+      "texto_exacto": "La etapa de conexión es de solo lectura: nada se modifica.",
+      "seccion": "Red Asistida con IA / cómo funciona",
+      "url": "https://cybershieldti.net/red-asistida?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    },
+    {
+      "id": "R09",
+      "texto_exacto": "Red Asistida puede revisar: protección de entrada a la red, redes separadas para oficina, invitados y servidores, equipos de red y Wi-Fi, servidores y versiones sin soporte, contraseñas y accesos débiles, y respaldos de configuración.",
+      "seccion": "Red Asistida con IA / qué puede revisar",
+      "url": "https://cybershieldti.net/red-asistida?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    },
+    {
+      "id": "R10",
+      "texto_exacto": "Red Asistida entrega un diagnóstico claro sin tecnicismos, un plan de mejoras priorizado, un tablero con tus indicadores y cada cambio con su forma de revertirlo.",
+      "seccion": "Red Asistida con IA / qué recibes",
+      "url": "https://cybershieldti.net/red-asistida?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    },
+    {
+      "id": "R11",
+      "texto_exacto": "Sobre tu infraestructura, el análisis ocurre dentro de tu red; a distancia, corre en un equipo en México con datos sin nombres reales, cuentas de solo lectura y confidencialidad.",
+      "seccion": "Red Asistida con IA / seguridad y privacidad",
+      "url": "https://cybershieldti.net/red-asistida?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    },
+    {
+      "id": "R12",
+      "texto_exacto": "Red Asistida sirve desde un negocio de una sola persona hasta empresas con varias sedes en México.",
+      "seccion": "Red Asistida con IA",
+      "url": "https://cybershieldti.net/red-asistida?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    },
+    {
+      "id": "R13",
+      "texto_exacto": "Red Asistida cuenta con revisión continua: cada revisión programada repite el ciclo completo.",
+      "seccion": "Red Asistida con IA / cómo funciona",
+      "url": "https://cybershieldti.net/red-asistida?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    },
+    {
+      "id": "S01",
+      "texto_exacto": "El Simulador interactivo del sitio permite elegir el tamaño de la empresa (de 1 a 10 colaboradores hasta 250+ y multi-sede) y activar módulos para estimar alcance y costo.",
+      "seccion": "Cotizador / Simulador interactivo",
+      "url": "https://cybershieldti.net/?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    },
+    {
+      "id": "S02",
+      "texto_exacto": "El simulador estima alcance y costo con los módulos activos; no pronostica niveles de servicio ni resultados de seguridad.",
+      "seccion": "Cotizador / Simulador interactivo",
+      "url": "https://cybershieldti.net/?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    },
+    {
+      "id": "S03",
+      "texto_exacto": "El cotizador arma un presupuesto en línea sin registrarte y el resumen se envía por WhatsApp o por correo.",
+      "seccion": "Cotizador",
+      "url": "https://cybershieldti.net/?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    },
+    {
+      "id": "S04",
+      "texto_exacto": "Un consultor valida cada recomendación y ningún cambio se aplica sin tu autorización por escrito.",
+      "seccion": "Cotizador y Red Asistida",
+      "url": "https://cybershieldti.net/red-asistida?mx=1",
+      "fecha_lectura": "2026-12-23",
+      "tipo": "publicado"
+    }
   ]
 }

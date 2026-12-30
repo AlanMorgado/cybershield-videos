@@ -51,6 +51,30 @@ Cambiar a programación real: `config.yaml` → `publish_mode: schedule` (en `dr
 
 `BUFFER_API_KEY`, `ZERNIO_API_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `GOOGLE_AI_STUDIO_API_KEY`, `LLM_MODEL`, `PIXABAY_API_KEY`, `COVERR_API_KEY`. Ninguno se imprime en los logs (el logger los redacta). `.env.example` es solo referencia.
 
+## Compuertas y muestras (v2)
+
+Modulos que no gastan cuota ni requieren render (solo Node, sin dependencias nuevas):
+
+| Modulo | Que valida |
+| --- | --- |
+| `src/claims.mjs` | `claims.json` con `id, texto_exacto, seccion, url, fecha_lectura, tipo`; chips EJEMPLO DEL SITIO; un fetch bloqueado nunca sobrescribe la ultima version buena |
+| `src/tono.mjs` | compuerta bloqueante de tono y texto: 8 a 14 palabras por frase, promedio <= 11, un adjetivo por sustantivo, lista prohibida, cifras solo de `claims.json`, chip correcto, jerga explicada, anclaje de riesgo, pantalla = subcadena literal de la voz, CTA y precios |
+| `src/utm.mjs` | mapa de 17 landings, `utm_medium=social`, `utm_campaign` con el slug del tema, `utm_content` y `?mx=1` |
+| `src/historial.mjs` | anti-repeticion: pareja servicio+escenario 60 dias, 6 primeras palabras del gancho, similitud de 3-gramas <= 0.35, secuencia de plantillas y apertura del dia anterior |
+| `src/temas.mjs` | banco de temas por servicio y escenario; 5 feeds RSS de los ultimos 14 dias (solo titulo, fuente, fecha y enlace) |
+| `src/estado-run.mjs` | `run/{fecha}/estado.json`: pasos idempotentes, reintentos con backoff solo en fallos de red (max 2) |
+| `src/muestras.mjs` | las 4 muestras de prueba: compuertas, storyboard y vista previa por Telegram |
+
+```bash
+npm test                              # 28 pruebas de las compuertas (node --test, sin dependencias)
+node src/cli.mjs muestras --sin-telegram   # corre las 4 muestras y escribe run/{fecha}/
+node src/cli.mjs muestras --registrar     # ademas registra las muestras aprobadas en historial.json
+```
+
+En GitHub: **Actions > Muestras de prueba (draft) > Run workflow** (corre `npm test` y manda el storyboard con sus metricas a Telegram; no renderiza ni publica). `mostrar_precio` en `config.yaml` esta en `false` por omision.
+
+`node scripts/migrar-claims.mjs` regenera `claims.json` al esquema de la seccion 6 (aditivo, conserva ids y textos).
+
 ## Estado
 
 `state.json` vive en la rama huérfana **estado** del mismo repositorio (no hay estado local): videos, estado por red, `file_id` de Telegram, offset del bot, pista usada, contadores de recordatorios y consumo. Los flujos comparten el grupo de concurrencia `cybershield-estado` para no escribir a la vez.

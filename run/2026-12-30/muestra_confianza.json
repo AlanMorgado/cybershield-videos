@@ -1,0 +1,67 @@
+{
+  "id": "muestra_confianza",
+  "nombre": "Confianza con CTA",
+  "tema": "proyecto de TI sin alcance escrito",
+  "servicio": "Consultoría",
+  "escenario": "proyecto de TI sin alcance escrito",
+  "origen": "banco",
+  "tendencia": null,
+  "ok": true,
+  "problemas": [],
+  "metricas": {
+    "capitulos": 5,
+    "duracionTotal": 28.5,
+    "palabrasPorFrase": {
+      "promedio": 8.88,
+      "minimo": 8,
+      "maximo": 10,
+      "total": 71
+    },
+    "adjetivosPorSustantivo": 0,
+    "coincidenciasListaProhibida": 0,
+    "afirmacionesRiesgo": 0,
+    "afirmacionesAncladas": 0,
+    "textosEnPantalla": 9,
+    "congruenciaPantalla": 9
+  },
+  "similitudMaxima": 0,
+  "contra": null,
+  "enlaces": [
+    "https://cybershieldti.net/servicios/consultoria-especializada-ti?utm_source=linkedin&utm_medium=social&utm_campaign=proyecto-de-ti-sin-alcance-escrito&utm_content=muestra_confianza&mx=1",
+    "https://cybershieldti.net/servicios/consultoria-especializada-ti?utm_source=facebook&utm_medium=social&utm_campaign=proyecto-de-ti-sin-alcance-escrito&utm_content=muestra_confianza&mx=1",
+    "https://cybershieldti.net/servicios/consultoria-especializada-ti?utm_source=instagram&utm_medium=social&utm_campaign=proyecto-de-ti-sin-alcance-escrito&utm_content=muestra_confianza&mx=1",
+    "https://cybershieldti.net/servicios/consultoria-especializada-ti?utm_source=youtube&utm_medium=social&utm_campaign=proyecto-de-ti-sin-alcance-escrito&utm_content=muestra_confianza&mx=1",
+    "https://cybershieldti.net/servicios/consultoria-especializada-ti?utm_source=tiktok&utm_medium=social&utm_campaign=proyecto-de-ti-sin-alcance-escrito&utm_content=muestra_confianza&mx=1"
+  ],
+  "voz": "Un proyecto de TI empezó sin alcance escrito. Tres meses después nadie sabe qué se entrega. Trabajamos en tres pasos, con diagnóstico antes de tocar nada. Primero revisamos, después proponemos y al final ejecutamos. Más de 7 años resguardando información de empresas en México. La base está en Tlajomulco de Zúñiga, Jalisco. Compromisos por escrito en cada servicio y cada plan. Firmamos un acuerdo de confidencialidad antes de revisar tu información. Agenda tu diagnóstico gratuito en cybershieldti.net. Agenda tu diagnóstico gratuito en cybershieldti.net",
+  "storyboard": "Muestra: Confianza con CTA (muestra_confianza)\nTema: proyecto de TI sin alcance escrito\nServicio: Consultoría -> /servicios/consultoria-especializada-ti\nEscenario: proyecto de TI sin alcance escrito\nSimilitud maxima contra el historial: 0\n\nLo que se dice -> lo que se ve:\n0.0-6.0 s · alert_hook (gancho de alerta, maximo 3 s)\n   voz: Un proyecto de TI empezó sin alcance escrito. Tres meses después nadie sabe qué se entrega.\n   pantalla: \"sin alcance escrito\" · \"qué se entrega\"\n   ancla: I07\n6.0-12.0 s · bridge_rings (frase puente con anillos de radar)\n   voz: Trabajamos en tres pasos, con diagnóstico antes de tocar nada. Primero revisamos, después proponemos y al final ejecutamos.\n   pantalla: \"tres pasos\" · \"antes de tocar nada\"\n   ancla: B18, B19\n12.0-18.0 s · slogan_stack (eslogan apilado con escudo)\n   voz: Más de 7 años resguardando información de empresas en México. La base está en Tlajomulco de Zúñiga, Jalisco.\n   pantalla: \"Más de 7 años\" · \"Tlajomulco de Zúñiga\"\n   ancla: B15, B03\n18.0-24.0 s · trust_cards (tarjetas POR QUE CONFIAR escalonadas)\n   voz: Compromisos por escrito en cada servicio y cada plan. Firmamos un acuerdo de confidencialidad antes de revisar tu información.\n   pantalla: \"Compromisos por escrito\" · \"un acuerdo de confidencialidad\"\n   ancla: B12, B14\n24.0-28.5 s · cta_button (boton cian grande con la URL)\n   voz: Agenda tu diagnóstico gratuito en cybershieldti.net.\n   pantalla: \"diagnóstico gratuito\"\n   ancla: B04\n\nCTA: Agenda tu diagnóstico gratuito en cybershieldti.net -> /diagnostico-gratuito",
+  "cta": {
+    "linea": "Agenda tu diagnóstico gratuito en cybershieldti.net",
+    "ruta": "/diagnostico-gratuito",
+    "duracion_s": 4.5
+  },
+  "ctasPermitidos": [
+    "Agenda tu diagnóstico gratuito en cybershieldti.net",
+    "Pide tu diagnóstico gratuito",
+    "Revisa tu red sin costo"
+  ],
+  "landings": {
+    "Firewall": "/servicios/firewall-empresarial-open-source",
+    "Ciberseguridad empresarial": "/servicios/ciberseguridad-empresarial",
+    "Auditoría": "/servicios/auditoria-tecnologica",
+    "Vulnerabilidades": "/servicios/evaluacion-de-vulnerabilidades",
+    "Continuidad y DRP": "/servicios/continuidad-y-drp",
+    "Red Asistida": "/red-asistida",
+    "Redes": "/servicios/administracion-de-redes",
+    "Microsoft 365 / Workspace": "/servicios/migracion-microsoft-365-google-workspace",
+    "Respaldos": "/servicios/respaldos-y-recuperacion",
+    "Servidores": "/servicios/administracion-de-servidores",
+    "Monitoreo": "/servicios/monitoreo-preventivo",
+    "Soporte remoto": "/servicios/soporte-remoto-empresarial",
+    "Consultoría": "/servicios/consultoria-especializada-ti",
+    "Analítica": "/servicios/analitica-de-datos",
+    "Dashboards": "/servicios/dashboards-ejecutivos",
+    "Automatización": "/servicios/automatizacion-de-procesos",
+    "Diagnóstico gratuito": "/diagnostico-gratuito"
+  }
+}

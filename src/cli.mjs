@@ -14,6 +14,7 @@ const USAGE = [
   '     node src/cli.mjs audio catalog [--aceptar-sugeridos] [--fuente X] [--licencia X] [--url-licencia X] [--mood "archivo=mood"]',
   '     node src/cli.mjs audio sfx',
   '     node src/cli.mjs channels',
+  '     node src/cli.mjs muestras [--fecha AAAA-MM-DD] [--sin-telegram] [--registrar]',
 ].join('\n');
 
 function valueOf(rest, index, flag) {
@@ -43,6 +44,9 @@ function parseArgs(argv) {
     zernioIds: [],
     dia: null,
     resetContadores: false,
+    fecha: null,
+    sinTelegram: false,
+    registrar: false,
   };
   let sub = null;
   for (let i = 0; i < rest.length; i += 1) {
@@ -65,6 +69,9 @@ function parseArgs(argv) {
     else if (arg === '--licencia') opts.licencia = valueOf(rest, ++i, arg);
     else if (arg === '--url-licencia') opts.urlLicencia = valueOf(rest, ++i, arg);
     else if (arg === '--mood') opts.moods.push(valueOf(rest, ++i, arg));
+    else if (arg === '--fecha') opts.fecha = valueOf(rest, ++i, arg);
+    else if (arg === '--sin-telegram') opts.sinTelegram = true;
+    else if (arg === '--registrar') opts.registrar = true;
     else if (!arg.startsWith('--') && command === 'audio' && sub === null) sub = arg;
     else throw new Error(`Argumento no reconocido: ${arg}`);
   }
@@ -111,6 +118,20 @@ async function main() {
   if (command === 'channels') {
     const { runChannels } = await import('./channels.mjs');
     await runChannels();
+    return;
+  }
+  if (command === 'muestras') {
+    const { runMuestras } = await import('./muestras.mjs');
+    const resultados = await runMuestras({
+      fechaParam: opts.fecha,
+      enviarTelegram: !opts.sinTelegram,
+      registrar: opts.registrar,
+    });
+    const malos = resultados.filter((r) => !r.ok);
+    if (malos.length) {
+      console.log(`\nMuestras rechazadas por la compuerta: ${malos.map((r) => r.id).join(', ')}`);
+      process.exitCode = 1;
+    }
     return;
   }
   if (command === 'limpiar') {

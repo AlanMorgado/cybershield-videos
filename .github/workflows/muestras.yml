@@ -1,0 +1,63 @@
+name: Muestras de prueba (draft)
+
+# Prueba manual, sin render y sin publicar: corre las compuertas (tono, texto, cifras,
+# UTM, anti-repeticion) sobre las 4 muestras de la seccion 14, guarda el estado en
+# run/{fecha}/estado.json y manda el storyboard con sus metricas a Telegram.
+# Corre en capa gratuita: no usa ffmpeg, ni render, ni planes de pago.
+
+on:
+  workflow_dispatch:
+    inputs:
+      fecha:
+        description: 'Opcional AAAA-MM-DD (hora de Mexico)'
+        required: false
+        default: ''
+      telegram:
+        description: 'true = manda la vista previa por Telegram'
+        required: false
+        default: 'true'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cybershield-muestras
+  cancel-in-progress: false
+
+jobs:
+  muestras:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Dependencias Node
+        run: npm ci --no-audit --no-fund
+
+      - name: Pruebas de las compuertas
+        run: npm test
+
+      - name: Correr las 4 muestras
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          ARGS=()
+          if [ -n "${{ inputs.fecha }}" ]; then ARGS+=(--fecha "${{ inputs.fecha }}"); fi
+          if [ "${{ inputs.telegram }}" = "false" ]; then ARGS+=(--sin-telegram); fi
+          node src/cli.mjs muestras "${ARGS[@]}"
+
+      - name: Guardar estado y muestras como artefacto (14 dias)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: muestras-${{ github.run_id }}
+          path: run/**
+          retention-days: 14
+          if-no-files-found: ignore

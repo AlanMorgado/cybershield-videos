@@ -2,7 +2,12 @@ timezone: America/Mexico_City
 
 # draft: sube los videos como borrador (Buffer saveToDraft, Zernio isDraft).
 # schedule: programa de verdad segun los slots de abajo.
-publish_mode: schedule
+publish_mode: draft
+
+# Precios: por defecto no aparecen en el guion ni en pantalla (seccion 6).
+# Solo con mostrar_precio: true se muestra el precio del servicio promovido,
+# tal cual en claims.json, como etiqueta mono en el capitulo de solucion y nunca en el CTA.
+mostrar_precio: false
 
 brand:
   name: CyberShield TI
