@@ -288,13 +288,13 @@
     },
     "muestras": {
       "ok": 4,
-      "at": "2026-12-30T23:28:32.371Z",
+      "at": "2026-12-30T23:29:02.552Z",
       "total": 4
     }
   },
   "fecha": "2026-12-30",
   "creado": "2026-12-30T23:22:03.311Z",
-  "actualizado": "2026-12-30T23:28:32.371Z",
+  "actualizado": "2026-12-30T23:29:02.552Z",
   "temaDelDia": {
     "tema": "correo falso que si abrio el equipo",
     "servicio": "Ciberseguridad empresarial",
@@ -318,5 +318,31 @@
       }
     ],
     "ventanaDias": 14
-  }
+  },
+  "envios": [
+    {
+      "at": "2026-12-30T23:29:01.639Z",
+      "muestra": "muestra_alerta",
+      "canal": "telegram",
+      "caracteres": 2135
+    },
+    {
+      "at": "2026-12-30T23:29:02.056Z",
+      "muestra": "muestra_solucion",
+      "canal": "telegram",
+      "caracteres": 2119
+    },
+    {
+      "at": "2026-12-30T23:29:02.298Z",
+      "muestra": "muestra_comparativa",
+      "canal": "telegram",
+      "caracteres": 2066
+    },
+    {
+      "at": "2026-12-30T23:29:02.551Z",
+      "muestra": "muestra_confianza",
+      "canal": "telegram",
+      "caracteres": 2135
+    }
+  ]
 }

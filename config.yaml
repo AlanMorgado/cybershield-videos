@@ -2,7 +2,7 @@ timezone: America/Mexico_City
 
 # draft: sube los videos como borrador (Buffer saveToDraft, Zernio isDraft).
 # schedule: programa de verdad segun los slots de abajo.
-publish_mode: draft
+publish_mode: schedule
 
 # Precios: por defecto no aparecen en el guion ni en pantalla (seccion 6).
 # Solo con mostrar_precio: true se muestra el precio del servicio promovido,
