@@ -51,8 +51,8 @@ Tiempos: `generar.yml` de hoy 12.2 min (render 231 s, total 263.7 s, video de 26
 
 | Recurso | Limite gratuito | Consumido hoy | Estado |
 | --- | --- | --- | --- |
-| GitHub Actions (repo publico) | ilimitado | 1,729.5 min en 12 runs (bot 1,379.7 · generar 13.3 · muestras 1.3) | sin plan de pago |
-| GitHub Actions si el repo fuera privado | 2,000 min/mes | proyeccion ~51,900 min/mes | **alerta**: el bot de long polling es el 80% del consumo |
+| GitHub Actions (repo publico) | ilimitado | 1,729.5 min en 12 runs (bot 1,714.9 · generar 13.3 · muestras 1.3) | sin plan de pago |
+| GitHub Actions si el repo fuera privado | 2,000 min/mes | proyeccion ~51,885 min/mes | **alerta**: el bot de long polling es el 99% del consumo |
 | RSS (5 feeds) | gratis | 5 peticiones, 85 titulares de 14 dias | WeLiveSecurity ES sin elementos |
 | LLM (Google AI Studio) | capa gratuita | 825 tokens, 11.5 s en el guion de hoy | sin cambios |
 | TTS | gratis | 1 peticion (perfil J) | sin cambios |
