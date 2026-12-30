@@ -1355,7 +1355,7 @@
           "music": "fran-ruiz-ways-501150.mp3",
           "networks": {
             "linkedin": {
-              "status": "PROGRAMADO",
+              "status": "PUBLICADO",
               "plannedAt": "2026-12-30T15:15:00.000Z",
               "plannedDate": "2026-12-30",
               "plannedTime": "09:15",
@@ -1364,12 +1364,13 @@
               "postId": "6b351d4b0ddb17bb3ee9e5a4",
               "channelId": "6b26d91fb77058c0402974c3",
               "channelName": "cybershield-ti",
-              "providerStatus": "scheduled",
+              "providerStatus": "sent",
               "submittedAt": "2026-12-30T15:03:39.389Z",
-              "checkedAt": "2026-12-30T15:09:29.960Z"
+              "checkedAt": "2026-12-30T15:19:46.975Z",
+              "postUrl": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7544058649556504576"
             },
             "facebook": {
-              "status": "PROGRAMADO",
+              "status": "PUBLICADO",
               "plannedAt": "2026-12-30T15:15:00.000Z",
               "plannedDate": "2026-12-30",
               "plannedTime": "09:15",
@@ -1378,9 +1379,10 @@
               "postId": "6b351d4c0ddb17bb3ee9eb35",
               "channelId": "6b26e23bb77058c04029ca18",
               "channelName": "Consultoría TI",
-              "providerStatus": "scheduled",
+              "providerStatus": "sent",
               "submittedAt": "2026-12-30T15:03:41.188Z",
-              "checkedAt": "2026-12-30T15:09:30.049Z"
+              "checkedAt": "2026-12-30T15:19:47.034Z",
+              "postUrl": "https://www.facebook.com/reel/1890154688788563/"
             },
             "instagram": {
               "status": "PROGRAMADO",
@@ -1392,9 +1394,9 @@
               "postId": "6b351d4e0ddb17bb3ee9ec73",
               "channelId": "6b26d6afb77058c040294efe",
               "channelName": "cybershieldti",
-              "providerStatus": "scheduled",
+              "providerStatus": "sending",
               "submittedAt": "2026-12-30T15:03:43.162Z",
-              "checkedAt": "2026-12-30T15:09:30.132Z"
+              "checkedAt": "2026-12-30T15:19:47.094Z"
             },
             "youtube": {
               "status": "PUBLICADO",
@@ -1421,9 +1423,9 @@
               "postId": "6b351d572911e34632af3d95",
               "accountId": "6b26e3d65136f6798fc3bfdb",
               "channelName": "cybershield.ti",
-              "providerStatus": "pending",
+              "providerStatus": "uploading",
               "submittedAt": "2026-12-30T15:03:53.221Z",
-              "checkedAt": "2026-12-30T15:09:31.007Z"
+              "checkedAt": "2026-12-30T15:19:47.429Z"
             }
           },
           "fileId": "BAACAgEAAxkDAANxazP87M8YKrRMkZ97qXJyMLeQbmQAAskJAALk4KFFP_jC1sRs0uc9BA",
