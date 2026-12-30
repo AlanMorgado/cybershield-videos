@@ -1366,7 +1366,7 @@
               "channelName": "cybershield-ti",
               "providerStatus": "scheduled",
               "submittedAt": "2026-12-30T15:03:39.389Z",
-              "checkedAt": "2026-12-30T15:04:21.879Z"
+              "checkedAt": "2026-12-30T15:09:29.960Z"
             },
             "facebook": {
               "status": "PROGRAMADO",
@@ -1380,7 +1380,7 @@
               "channelName": "Consultoría TI",
               "providerStatus": "scheduled",
               "submittedAt": "2026-12-30T15:03:41.188Z",
-              "checkedAt": "2026-12-30T15:04:21.937Z"
+              "checkedAt": "2026-12-30T15:09:30.049Z"
             },
             "instagram": {
               "status": "PROGRAMADO",
@@ -1394,10 +1394,10 @@
               "channelName": "cybershieldti",
               "providerStatus": "scheduled",
               "submittedAt": "2026-12-30T15:03:43.162Z",
-              "checkedAt": "2026-12-30T15:04:22.004Z"
+              "checkedAt": "2026-12-30T15:09:30.132Z"
             },
             "youtube": {
-              "status": "PROGRAMADO",
+              "status": "PUBLICADO",
               "plannedAt": "2026-12-30T15:15:00.000Z",
               "plannedDate": "2026-12-30",
               "plannedTime": "09:15",
@@ -1406,9 +1406,10 @@
               "postId": "6b351d54180cba327ce72f95",
               "accountId": "6b26e2f05dae411b58385e44",
               "channelName": "cybershieldti",
-              "providerStatus": "pending",
+              "providerStatus": "published",
               "submittedAt": "2026-12-30T15:03:49.876Z",
-              "checkedAt": "2026-12-30T15:04:22.260Z"
+              "checkedAt": "2026-12-30T15:09:30.757Z",
+              "postUrl": "https://www.youtube.com/watch?v=9WJ2GJViILI"
             },
             "tiktok": {
               "status": "PROGRAMADO",
@@ -1422,7 +1423,7 @@
               "channelName": "cybershield.ti",
               "providerStatus": "pending",
               "submittedAt": "2026-12-30T15:03:53.221Z",
-              "checkedAt": "2026-12-30T15:04:22.554Z"
+              "checkedAt": "2026-12-30T15:09:31.007Z"
             }
           },
           "fileId": "BAACAgEAAxkDAANxazP87M8YKrRMkZ97qXJyMLeQbmQAAskJAALk4KFFP_jC1sRs0uc9BA",
