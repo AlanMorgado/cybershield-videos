@@ -167,7 +167,9 @@ export async function generarGuionV2({ cfg, tema, historial, fecha, intentosMax 
       const cortos = guion.capitulos
         .filter((c) => c.plantilla !== 'cta_button' && palabras(c.voz).length < 16)
         .map((c) => `${c.nombre} (${c.plantilla}) tiene ${palabras(c.voz).length} palabras: necesita DOS frases de 8 a 14 palabras`);
-      const todos = [...gate.problemas, ...repeticion.problemas, ...cortos];
+      const primera = sentenceSplit(guion.capitulos[0]?.voz ?? '')[0] ?? '';
+      const ganchoLargo = palabras(primera).length > 8 ? [`el gancho tiene ${palabras(primera).length} palabras: la primera frase debe tener EXACTAMENTE 8`] : [];
+      const todos = [...gate.problemas, ...repeticion.problemas, ...cortos, ...ganchoLargo];
       logger.info(`guion v2: ${guion.capitulos.map((c) => `${c.plantilla}:${palabras(c.voz).length}p/${c.duracion_s}s`).join(' ')} · total ${gate.metricas.duracionTotal} s`);
       if (!todos.length) {
         logger.info(`guion v2 ok: ${guion.capitulos.length} capitulos, ${gate.metricas.duracionTotal} s, ${gate.metricas.palabrasPorFrase.promedio} palabras/frase, tokens/s ${metrics?.tokensPerSecond ?? 'n/d'}`);
