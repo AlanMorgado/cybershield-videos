@@ -109,6 +109,23 @@ Codigo nuevo: `remotion/v2/` (tokens, Marco, 8 plantillas, Video, Root), `src/mu
 
 Borrado en local: `out/` (66 MB de renders de prueba), `logs/` (6 MB), `tools/`, `node_modules/` (788 MB con el navegador de Remotion) y `src/__pycache__`. La carpeta del proyecto queda solo con el codigo y el estado versionado; si algun dia hace falta correr algo local, `npm ci` y `python -m pip install -r requirements.txt` lo reconstruyen.
 
+### Anexo 4: red de seguridad del guion (motor v2 listo para el diario)
+
+El LLM es irregular con las longitudes (a veces escribe frases de 7 palabras o pantallas que no son literales). Por eso el flujo diario ahora tiene dos redes deterministas:
+
+1. **Reparacion de pantalla**: si un fragmento no es literal de su linea de voz, se sustituye por un pedazo literal de 2 a 6 palabras de la misma frase.
+2. **Guion de respaldo**: si los 3 intentos del LLM fallan la compuerta, se usa un guion validado con el mismo tema, servicio, anclas y CTA (aperturas de 8 palabras rotadas por fecha). Pasa por la misma compuerta de tono y el mismo anti-repeticion.
+
+Ensayos en la nube con el commit final (`dd59325`):
+
+| Run | Resultado |
+| --- | --- |
+| `52874637731` | LLM en el intento 1: 7 capitulos, 32.09 s, 2.73 MB, -14.04 LUFS, render 42.1 s |
+| `52876718008` | `npm test` en la nube: **43/43** (incluye el guion de respaldo para los 17 servicios del banco) |
+| `52876941700` | LLM fallo 3 intentos → **guion de respaldo**: 5 capitulos, 35.05 s, 2.61 MB, -14.05 LUFS, pico -1.63 dBTP, contraste de tokens min 7.04, render 68 s, total 118 s |
+
+Con esto el video diario sale siempre: con LLM cuando cumple, con el respaldo cuando no. Lo unico que cambia en el respaldo es que es mas generico que un guion escrito por el LLM.
+
 ### Estado de publicacion
 
 - 2026-12-28 y 2026-12-29: PUBLICADO en las 5 redes.
