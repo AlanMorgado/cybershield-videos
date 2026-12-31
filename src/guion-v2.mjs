@@ -159,6 +159,7 @@ export async function generarGuionV2({ cfg, tema, historial, fecha, intentosMax 
         system: buildSystemPromptV2(),
         user: buildUserPromptV2(cfg, tema, { tendencia: tema.tendencia, evitar, problemas }),
         temperature: temperatura,
+        maxTokens: 2200, // 7 capitulos + 5 descripciones no caben en el limite por omision
         schema: scriptSchemaV2(),
       });
       const guion = normalizarGuionV2(data, { cfg, tema, id: `video_${fecha}`, fecha });

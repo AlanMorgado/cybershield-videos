@@ -164,9 +164,10 @@ async function requestModel(s, model, input) {
  * Pide un JSON al modelo. Usa el endpoint compatible con OpenAI de Google AI Studio
  * (Gemma 4 por defecto) con reintentos y respaldo a un modelo Flash-Lite gratuito.
  */
-export async function chatJson(cfg, { system, user, temperature = null }) {
+export async function chatJson(cfg, { system, user, temperature = null, maxTokens = null }) {
   const s = settings(cfg);
   if (!s.apiKey) throw new UserFacingError('Falta GOOGLE_AI_STUDIO_API_KEY en los secretos.');
+  if (maxTokens) s.maxTokens = Number(maxTokens);
   const input = { system, user, temperature: temperature ?? s.temperature };
   const models = [s.model, s.fallbackModel].filter((m, i, arr) => m && arr.indexOf(m) === i);
   let lastError = null;
