@@ -1,4 +1,4 @@
-﻿import { localToIso, minutesOfTime, weekdayName } from './dates.mjs';
+import { localToIso, minutesOfTime, weekdayName } from './dates.mjs';
 import { buildPendingItems, ensureRecord } from './inventory.mjs';
 import { planLine, reportLines } from './lines.mjs';
 import { createLogger } from './logger.mjs';
@@ -21,39 +21,39 @@ export function pendingItems(ctx, extras = []) {
 
 export function kbPending(dateStr, index, cfg) {
   return inlineKeyboard([
-    [{ text: 'ðŸ“¤ Publicar ahora', data: `pn|now|${dateStr}|${index}` }],
-    [{ text: `ðŸ—“ Programar maÃ±ana ${publishTimeLabel(cfg)}`, data: `pn|next|${dateStr}|${index}` }],
-    [{ text: 'ðŸ—‘ Descartar', data: `pn|dis|${dateStr}|${index}` }],
+    [{ text: '📤 Publicar ahora', data: `pn|now|${dateStr}|${index}` }],
+    [{ text: `🗓 Programar mañana ${publishTimeLabel(cfg)}`, data: `pn|next|${dateStr}|${index}` }],
+    [{ text: '🗑 Descartar', data: `pn|dis|${dateStr}|${index}` }],
   ]);
 }
 
 function itemHead(item, cfg) {
   const parts = [weekdayName(item.dateStr), item.dateStr, item.series, item.pillar].filter(Boolean);
-  return `Pendiente Â· ${parts.join(' Â· ')}`;
+  return `Pendiente · ${parts.join(' · ')}`;
 }
 
 export function pendingCaption(item, cfg) {
   const lines = [itemHead(item, cfg), item.title];
   if (item.previousFormat) lines.push('Formato anterior (sin audio de marca)');
-  lines.push(`ðŸ“¤ Publicar ahora lo programa en las 5 redes (unos ${Number(cfg.publish_delay_minutes ?? 10)} min despuÃ©s).`);
+  lines.push(`📤 Publicar ahora lo programa en las 5 redes (unos ${Number(cfg.publish_delay_minutes ?? 10)} min después).`);
   lines.push('Pendiente en:');
-  for (const p of item.pendientes) lines.push(`â€¢ ${p.network}: ${p.reason}`);
-  lines.push('', `ðŸ—“ Programar maÃ±ana lo pasa al siguiente dÃ­a de publicaciÃ³n a las ${publishTimeLabel(cfg)}. ðŸ—‘ Descartar lo quita de la lista.`);
+  for (const p of item.pendientes) lines.push(`⬢ ${p.network}: ${p.reason}`);
+  lines.push('', `🗓 Programar mañana lo pasa al siguiente día de publicación a las ${publishTimeLabel(cfg)}. 🗑 Descartar lo quita de la lista.`);
   const text = lines.join('\n');
-  return text.length > 1024 ? `${text.slice(0, 1023)}â€¦` : text;
+  return text.length > 1024 ? `${text.slice(0, 1023)}⬦` : text;
 }
 
 export function pendingSummaryText(items, cfg) {
   const lines = [`Pendientes por resolver: ${items.length}`, ''];
   items.forEach((item, i) => {
-    const head = [weekdayName(item.dateStr), item.dateStr, item.series].filter(Boolean).join(' Â· ');
-    lines.push(`${i + 1}) ${head} â€” ${item.title}`);
+    const head = [weekdayName(item.dateStr), item.dateStr, item.series].filter(Boolean).join(' · ');
+    lines.push(`${i + 1}) ${head} · ${item.title}`);
     lines.push(`   ${item.pendientes.map((p) => `${p.network}: ${p.reason}`).join('; ')}`);
   });
   lines.push(
     '',
-    `Cada pendiente llega con botones: Publicar ahora, Programar maÃ±ana ${publishTimeLabel(cfg)} y Descartar.`,
-    'Comandos: /pendientes (reenvÃ­a todo) y /estado (resumen del dÃ­a y consumo de minutos).',
+    `Cada pendiente llega con botones: Publicar ahora, Programar mañana ${publishTimeLabel(cfg)} y Descartar.`,
+    'Comandos: /pendientes (reenvía todo) y /estado (resumen del día y consumo de minutos).',
   );
   return lines.join('\n').slice(0, 4000);
 }
@@ -94,8 +94,8 @@ export function pendingKey(item) {
 function resolvedStatusText(ctx, dateStr, index) {
   const video = ctx.state.days?.[dateStr]?.videos?.[String(index)];
   if (!video) return `No hay registro de ${dateStr} video_${index}.`;
-  if (video.status === VIDEO_STATUS.DESCARTADO) return `${dateStr} video_${index} ya estÃ¡ DESCARTADO.`;
-  if (video.status === VIDEO_STATUS.PUBLICADO) return `${dateStr} video_${index} ya estÃ¡ PUBLICADO.`;
+  if (video.status === VIDEO_STATUS.DESCARTADO) return `${dateStr} video_${index} ya está DESCARTADO.`;
+  if (video.status === VIDEO_STATUS.PUBLICADO) return `${dateStr} video_${index} ya está PUBLICADO.`;
   const nets = NETWORKS.map((n) => `${n}: ${video.networks?.[n]?.status ?? 'sin datos'}`).join(', ');
   return `Estado actual de ${dateStr} video_${index}: ${video.status} (${nets}).`;
 }
@@ -151,9 +151,9 @@ function pendingPublishedText(cfg, item, video, target, report, dryRun) {
     `Programado en las 5 redes para ${weekdayName(target.targetDate)} ${target.targetDate} a las ${time} (hora de ${cfg.timezone}).`,
     ...NETWORKS.map((network) => planLine(network, video.networks?.[network])),
   ];
-  if (!target.sameDay) lines.push('', 'Ese dÃ­a ya no se generarÃ¡ un video nuevo.');
+  if (!target.sameDay) lines.push('', 'Ese día ya no se generará un video nuevo.');
   if (report?.publishMode === 'draft' && report?.done?.length) {
-    lines.push('', 'publish_mode: draft (se guarda como borrador; la publicaciÃ³n real se activa con publish_mode: schedule).');
+    lines.push('', 'publish_mode: draft (se guarda como borrador; la publicación real se activa con publish_mode: schedule).');
   }
   lines.push(...reportLines(report, dryRun));
   return lines.join('\n').slice(0, 4000);
@@ -165,14 +165,14 @@ export async function handlePendingAction(ctx, cb, parts) {
   const index = Number(indexStr);
   const item = pendingItems(ctx).find((it) => it.dateStr === dateStr && it.index === index) ?? null;
   if (!item) {
-    await answerCallback(cb.id, 'Ya estÃ¡ resuelto.');
+    await answerCallback(cb.id, 'Ya está resuelto.');
     await sendMessage(ctx.chatId, resolvedStatusText(ctx, dateStr, index));
     await clearMessageKeys(ctx, cb.message?.message_id);
     return;
   }
   const fresh = ctx.state.pendingMessages?.[pendingKey(item)];
   if (fresh && fresh !== cb.message?.message_id) {
-    await answerCallback(cb.id, 'Sigue pendiente: te reenvÃ­o los botones.');
+    await answerCallback(cb.id, 'Sigue pendiente: te reenvío los botones.');
     await sendPendingItem(ctx, item);
     return;
   }
@@ -198,7 +198,7 @@ export async function handlePendingAction(ctx, cb, parts) {
   }
   const target = action === 'now' ? planPendingNow(cfg, { now: ctx.now }) : planPendingNext(cfg, ctx.now);
   if (!target) {
-    await answerCallback(cb.id, 'No hay dÃ­a de publicaciÃ³n disponible.', { alert: true });
+    await answerCallback(cb.id, 'No hay día de publicación disponible.', { alert: true });
     return;
   }
   await answerCallback(cb.id, action === 'now' ? `Publicando para ${target.targetDate}` : `Programado para ${target.targetDate}`);
@@ -217,7 +217,7 @@ export async function handlePendingAction(ctx, cb, parts) {
 export async function sendAllPending(ctx) {
   const items = pendingItems(ctx);
   if (!items.length) {
-    await sendMessage(ctx.chatId, 'No hay pendientes: todo estÃ¡ publicado, programado o descartado.');
+    await sendMessage(ctx.chatId, 'No hay pendientes: todo está publicado, programado o descartado.');
     return 0;
   }
   await sendMessage(ctx.chatId, pendingSummaryText(items, ctx.cfg));
@@ -253,8 +253,8 @@ function recordatorioTexto(item, numero, maximo, cfg) {
   const horas = Number(cfg.pendientes?.intervalo_recordatorio_min ?? 120) / 60;
   return [
     `Recordatorio ${numero}/${maximo}: ${item.title}`,
-    `La ventana de publicaciÃ³n de hoy ya cerrÃ³. Publica con ðŸ“¤ Publicar ahora o muÃ©velo con ðŸ—“ Programar maÃ±ana ${publishTimeLabel(cfg)}.`,
-    restantes ? `Quedan ${restantes} recordatorio(s), uno cada ${horas} h.` : 'Es el Ãºltimo recordatorio: si no se publica, pasa solo al siguiente dÃ­a de publicaciÃ³n.',
+    `La ventana de publicación de hoy ya cerró. Publica con 📤 Publicar ahora o muévelo con 🗓 Programar mañana ${publishTimeLabel(cfg)}.`,
+    restantes ? `Quedan ${restantes} recordatorio(s), uno cada ${horas} h.` : 'Es el último recordatorio: si no se publica, pasa solo al siguiente día de publicación.',
   ].join('\n');
 }
 
@@ -324,9 +324,9 @@ export async function remindPending(ctx, extras = []) {
           ctx.chatId,
           [
             `Se agotaron los ${maximo} recordatorios de ${item.title}.`,
-            `Pasa al siguiente dÃ­a de publicaciÃ³n: ${weekdayName(target.targetDate)} ${target.targetDate} a las ${publishTimeLabel(cfg)}.`,
-            `El contador se reinicia: maÃ±ana el aviso previo es a las ${avisoPrevioLabel(cfg)} y los recordatorios solo despuÃ©s de la ventana de publicaciÃ³n.`,
-            'Ese dÃ­a ya no se genera un video nuevo.',
+            `Pasa al siguiente día de publicación: ${weekdayName(target.targetDate)} ${target.targetDate} a las ${publishTimeLabel(cfg)}.`,
+            `El contador se reinicia: mañana el aviso previo es a las ${avisoPrevioLabel(cfg)} y los recordatorios solo después de la ventana de publicación.`,
+            'Ese día ya no se genera un video nuevo.',
           ].join('\n'),
         );
         const messageId = ctx.state.pendingMessages?.[key];

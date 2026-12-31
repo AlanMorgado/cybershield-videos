@@ -12,8 +12,8 @@ mostrar_precio: false
 brand:
   name: CyberShield TI
   site: cybershieldti.net
-  tagline: "Tu informaciÃ³n, nuestra prioridad"
-  cta: "Agenda tu diagnÃ³stico gratuito"
+  tagline: "Tu información, nuestra prioridad"
+  cta: "Agenda tu diagnóstico gratuito"
   # Si se llena, el guion se rechaza cuando aparece este nombre (consultor).
   consultant_name: ""
 
@@ -32,47 +32,47 @@ calendar:
   thu:
     label: JUEVES
     series: alerta
-    pillar: "Seguridad InformÃ¡tica"
+    pillar: "Seguridad Informática"
   fri:
     label: VIERNES
     series: diagnostico
-    pillar: "Soporte y ConsultorÃ­a"
+    pillar: "Soporte y Consultoría"
   sat:
     label: SABADO
     series: [mito_realidad, pregunta_semana]
     pillar: rotate
 
 pillars:
-  - Seguridad InformÃ¡tica
+  - Seguridad Informática
   - Soluciones en la Nube
   - Infraestructura de TI
-  - Soporte y ConsultorÃ­a
+  - Soporte y Consultoría
 
 series:
   alerta:
     theme: "Alerta de la semana"
     mood: tenso
-    angle: "Explica un riesgo real y frecuente para empresas en MÃ©xico y una acciÃ³n concreta. Usa un ejemplo hipotÃ©tico con Â«imaginaÂ» y cita claims.json. Sin precios ni cifras inventadas."
+    angle: "Explica un riesgo real y frecuente para empresas en México y una acción concreta. Usa un ejemplo hipotético con «imagina» y cita claims.json. Sin precios ni cifras inventadas."
   tip:
-    theme: "Tip prÃ¡ctico"
+    theme: "Tip práctico"
     mood: ligero
-    angle: "Da un tip que una empresa pueda aplicar esta semana en la nube (respaldo, control de accesos, correo empresarial, carpetas compartidas). Ejemplo hipotÃ©tico y claims.json."
+    angle: "Da un tip que una empresa pueda aplicar esta semana en la nube (respaldo, control de accesos, correo empresarial, carpetas compartidas). Ejemplo hipotético y claims.json."
   red_asistida:
-    theme: "AsÃ­ funciona Red Asistida"
+    theme: "Así funciona Red Asistida"
     mood: futurista
-    angle: "Explica cÃ³mo funciona Red Asistida con IA: revisiÃ³n con IA y criterio humano, hallazgos por prioridad, autorizaciÃ³n por escrito, dos modalidades (sobre la infraestructura del cliente o a distancia desde MÃ©xico) y sin comprar equipo. Claims R01 a R13."
+    angle: "Explica cómo funciona Red Asistida con IA: revisión con IA y criterio humano, hallazgos por prioridad, autorización por escrito, dos modalidades (sobre la infraestructura del cliente o a distancia desde México) y sin comprar equipo. Claims R01 a R13."
   diagnostico:
-    theme: "DiagnÃ³stico gratuito"
+    theme: "Diagnóstico gratuito"
     mood: confiable
-    angle: "Invita al diagnÃ³stico gratuito: revisamos tu operaciÃ³n sin tocar nada, respuesta en un mÃ¡ximo de un dÃ­a hÃ¡bil y propuesta con alcance y precio por escrito, sin compromiso. Claims B04, B05, B06, G01, B18 a B21."
+    angle: "Invita al diagnóstico gratuito: revisamos tu operación sin tocar nada, respuesta en un máximo de un día hábil y propuesta con alcance y precio por escrito, sin compromiso. Claims B04, B05, B06, G01, B18 a B21."
   mito_realidad:
     theme: "Mito o realidad"
     mood: ligero
-    angle: "Desmiente un mito comÃºn de ciberseguridad para dueÃ±os de empresa con un ejemplo hipotÃ©tico, sin cifras ni estadÃ­sticas. Claims B12 a B17."
+    angle: "Desmiente un mito común de ciberseguridad para dueños de empresa con un ejemplo hipotético, sin cifras ni estadísticas. Claims B12 a B17."
   pregunta_semana:
     theme: "Pregunta de la semana"
     mood: ligero
-    angle: "Responde una duda frecuente de un dueÃ±o de negocio (respaldos, correos falsos, contraseÃ±as, planes). Ejemplo hipotÃ©tico y claims.json."
+    angle: "Responde una duda frecuente de un dueño de negocio (respaldos, correos falsos, contraseñas, planes). Ejemplo hipotético y claims.json."
 
 # Publicacion desde Telegram: al tocar Publicar se programa en las 5 redes a los pocos minutos.
 publish_delay_minutes: 10
