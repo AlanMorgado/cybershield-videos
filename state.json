@@ -2276,6 +2276,345 @@
         "pillar": "Infraestructura de TI",
         "pillarIndex": null
       }
+    },
+    "2026-12-31": {
+      "videos": {
+        "1": {
+          "index": 1,
+          "status": "GENERADO",
+          "seriesId": "alerta",
+          "series": "Servidores",
+          "pillar": "Seguridad Informática",
+          "title": "Servidor sin actualizar en produccion: que revisar en tu operacion",
+          "video": "out/2026-12-31/video_1.mp4",
+          "metadata": "out/2026-12-31/video_1.json",
+          "meta": {
+            "date": "2026-12-31",
+            "index": 1,
+            "weekday": "thu",
+            "weekdayLabel": "JUEVES",
+            "isoWeek": 53,
+            "seriesId": "alerta",
+            "series": "Servidores",
+            "theme": "servidor sin actualizar en produccion",
+            "pillar": "Seguridad Informática",
+            "service": "Servidores",
+            "motor": "v2",
+            "respaldo": true,
+            "title": "Servidor sin actualizar en produccion: que revisar en tu operacion",
+            "youtubeTitle": "Servidor sin actualizar en produccion: que revisar en tu operacion",
+            "hookLine": "Servidor sin actualizar",
+            "hook": "Esto ocurre dentro de una operacion sin revision.",
+            "points": [
+              "Servidor sin actualizar en produccion puede pasar sin aviso.",
+              "Imagina que esto sigue igual durante seis meses.",
+              "Nadie mide el avance ni el efecto en tu operacion."
+            ],
+            "cta": "Agenda tu diagnóstico gratuito en cybershieldti.net",
+            "claims": [
+              "I04",
+              "B19",
+              "B13",
+              "B12",
+              "B14",
+              "B04"
+            ],
+            "tagline": "Tu información, nuestra prioridad",
+            "site": "cybershieldti.net",
+            "hashtags": [
+              "#ciberseguridad",
+              "#empresas",
+              "#soporte",
+              "#respaldo"
+            ],
+            "narration": "Esto ocurre dentro de una operacion sin revision. Servidor sin actualizar en produccion puede pasar sin aviso. Imagina que esto sigue igual durante seis meses. Nadie mide el avance ni el efecto en tu operacion. Revisamos tu operacion y ordenamos los riesgos por prioridad. Tu autorizas por escrito antes de cualquier cambio. Compromisos por escrito en cada servicio y cada plan. Firmamos un acuerdo de confidencialidad antes de revisar. Agenda tu diagnóstico gratuito en cybershieldti.net. Cobertura en todo México.",
+            "descriptions": {
+              "linkedin": "Servidor sin actualizar en produccion: que revisar en tu operacion. Agenda tu diagnóstico gratuito en cybershieldti.net\n\nAgenda tu diagnóstico gratuito: https://cybershieldti.net/servicios/administracion-de-servidores?utm_source=linkedin&utm_medium=social&utm_campaign=servidor-sin-actualizar-en-produccion&utm_content=video_1&mx=1\n\n#ciberseguridad #empresas #soporte #respaldo",
+              "facebook": "Servidor sin actualizar en produccion: que revisar en tu operacion. Agenda tu diagnóstico gratuito en cybershieldti.net\n\nAgenda tu diagnóstico gratuito: https://cybershieldti.net/servicios/administracion-de-servidores?utm_source=facebook&utm_medium=social&utm_campaign=servidor-sin-actualizar-en-produccion&utm_content=video_1&mx=1\n\n#ciberseguridad #empresas #soporte #respaldo",
+              "instagram": "Servidor sin actualizar en produccion: que revisar en tu operacion. Agenda tu diagnóstico gratuito en cybershieldti.net\n\nAgenda tu diagnóstico gratuito: https://cybershieldti.net/servicios/administracion-de-servidores?utm_source=instagram&utm_medium=social&utm_campaign=servidor-sin-actualizar-en-produccion&utm_content=video_1&mx=1\n\n#ciberseguridad #empresas #soporte #respaldo",
+              "youtube": "Servidor sin actualizar en produccion: que revisar en tu operacion. Agenda tu diagnóstico gratuito en cybershieldti.net\n\nAgenda tu diagnóstico gratuito: https://cybershieldti.net/servicios/administracion-de-servidores?utm_source=youtube&utm_medium=social&utm_campaign=servidor-sin-actualizar-en-produccion&utm_content=video_1&mx=1\n\n#ciberseguridad #empresas #soporte #respaldo",
+              "tiktok": "Servidor sin actualizar en produccion: que revisar en tu operacion. Agenda tu diagnóstico gratuito en cybershieldti.net\n\nAgenda tu diagnóstico gratuito: https://cybershieldti.net/servicios/administracion-de-servidores?utm_source=tiktok&utm_medium=social&utm_campaign=servidor-sin-actualizar-en-produccion&utm_content=video_1&mx=1\n\n#ciberseguridad #empresas #soporte #respaldo"
+            },
+            "links": {
+              "linkedin": "https://cybershieldti.net/servicios/administracion-de-servidores?utm_source=linkedin&utm_medium=social&utm_campaign=servidor-sin-actualizar-en-produccion&utm_content=video_1&mx=1",
+              "facebook": "https://cybershieldti.net/servicios/administracion-de-servidores?utm_source=facebook&utm_medium=social&utm_campaign=servidor-sin-actualizar-en-produccion&utm_content=video_1&mx=1",
+              "instagram": "https://cybershieldti.net/servicios/administracion-de-servidores?utm_source=instagram&utm_medium=social&utm_campaign=servidor-sin-actualizar-en-produccion&utm_content=video_1&mx=1",
+              "youtube": "https://cybershieldti.net/servicios/administracion-de-servidores?utm_source=youtube&utm_medium=social&utm_campaign=servidor-sin-actualizar-en-produccion&utm_content=video_1&mx=1",
+              "tiktok": "https://cybershieldti.net/servicios/administracion-de-servidores?utm_source=tiktok&utm_medium=social&utm_campaign=servidor-sin-actualizar-en-produccion&utm_content=video_1&mx=1"
+            },
+            "stock": null,
+            "tema": {
+              "escenario": "servidor sin actualizar en produccion",
+              "dominio": "infraestructura",
+              "origen": "tendencia",
+              "tendencia": {
+                "titulo": "NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries",
+                "fuente": "The Hacker News",
+                "fecha": "2026-12-31",
+                "enlace": "https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html"
+              }
+            },
+            "storyboard": {
+              "texto": "Tema: servidor sin actualizar en produccion · servicio Servidores · origen tendencia\nTendencia: NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries (The Hacker News 2026-12-31)\n\nLo que se dice -> lo que se ve (escena simulada y etiquetas, sin guion en pantalla):\n0.0-6.5 s · respaldo_restauracion [chip SIMULACIÓN]\n   voz: Esto ocurre dentro de una operacion sin revision. Servidor sin actualizar en produccion puede pasar sin aviso.\n   etiquetas: \"Servidor sin actualizar\"\n   ancla: I04, B19\n6.5-13.0 s · servidor_estado [chip SIMULACIÓN]\n   voz: Imagina que esto sigue igual durante seis meses. Nadie mide el avance ni el efecto en tu operacion.\n   etiquetas: \"seis meses\" · \"operacion\"\n   ancla: I04\n13.0-19.5 s · accesos_mfa [chip SIMULACIÓN]\n   voz: Revisamos tu operacion y ordenamos los riesgos por prioridad. Tu autorizas por escrito antes de cualquier cambio.\n   etiquetas: \"riesgos por prioridad\" · \"autorizas\"\n   ancla: I04, B19, B13\n19.5-26.0 s · phishing_correo [chip SIMULACIÓN]\n   voz: Compromisos por escrito en cada servicio y cada plan. Firmamos un acuerdo de confidencialidad antes de revisar.\n   etiquetas: \"cada plan\" · \"confidencialidad\"\n   ancla: B12, B14\n26.0-31.0 s · cta_cierre\n   voz: Agenda tu diagnóstico gratuito en cybershieldti.net. Cobertura en todo México.\n   etiquetas: \"diagnóstico gratuito\"\n   ancla: B04\n\nCTA: Agenda tu diagnóstico gratuito en cybershieldti.net -> /diagnostico-gratuito",
+              "escenas": [
+                {
+                  "escena": "respaldo_restauracion",
+                  "nombre": "Alerta",
+                  "voz": "Esto ocurre dentro de una operacion sin revision. Servidor sin actualizar en produccion puede pasar sin aviso.",
+                  "etiquetas": [
+                    "Servidor sin actualizar"
+                  ],
+                  "chip": "SIMULACIÓN",
+                  "ancla": [
+                    "I04",
+                    "B19"
+                  ],
+                  "duracion": 6.5
+                },
+                {
+                  "escena": "servidor_estado",
+                  "nombre": "Contexto",
+                  "voz": "Imagina que esto sigue igual durante seis meses. Nadie mide el avance ni el efecto en tu operacion.",
+                  "etiquetas": [
+                    "seis meses",
+                    "operacion"
+                  ],
+                  "chip": "SIMULACIÓN",
+                  "ancla": [
+                    "I04"
+                  ],
+                  "duracion": 6.5
+                },
+                {
+                  "escena": "accesos_mfa",
+                  "nombre": "Solucion",
+                  "voz": "Revisamos tu operacion y ordenamos los riesgos por prioridad. Tu autorizas por escrito antes de cualquier cambio.",
+                  "etiquetas": [
+                    "riesgos por prioridad",
+                    "autorizas"
+                  ],
+                  "chip": "SIMULACIÓN",
+                  "ancla": [
+                    "I04",
+                    "B19",
+                    "B13"
+                  ],
+                  "duracion": 6.5
+                },
+                {
+                  "escena": "phishing_correo",
+                  "nombre": "Confianza",
+                  "voz": "Compromisos por escrito en cada servicio y cada plan. Firmamos un acuerdo de confidencialidad antes de revisar.",
+                  "etiquetas": [
+                    "cada plan",
+                    "confidencialidad"
+                  ],
+                  "chip": "SIMULACIÓN",
+                  "ancla": [
+                    "B12",
+                    "B14"
+                  ],
+                  "duracion": 6.5
+                },
+                {
+                  "escena": "cta_cierre",
+                  "nombre": "Cierre",
+                  "voz": "Agenda tu diagnóstico gratuito en cybershieldti.net. Cobertura en todo México.",
+                  "etiquetas": [
+                    "diagnóstico gratuito"
+                  ],
+                  "chip": null,
+                  "ancla": [
+                    "B04"
+                  ],
+                  "duracion": 5
+                }
+              ]
+            },
+            "montaje": {
+              "shots": [
+                {
+                  "escena": "respaldo_restauracion",
+                  "etiquetas": [
+                    "Servidor sin actualizar"
+                  ],
+                  "chip": "SIMULACIÓN",
+                  "acento": "orange",
+                  "cta": null,
+                  "inicio": 0,
+                  "duracion": 6.9
+                },
+                {
+                  "escena": "servidor_estado",
+                  "etiquetas": [
+                    "seis meses",
+                    "operacion"
+                  ],
+                  "chip": "SIMULACIÓN",
+                  "acento": "orange",
+                  "cta": null,
+                  "inicio": 6.9,
+                  "duracion": 6.49
+                },
+                {
+                  "escena": "accesos_mfa",
+                  "etiquetas": [
+                    "riesgos por prioridad",
+                    "autorizas"
+                  ],
+                  "chip": "SIMULACIÓN",
+                  "acento": "cyan",
+                  "cta": null,
+                  "inicio": 13.39,
+                  "duracion": 6.9
+                },
+                {
+                  "escena": "phishing_correo",
+                  "etiquetas": [
+                    "cada plan",
+                    "confidencialidad"
+                  ],
+                  "chip": "SIMULACIÓN",
+                  "acento": "cyan",
+                  "cta": null,
+                  "inicio": 20.29,
+                  "duracion": 6.64
+                },
+                {
+                  "escena": "cta_cierre",
+                  "etiquetas": [
+                    "diagnóstico gratuito"
+                  ],
+                  "chip": null,
+                  "acento": "cyan",
+                  "cta": "Agenda tu diagnóstico gratuito en cybershieldti.net",
+                  "inicio": 26.93,
+                  "duracion": 5.36
+                }
+              ],
+              "sequence": [
+                "respaldo_restauracion@0s",
+                "servidor_estado@6.9s",
+                "accesos_mfa@13.39s",
+                "phishing_correo@20.29s",
+                "cta_cierre@26.93s"
+              ],
+              "distinctScenes": 5,
+              "durationSeconds": 32.29
+            },
+            "audio": {
+              "voice": "J",
+              "voiceLabel": "J: Gemini TTS (Kore) (gemini gemini-3.8-flash-lite-tts (Kore))",
+              "voiceStats": {
+                "engine": "gemini",
+                "utterances": 1,
+                "durationSeconds": 31.44,
+                "lufs": -20.62,
+                "truePeakDb": -5.19,
+                "normalizeGainDb": 3.49,
+                "postprocess": true
+              },
+              "music": {
+                "file": "assets/audio/musica/alexgrohl-corporate-technology-dreamer-112176.mp3",
+                "title": "alexgrohl-corporate-technology-dreamer-112176.mp3"
+              },
+              "sfx": 15,
+              "mix": {
+                "lufs": -14.01,
+                "truePeak": -1.7,
+                "efectosDb": -18
+              }
+            },
+            "audioFinal": {
+              "lufs": -14.09,
+              "truePeakDb": -1.84
+            },
+            "contactSheet": "out/2026-12-31/contacto.jpg",
+            "contrast": {
+              "texto_sobre_fondo": 19.86,
+              "apoyo_sobre_panel": 7.04,
+              "apoyo_sobre_fondo": 7.66,
+              "naranja_sobre_fondo": 8.97,
+              "cian_sobre_fondo": 11.33,
+              "boton_cian": 11.33
+            },
+            "timeline": {
+              "closingStart": 26.93,
+              "taglineStart": 27.83
+            },
+            "video": "out/2026-12-31/video_1.mp4",
+            "durationSeconds": 32.32,
+            "sizeBytes": 2756138,
+            "validation": {
+              "durationSeconds": 32.32,
+              "width": 1080,
+              "height": 1920,
+              "fps": 30,
+              "audioCodec": "aac",
+              "hasAudio": true,
+              "lufs": -14.09,
+              "truePeakDb": -1.84,
+              "problemas": []
+            },
+            "tone": {
+              "capitulos": 5,
+              "duracionTotal": 31,
+              "palabrasPorFrase": {
+                "promedio": 8.63,
+                "minimo": 8,
+                "maximo": 10,
+                "total": 69
+              },
+              "adjetivosPorSustantivo": 0,
+              "coincidenciasListaProhibida": 0,
+              "afirmacionesRiesgo": 1,
+              "afirmacionesAncladas": 1,
+              "textosEnPantalla": 8,
+              "congruenciaPantalla": 8
+            },
+            "llm": {
+              "label": "gemini-3.5-flash-lite (respaldo gemini-3.5-flash-lite) en Google AI Studio",
+              "tokensPerSecond": null,
+              "intentos": 3
+            },
+            "generadoEn": {
+              "guionSeconds": 6,
+              "renderSeconds": 49.1,
+              "totalSeconds": 82.8
+            },
+            "generatedAt": "2026-12-31T14:15:45.874Z",
+            "dryRun": false
+          },
+          "sizeBytes": 2756138,
+          "durationSeconds": 32.32,
+          "generatedAt": "2026-12-31T14:15:45.874Z",
+          "updatedAt": "2026-12-31T14:15:45.874Z",
+          "regenerations": 0,
+          "music": "alexgrohl-corporate-technology-dreamer-112176.mp3",
+          "networks": {
+            "linkedin": {
+              "status": "NO_SUBIDO"
+            },
+            "facebook": {
+              "status": "NO_SUBIDO"
+            },
+            "instagram": {
+              "status": "NO_SUBIDO"
+            },
+            "youtube": {
+              "status": "NO_SUBIDO"
+            },
+            "tiktok": {
+              "status": "NO_SUBIDO"
+            }
+          }
+        }
+      },
+      "plan": {
+        "seriesId": "alerta",
+        "pillar": "Seguridad Informática",
+        "pillarIndex": null
+      }
     }
   },
   "saturdayPillarIndex": 0,
@@ -2285,7 +2624,8 @@
     "icedavidbeats-trap-beat-exotic-futuristic-trap-beat-night-amp-urban-612680.mp3",
     "amadozapana-corporate-pop-inspiration-314789.mp3",
     "fran-ruiz-ways-501150.mp3",
-    "alex-morgan-synthwave-music-neon-drive-horizon-578508.mp3"
+    "alex-morgan-synthwave-music-neon-drive-horizon-578508.mp3",
+    "alexgrohl-corporate-technology-dreamer-112176.mp3"
   ],
   "telegramOffset": 869161243,
   "voiceProfile": "J",
@@ -2352,5 +2692,38 @@
     "2026-12-28#1": 121,
     "2026-12-29#1": 134
   },
-  "autoGenDate": "2026-12-31"
+  "autoGenDate": "2026-12-31",
+  "historialV2": [
+    {
+      "fecha": "2026-12-31",
+      "id": "video_2026-12-31",
+      "tema": "servidor sin actualizar en produccion",
+      "servicio": "Servidores",
+      "escenario": "servidor sin actualizar en produccion",
+      "gancho": "Esto ocurre dentro de una operacion sin revision.",
+      "frasesClave": [
+        "Esto ocurre dentro de una operacion sin revision.",
+        "Servidor sin actualizar en produccion puede pasar sin aviso.",
+        "Imagina que esto sigue igual durante seis meses.",
+        "Nadie mide el avance ni el efecto en tu operacion."
+      ],
+      "texto": "Esto ocurre dentro de una operacion sin revision. Servidor sin actualizar en produccion puede pasar sin aviso. Imagina que esto sigue igual durante seis meses. Nadie mide el avance ni el efecto en tu operacion. Revisamos tu operacion y ordenamos los riesgos por prioridad. Tu autorizas por escrito antes de cualquier cambio. Compromisos por escrito en cada servicio y cada plan. Firmamos un acuerdo de confidencialidad antes de revisar. Agenda tu diagnóstico gratuito en cybershieldti.net. Cobertura en todo México.",
+      "escenas": [
+        "respaldo_restauracion",
+        "servidor_estado",
+        "accesos_mfa",
+        "phishing_correo",
+        "cta_cierre"
+      ],
+      "secuenciaEscenas": [
+        "respaldo_restauracion:Alerta",
+        "servidor_estado:Contexto",
+        "accesos_mfa:Solucion",
+        "phishing_correo:Confianza",
+        "cta_cierre:Cierre"
+      ],
+      "apertura": "respaldo_restauracion",
+      "resultado": "generado"
+    }
+  ]
 }
