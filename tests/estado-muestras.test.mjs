@@ -1,4 +1,4 @@
-import test from 'node:test';
+﻿import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -106,7 +106,7 @@ test('un fetch bloqueado nunca sobrescribe claims.json con vacios', async () => 
   assert.match(incompleto.motivo, /incompletas/);
 });
 
-test('las 4 muestras pasan compuerta y anti-repeticion y traen UTM valido por red', () => {
+test('las muestras pasan compuerta y anti-repeticion y traen UTM valido por red', () => {
   const claimData = loadClaims();
   const historial = { version: 1, videos: [] };
   for (const guion of MUESTRAS) {

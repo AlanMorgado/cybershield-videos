@@ -25,7 +25,7 @@ export const MUESTRAS = [
       {
         nombre: 'Contexto',
         escena: 'accesos_mfa',
-        voz: 'Imagina que ese enlace pide tu usuario y tu clave. Nadie revisa los accesos que quedaron abiertos.',
+        voz: 'Imagina que ese enlace pide tu usuario y tu clave. Nadie revisa hoy los accesos que quedaron abiertos.',
         etiquetas: ['usuario', 'accesos'],
         chip: 'SIMULACIÓN',
         ancla: ['C02', 'R09'],
