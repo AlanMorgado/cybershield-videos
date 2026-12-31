@@ -90,10 +90,6 @@ export function nextPublicationDate(cfg, fromDateStr) {
   return null;
 }
 
-export function futureDayPlan(cfg, dateStr) {
-  return planForDate(cfg, dateStr);
-}
-
 /**
  * Plan al aprobar (boton Publicar): se programa en las 5 redes a los pocos minutos,
  * cualquier dia y a cualquier hora. Si cruza medianoche, pasa al dia siguiente.

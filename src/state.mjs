@@ -82,7 +82,3 @@ export function getDay(state, dateStr) {
   return state.days[dateStr];
 }
 
-export function getVideo(state, dateStr, index) {
-  return state.days[dateStr]?.videos?.[String(index)] ?? null;
-}
-

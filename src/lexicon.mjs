@@ -22,10 +22,3 @@ export function loadLexicon(cfg) {
   terms.sort((a, b) => b.keys.length - a.keys.length || b.key.length - a.key.length);
   return { terms, keys, fingerprint: `${Math.round(fs.statSync(file).mtimeMs)}` };
 }
-
-export function isKnownAcronym(lexicon, token) {
-  const key = normKey(token);
-  if (!key) return true;
-  if (lexicon.keys.has(key)) return true;
-  return lexicon.keys.has(key.replace(/(es|s)$/, ''));
-}

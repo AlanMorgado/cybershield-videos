@@ -27,7 +27,7 @@ test('la respuesta del LLM se normaliza a un guion que pasa la compuerta', () =>
   const tema = { escenario: 'accesos que nadie revisa', servicio: 'Ciberseguridad empresarial', dominio: 'seguridad', origen: 'banco', tendencia: null };
   const guion = normalizarGuionV2(crudoDeMuestra(MUESTRAS[0]), { cfg, tema, id: 'video_2026-12-31', fecha: '2026-12-31' });
   assert.equal(guion.capitulos[guion.capitulos.length - 1].escena, 'cta_cierre');
-  assert.equal(guion.capitulos[guion.capitulos.length - 1].voz, 'Agenda tu diagnóstico gratuito en cybershieldti.net');
+  assert.ok(guion.capitulos[guion.capitulos.length - 1].voz.startsWith('Agenda tu diagnóstico gratuito en cybershieldti.net'));
   assert.equal(guion.cta.ruta, '/diagnostico-gratuito');
   assert.ok(guion.capitulos.every((c) => c.etiquetas.length >= 1 && c.etiquetas.every((e) => e.split(/\s+/).length <= 3)));
   const gate = analizarGuion(guion, { claimData: loadClaims(), cfg });

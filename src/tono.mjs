@@ -64,6 +64,20 @@ export const CIERRE_PERMITIDO = [
   'Pide tu diagnóstico gratuito',
   'Revisa tu red sin costo',
 ];
+/** Frases de marca que pueden acompanar al CTA en el capitulo de cierre (una sola, al final). */
+export const FRASES_CIERRE = [
+  'Tu información, nuestra prioridad.',
+  'Cobertura en todo México.',
+  'Más de 7 años protegiendo la información.',
+];
+
+/** Voz completa del capitulo de cierre: CTA + frase de marca (sin repetir el CTA). */
+export function lineaCierre(ctaLinea, cfg = null) {
+  const tagline = String(cfg?.brand?.tagline ?? '').trim();
+  const frase = tagline ? (tagline.endsWith('.') ? tagline : `${tagline}.`) : null;
+  const valida = frase && FRASES_CIERRE.includes(frase);
+  return valida && !ctaLinea.includes(frase) ? `${ctaLinea} ${frase}` : ctaLinea;
+}
 export const CHIPS = ['EJEMPLO DEL SITIO', 'SIMULACIÓN'];
 export const MAX_ETIQUETAS = 2;
 export const MAX_PALABRAS_ETIQUETA = 3;
@@ -333,6 +347,14 @@ export function analizarGuion(guion, { claimData, cfg = {}, enlaces = [] } = {})
   if (capCta && Number(capCta.duracion_s) !== ctaDur) problemas.push('la duracion del CTA no coincide con su capitulo');
   const cta = String(guion.cta?.linea ?? '');
   if (!CIERRE_PERMITIDO.includes(cta)) problemas.push(`CTA fuera de las lineas permitidas: "${cta}"`);
+  // El cierre dice el CTA una sola vez y, si agrega algo, debe ser una frase de marca permitida.
+  if (capCta) {
+    const vozCierre = String(capCta.voz ?? '').trim();
+    const resto = vozCierre.startsWith(cta) ? vozCierre.slice(cta.length).trim() : null;
+    if (resto === null) problemas.push('el capitulo de cierre debe empezar con la linea del CTA');
+    else if (resto && !FRASES_CIERRE.includes(resto)) problemas.push(`frase de cierre no permitida: "${resto}"`);
+    if (vozCierre.split(cta).length - 1 > 1) problemas.push('el CTA aparece repetido en el cierre');
+  }
   if (!guion.cta?.ruta || !RUTAS_PERMITIDAS.has(guion.cta.ruta)) problemas.push(`ruta de CTA fuera del mapa: ${guion.cta?.ruta}`);
   revisarContinuo(cta, claimData, problemas);
   revisarPrecios(guion, cfg, claimData, problemas);
@@ -352,7 +374,7 @@ export function analizarGuion(guion, { claimData, cfg = {}, enlaces = [] } = {})
   return { ok: problemas.length === 0, problemas: [...new Set(problemas)], metricas };
 }
 
-/** Linea de voz completa de un guion (para TTS y subtitulos). */
+/** Linea de voz completa de un guion: exactamente lo que dicen los capitulos, sin repetir el cierre. */
 export function vozCompleta(guion) {
-  return [...guion.capitulos.map((c) => c.voz), guion.cta?.linea ?? ''].filter(Boolean).join(' ');
+  return guion.capitulos.map((c) => c.voz).filter(Boolean).join(' ');
 }

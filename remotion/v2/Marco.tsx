@@ -1,7 +1,7 @@
 import type { FC, ReactNode } from 'react';
 import { useEffect, useState } from 'react';
 import { AbsoluteFill, continueRender, delayRender, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
-import { AREA, FONT_MONO, MOTION, T, TIPO } from './tokens';
+import { AREA, MOTION, T, TIPO } from './tokens';
 
 /** Carga Space Grotesk y Space Mono vendorizadas (OFL) antes de capturar fotogramas. */
 export const FuentesV2: FC = () => {
@@ -108,28 +108,6 @@ export const Chip: FC<{ texto: string }> = ({ texto }) => (
   </div>
 );
 
-/** Titular de 2 lineas maximo: la ultima linea siempre va en el color de acento.
- *  Si una linea pasa de 16 caracteres, se encoge para no salir de la zona segura. */
-export const Titular: FC<{ lineas: string[]; acento: string; escala?: number }> = ({ lineas, acento, escala = 1 }) => {
-  const recorte = lineas.slice(0, 2);
-  const largo = Math.max(...recorte.map((l) => l.length), 1);
-  const ajuste = largo > 16 ? Math.max(0.72, 16 / largo) : 1;
-  return (
-    <div style={{ ...TIPO.titular, fontSize: TIPO.titular.fontSize * escala * ajuste, color: T.text, overflowWrap: 'anywhere' }}>
-      {recorte.map((linea, i) => (
-        <div key={i} style={{ color: i === recorte.length - 1 ? acento : T.text }}>
-          {linea}
-        </div>
-      ))}
-    </div>
-  );
-};
-
-/** Divisor fino entre bloques. */
-export const Divisor: FC<{ acento?: string }> = ({ acento }) => (
-  <div style={{ height: 1, width: '100%', backgroundColor: acento ? `${acento}55` : 'rgba(255,255,255,0.10)' }} />
-);
-
 /** Pie: marca y sitio, siempre dentro de la zona segura. */
 export const Pie: FC<{ sitio: string }> = ({ sitio }) => (
   <div
@@ -160,5 +138,3 @@ export const Panel: FC<{ children: ReactNode; style?: React.CSSProperties }> = (
     {children}
   </div>
 );
-
-export const mono = (extra: React.CSSProperties = {}): React.CSSProperties => ({ fontFamily: FONT_MONO, ...extra });

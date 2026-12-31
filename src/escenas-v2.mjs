@@ -59,10 +59,6 @@ export const ESCENA_IDS = ESCENAS.map((e) => e.id);
 export const ESCENA_CIERRE = 'cta_cierre';
 export const ESCENAS_UI = ESCENA_IDS.filter((id) => id !== ESCENA_CIERRE);
 
-export function escenaInfo(id) {
-  return ESCENAS.find((e) => e.id === id) ?? null;
-}
-
 /** Escenas recomendadas para un servicio (en orden); si no hay preferencia, todo el catalogo UI. */
 export function escenasDeServicio(servicio) {
   const propias = ESCENAS.filter((e) => e.servicios.includes(servicio)).map((e) => e.id);

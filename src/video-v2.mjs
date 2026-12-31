@@ -126,7 +126,9 @@ export function copiarFuentes(workDir) {
 }
 
 async function prepararVoz({ cfg, guion, workVideoDir, log }) {
-  const parts = [...guion.capitulos.map((c) => c.voz), guion.cta.linea];
+  // La voz es exactamente lo que dicen los capitulos (el cierre ya es el ultimo capitulo).
+  const parts = guion.capitulos.map((c) => c.voz);
+  if (!parts.length) throw new Error('El guion no tiene capitulos con voz.');
   const intentos = [cfg.voice?.profile ?? 'J', cfg.voice?.fallback_profile ?? 'G', 'C', 'D'].filter((v, i, a) => v && a.indexOf(v) === i);
   let ultimoError = null;
   for (const letra of intentos) {
@@ -173,6 +175,14 @@ export async function producirVideoV2({ cfg, guion, outDir, videoName, workDir =
   log.info(`voz: ${words.length} palabras en ${((Date.now() - started) / 1000).toFixed(1)} s`);
 
   const reparto = repartirPalabras(guion.capitulos, words);
+  // El video nunca puede quedar mas corto que la voz: si sobra audio, se alarga el hold final.
+  const vozEnd = words.length ? words[words.length - 1].end : 0;
+  if (reparto.duracionTotal < vozEnd + 0.3) {
+    const ajuste = Number((vozEnd + 0.45).toFixed(2));
+    log.warn(`audio termina en ${vozEnd.toFixed(2)} s y el video en ${reparto.duracionTotal} s; se ajusta a ${ajuste} s.`);
+    reparto.duracionTotal = ajuste;
+    reparto.rango = ajuste >= 28 && ajuste <= 38;
+  }
   const ultimo = reparto.capitulos[reparto.capitulos.length - 1];
   log.info(`capitulos: ${reparto.capitulos.map((c) => `${c.cap.escena}@${c.inicio}s(${c.duracion}s)`).join(' ')} · total ${reparto.duracionTotal} s`);
 

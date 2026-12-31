@@ -3,8 +3,6 @@ import fs from 'node:fs';
 import { abs, loadConfig } from '../config.mjs';
 import { UserFacingError } from '../errors.mjs';
 
-export const MOODS = ['tenso', 'ligero', 'futurista', 'confiable'];
-
 function catalogPath(cfg) {
   return abs(cfg.audio?.catalog ?? 'assets/audio/catalog.json');
 }

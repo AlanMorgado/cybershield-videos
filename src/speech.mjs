@@ -4,11 +4,6 @@ import { loadLexicon, normKey } from './lexicon.mjs';
 export { loadLexicon, normKey };
 const splitWords = (s) => String(s).trim().split(/\s+/).filter(Boolean);
 
-const ES_STOP = new Set([
-  'el', 'la', 'los', 'las', 'de', 'que', 'y', 'en', 'un', 'una', 'para', 'con', 'por', 'es', 'su', 'se', 'del', 'al',
-  'no', 'mas', 'lo', 'como', 'pero', 'si', 'tu', 'tus', 'sus', 'este', 'esta', 'eso', 'son', 'sin',
-]);
-
 export function profileFor(cfg, letter = null) {
   const voice = cfg.voice ?? {};
   const key = String(letter ?? voice.profile ?? 'G').toUpperCase();

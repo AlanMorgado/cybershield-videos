@@ -9,10 +9,6 @@ export function dateInTz(date, tz) {
   return `${parts.year}-${parts.month}-${parts.day}`;
 }
 
-export function todayInTz(tz) {
-  return dateInTz(new Date(), tz);
-}
-
 export function clockInTz(date, tz) {
   return new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', hour12: false }).format(date);
 }

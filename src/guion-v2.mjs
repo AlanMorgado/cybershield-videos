@@ -6,7 +6,7 @@
 import { chatJson, llmLabel } from './llm.mjs';
 import { cifrasDe, claimDeCifra, loadClaims, sentenceSplit, stripAccents } from './claims.mjs';
 import { createLogger } from './logger.mjs';
-import { analizarGuion, CIERRE_PERMITIDO, esSubcadenaDeVoz, MAX_PALABRAS_ETIQUETA } from './tono.mjs';
+import { analizarGuion, CIERRE_PERMITIDO, esSubcadenaDeVoz, lineaCierre, MAX_PALABRAS_ETIQUETA } from './tono.mjs';
 import { ESCENA_CIERRE, ESCENA_IDS, escenasDeServicio } from './escenas-v2.mjs';
 import { entradaDeGuion, evaluarContraHistorial, registrarEnHistorial } from './historial.mjs';
 import { BANCO, leerTendencias, seleccionarTema } from './temas.mjs';
@@ -109,6 +109,7 @@ export function normalizarGuionV2(raw, { cfg, tema, id, fecha }) {
   const ctaLinea = CIERRE_PERMITIDO.includes(`${cfg.brand.cta} en ${cfg.brand.site}`)
     ? `${cfg.brand.cta} en ${cfg.brand.site}`
     : CIERRE_PERMITIDO[0];
+  const vozCierre = lineaCierre(ctaLinea, cfg);
   const trozoCta = ctaLinea.split(' ').slice(2, 4).join(' ');
   const brutos = Array.isArray(raw?.capitulos) ? raw.capitulos : [];
   const vistos = new Set();
@@ -143,16 +144,16 @@ export function normalizarGuionV2(raw, { cfg, tema, id, fecha }) {
       duracion_s: esCta ? 4.5 : segundos(textoVoz),
     });
   });
-  // El cierre siempre existe y va al final.
+  // El cierre siempre existe y va al final: CTA una sola vez + frase de marca.
   const sinCierre = capitulos.filter((c) => c.escena !== ESCENA_CIERRE);
   sinCierre.push({
     nombre: 'Cierre',
     escena: ESCENA_CIERRE,
-    voz: ctaLinea,
+    voz: vozCierre,
     etiquetas: [trozoCta],
     chip: null,
     ancla: ['B04'],
-    duracion_s: 4.5,
+    duracion_s: 5.0,
   });
   const hashtags = (Array.isArray(raw?.hashtags) ? raw.hashtags : [])
     .map((h) => '#' + stripAccents(limpio(h)).replace(/[^a-zA-Z0-9]/g, '').toLowerCase())
@@ -174,7 +175,7 @@ export function normalizarGuionV2(raw, { cfg, tema, id, fecha }) {
     precio: null,
     fecha,
     capitulos: sinCierre,
-    cta: { linea: ctaLinea, ruta: rutaSegura('Diagnóstico gratuito'), duracion_s: 4.5 },
+    cta: { linea: ctaLinea, ruta: rutaSegura('Diagnóstico gratuito'), duracion_s: 5.0 },
     hashtags,
     descripciones,
   };
@@ -210,11 +211,11 @@ export function guionDeRespaldo({ cfg, tema, fecha }) {
     {
       nombre: 'Cierre',
       escena: ESCENA_CIERRE,
-      voz: ctaLinea,
+      voz: lineaCierre(ctaLinea, cfg),
       etiquetas: [ctaLinea.split(' ').slice(2, 4).join(' ')],
       chip: null,
       ancla: ['B04'],
-      duracion_s: 4.5,
+      duracion_s: 5.0,
     },
   ];
   return {
@@ -232,7 +233,7 @@ export function guionDeRespaldo({ cfg, tema, fecha }) {
     fecha,
     respaldo: true,
     capitulos,
-    cta: { linea: ctaLinea, ruta: rutaSegura('Diagnóstico gratuito'), duracion_s: 4.5 },
+    cta: { linea: ctaLinea, ruta: rutaSegura('Diagnóstico gratuito'), duracion_s: 5.0 },
     hashtags: ['#ciberseguridad', '#empresas', '#soporte', '#respaldo'],
     descripciones: {},
   };

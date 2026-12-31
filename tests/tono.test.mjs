@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadClaims } from '../src/claims.mjs';
-import { analizarGuion, adjetivosPorSustantivo, esSubcadenaDeVoz } from '../src/tono.mjs';
+import { analizarGuion, adjetivosPorSustantivo, esSubcadenaDeVoz, vozCompleta } from '../src/tono.mjs';
 import { ESCENA_IDS } from '../src/escenas-v2.mjs';
 import { MUESTRAS } from '../src/muestras-guiones.mjs';
 
@@ -51,6 +51,15 @@ test('el catalogo de escenas es el mismo en src y en el render', async () => {
   const fs = await import('node:fs');
   const tsx = fs.readFileSync(new URL('../remotion/v2/escenas.tsx', import.meta.url), 'utf8');
   for (const id of ESCENA_IDS) assert.ok(tsx.includes(`'${id}'`), `falta ${id} en remotion/v2/escenas.tsx`);
+});
+
+test('el CTA se dice una sola vez y el cierre puede llevar la frase de marca', () => {
+  for (const guion of MUESTRAS) {
+    const cta = guion.cta.linea;
+    const voz = guion.capitulos.map((c) => c.voz).join(' ');
+    assert.equal(voz.split(cta).length - 1, 1, `${guion.id}: el CTA debe aparecer exactamente una vez`);
+    assert.ok(vozCompleta(guion).includes('Tu información, nuestra prioridad.'), `${guion.id}: falta la frase de marca al cierre`);
+  }
 });
 
 test('rechaza exclamaciones, cliches y 24/7', () => {

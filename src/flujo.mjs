@@ -27,7 +27,6 @@ import {
   sendPhoto,
   sendVideo,
 } from './telegram.mjs';
-import { ensureVideoFile } from './video-file.mjs';
 
 const log = createLogger('flujo');
 const INDEX = 1;
@@ -596,10 +595,6 @@ async function refreshStatuses(ctx) {
   } catch (err) {
     log.warn(`no se pudo confirmar el estado real en Buffer/Zernio: ${err.message}`);
   }
-}
-
-async function checkDeadline(ctx) {
-  void ctx;
 }
 
 export async function runGenerar({ dryRun = false, fechaSimulada = null, forzar = false, musica = null, prueba = false, servicio = null, escenario = null } = {}) {

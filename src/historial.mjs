@@ -56,7 +56,7 @@ export function guardarHistorial(historial, archivo = ARCHIVO) {
 }
 
 export function entradaDeGuion(guion, { fecha }) {
-  const texto = [...guion.capitulos.map((c) => c.voz), guion.cta?.linea ?? ''].join(' ');
+  const texto = guion.capitulos.map((c) => c.voz).join(' ');
   return {
     fecha,
     id: guion.id,

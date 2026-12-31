@@ -21,17 +21,6 @@ export type CapDatos = {
   sitio?: string;
 };
 
-/** Escenas del catalogo (debe coincidir con src/escenas-v2.mjs). */
-export const ESCENAS_RENDER: EscenaId[] = [
-  'accesos_mfa',
-  'phishing_correo',
-  'red_mapa',
-  'respaldo_restauracion',
-  'servidor_estado',
-  'escaneo_vulnerabilidades',
-  'cta_cierre',
-];
-
 const Caja: FC<{ children: ReactNode }> = ({ children }) => (
   <div
     style={{

@@ -1,51 +1,4 @@
-import fs from 'node:fs';
-import path from 'node:path';
-import { abs } from './config.mjs';
 import { NETWORKS, NETWORK_STATUS, VIDEO_STATUS, emptyNetworks } from './state.mjs';
-
-const DATE_DIR = /^\d{4}-\d{2}-\d{2}$/;
-const VIDEO_FILE = /^video_(\d+)\.mp4$/;
-
-function readJson(file) {
-  try {
-    return JSON.parse(fs.readFileSync(file, 'utf8'));
-  } catch {
-    return null;
-  }
-}
-
-/** Videos encontrados en out/AAAA-MM-DD/video_N.mp4 con su metadata (si existe). Solo en local. */
-export function scanOut() {
-  const outRoot = abs('out');
-  if (!fs.existsSync(outRoot)) return [];
-  const found = [];
-  const dates = fs
-    .readdirSync(outRoot)
-    .filter((name) => DATE_DIR.test(name) && fs.statSync(path.join(outRoot, name)).isDirectory())
-    .sort();
-  for (const dateStr of dates) {
-    const dir = path.join(outRoot, dateStr);
-    for (const name of fs.readdirSync(dir).sort()) {
-      const match = VIDEO_FILE.exec(name);
-      if (!match) continue;
-      const index = Number(match[1]);
-      const metadataFile = path.join(dir, `video_${index}.json`);
-      found.push({
-        dateStr,
-        index,
-        video: `out/${dateStr}/${name}`,
-        metadata: fs.existsSync(metadataFile) ? `out/${dateStr}/video_${index}.json` : null,
-        meta: fs.existsSync(metadataFile) ? readJson(metadataFile) : null,
-      });
-    }
-  }
-  return found;
-}
-
-/** Un video es "formato anterior" si no tiene el audio de marca registrado en su metadata. */
-export function isPreviousFormat(meta) {
-  return !meta?.audio?.music?.file;
-}
 
 export function providerLabel(provider) {
   if (provider === 'buffer') return 'Buffer';
@@ -166,28 +119,3 @@ export function ensureRecord(state, item) {
 }
 
 /** Un dia esta ocupado si tiene reserva o un video vigente del formato nuevo. */
-export function isDayBusy(state, dateStr) {
-  const day = state.days?.[dateStr];
-  if (day?.reserved) return true;
-  return Object.values(day?.videos ?? {}).some(
-    (record) => record.seriesId && ![VIDEO_STATUS.DESCARTADO, VIDEO_STATUS.OMITIDO].includes(record.status),
-  );
-}
-
-export function formatCreatedAt(iso, tz) {
-  if (!iso) return 'fecha desconocida';
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return 'fecha desconocida';
-  const parts = new Intl.DateTimeFormat('en-CA', {
-    timeZone: tz,
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-    hour: '2-digit',
-    minute: '2-digit',
-    hourCycle: 'h23',
-  })
-    .formatToParts(date)
-    .reduce((acc, part) => ({ ...acc, [part.type]: part.value }), {});
-  return `${parts.year}-${parts.month}-${parts.day} ${parts.hour}:${parts.minute}`;
-}

@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { ROOT, abs } from './config.mjs';
+import { ROOT } from './config.mjs';
 import { findFfmpeg } from './audio/mix.mjs';
 import { pythonBin } from './osutil.mjs';
 
