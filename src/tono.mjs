@@ -350,7 +350,8 @@ export function analizarGuion(guion, { claimData, cfg = {}, enlaces = [] } = {})
   // El cierre dice el CTA una sola vez y, si agrega algo, debe ser una frase de marca permitida.
   if (capCta) {
     const vozCierre = String(capCta.voz ?? '').trim();
-    const resto = vozCierre.startsWith(cta) ? vozCierre.slice(cta.length).trim() : null;
+    const restoBruto = vozCierre.startsWith(cta) ? vozCierre.slice(cta.length) : null;
+    const resto = restoBruto === null ? null : restoBruto.replace(/^[.\s]+/, '').trim();
     if (resto === null) problemas.push('el capitulo de cierre debe empezar con la linea del CTA');
     else if (resto && !FRASES_CIERRE.includes(resto)) problemas.push(`frase de cierre no permitida: "${resto}"`);
     if (vozCierre.split(cta).length - 1 > 1) problemas.push('el CTA aparece repetido en el cierre');
