@@ -45,7 +45,9 @@ test('el normalizador corrige plantillas invalidas, el chip y los hashtags', () 
   crudo.hashtags = ['#Ciberseguridad', 'sin numeral', '#Redes', '#Pymes', '#Soporte', '#Extra', '#Sobra'];
   const guion = normalizarGuionV2(crudo, { cfg, tema, id: 'x', fecha: '2026-12-31' });
   assert.equal(guion.capitulos[1].plantilla, 'bridge_rings');
-  assert.equal(guion.capitulos[1].chip, null);
+  // El chip lo decide el sistema por las cifras reales de la voz (3.2 GB es ejemplo del sitio).
+  assert.equal(guion.capitulos[1].chip, 'EJEMPLO DEL SITIO');
+  assert.equal(guion.capitulos[0].chip, null);
   assert.ok(guion.hashtags.length <= 6);
   assert.ok(guion.hashtags.every((h) => /^#[a-z0-9]+$/.test(h)));
 });

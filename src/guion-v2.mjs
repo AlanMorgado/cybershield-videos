@@ -3,7 +3,7 @@
  * y anti-repeticion. Tres intentos y, si no pasa, se devuelve el motivo para el reporte.
  */
 import { chatJson, llmLabel } from './llm.mjs';
-import { loadClaims, sentenceSplit, stripAccents } from './claims.mjs';
+import { cifrasDe, claimDeCifra, loadClaims, sentenceSplit, stripAccents } from './claims.mjs';
 import { createLogger } from './logger.mjs';
 import { analizarGuion, CIERRE_PERMITIDO, PLANTILLAS } from './tono.mjs';
 import { entradaDeGuion, evaluarContraHistorial, registrarEnHistorial } from './historial.mjs';
@@ -50,6 +50,7 @@ export async function temaDelDia({ historial, fecha, log: logger = log }) {
 
 /** Normaliza la respuesta del LLM al guion v2 que consumen la compuerta y el video. */
 export function normalizarGuionV2(raw, { cfg, tema, id, fecha }) {
+  const claimData = loadClaims();
   const ctaLinea = CIERRE_PERMITIDO.includes(`${cfg.brand.cta} en ${cfg.brand.site}`)
     ? `${cfg.brand.cta} en ${cfg.brand.site}`
     : CIERRE_PERMITIDO[0];
@@ -63,14 +64,17 @@ export function normalizarGuionV2(raw, { cfg, tema, id, fecha }) {
       .filter(Boolean)
       .slice(0, 3);
     const esCta = plantilla === 'cta_button';
+    const textoVoz = esCta ? ctaLinea : voz;
+    // El chip se decide por las cifras que de verdad hay en la voz, no por lo que diga el LLM.
+    const conEjemplo = cifrasDe(textoVoz).some(({ crudo }) => claimDeCifra(crudo, claimData, textoVoz)?.tipo === 'ejemplo');
     return {
       nombre: limpio(c?.nombre) || `Capitulo ${i + 1}`,
       plantilla: esCta ? 'cta_button' : plantilla ?? 'bridge_rings',
-      voz: esCta ? ctaLinea : voz,
+      voz: textoVoz,
       pantalla: esCta ? [trozoCta] : pantalla,
-      chip: c?.chip === 'EJEMPLO DEL SITIO' || c?.chip === 'SIMULACIÓN' ? c.chip : null,
+      chip: conEjemplo ? 'EJEMPLO DEL SITIO' : null,
       ancla: (Array.isArray(c?.ancla) ? c.ancla : []).map((a) => String(a).trim().toUpperCase()).filter(Boolean),
-      duracion_s: esCta ? 4.5 : segundos(voz),
+      duracion_s: esCta ? 4.5 : segundos(textoVoz),
     };
   });
   // El cierre siempre existe y va al final; la apertura siempre es el gancho de alerta.
