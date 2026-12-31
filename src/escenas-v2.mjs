@@ -30,7 +30,7 @@ export const ESCENAS = [
     nombre: 'Versiones V1 a V4 y restauración',
     describe: 'linea de versiones V1 a V4 con una restauracion en curso',
     usos: ['respaldo', 'copias', 'version', 'restaurar', 'recuperar', 'archivo'],
-    servicios: ['Respaldos', 'Continuidad y DRP', 'Servidores'],
+    servicios: ['Respaldos', 'Continuidad y DRP', 'Servidores', 'Firewall'],
   },
   {
     id: 'servidor_estado',
