@@ -2593,7 +2593,7 @@
           "music": "alexgrohl-corporate-technology-dreamer-112176.mp3",
           "networks": {
             "linkedin": {
-              "status": "PROGRAMADO",
+              "status": "PUBLICADO",
               "plannedAt": "2026-12-31T15:55:00.000Z",
               "plannedDate": "2026-12-31",
               "plannedTime": "09:55",
@@ -2602,12 +2602,13 @@
               "postId": "6b36787f897ea2906623c1ce",
               "channelId": "6b26d91fb77058c0402974c3",
               "channelName": "cybershield-ti",
-              "providerStatus": "scheduled",
+              "providerStatus": "sent",
               "submittedAt": "2026-12-31T15:45:04.055Z",
-              "checkedAt": "2026-12-31T15:53:32.381Z"
+              "checkedAt": "2026-12-31T15:58:44.978Z",
+              "postUrl": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7544431014119612416"
             },
             "facebook": {
-              "status": "PROGRAMADO",
+              "status": "PUBLICADO",
               "plannedAt": "2026-12-31T15:55:00.000Z",
               "plannedDate": "2026-12-31",
               "plannedTime": "09:55",
@@ -2616,12 +2617,13 @@
               "postId": "6b3678815871fb99d5ef043c",
               "channelId": "6b26e23bb77058c04029ca18",
               "channelName": "Consultoría TI",
-              "providerStatus": "scheduled",
+              "providerStatus": "sent",
               "submittedAt": "2026-12-31T15:45:05.689Z",
-              "checkedAt": "2026-12-31T15:53:32.531Z"
+              "checkedAt": "2026-12-31T15:58:45.142Z",
+              "postUrl": "https://www.facebook.com/reel/1217252814146573/"
             },
             "instagram": {
-              "status": "PROGRAMADO",
+              "status": "PUBLICADO",
               "plannedAt": "2026-12-31T15:55:00.000Z",
               "plannedDate": "2026-12-31",
               "plannedTime": "09:55",
@@ -2630,9 +2632,10 @@
               "postId": "6b3678835871fb99d5ef0602",
               "channelId": "6b26d6afb77058c040294efe",
               "channelName": "cybershieldti",
-              "providerStatus": "scheduled",
+              "providerStatus": "sent",
               "submittedAt": "2026-12-31T15:45:07.569Z",
-              "checkedAt": "2026-12-31T15:53:32.681Z"
+              "checkedAt": "2026-12-31T15:58:45.309Z",
+              "postUrl": "https://www.instagram.com/reel/DhnmOH2hcqk/"
             },
             "youtube": {
               "status": "PUBLICADO",
@@ -2659,9 +2662,9 @@
               "postId": "6b36788ab59ecac85b9316a2",
               "accountId": "6b26e3d65136f6798fc3bfdb",
               "channelName": "cybershield.ti",
-              "providerStatus": "pending",
+              "providerStatus": "uploading",
               "submittedAt": "2026-12-31T15:45:16.436Z",
-              "checkedAt": "2026-12-31T15:53:33.164Z"
+              "checkedAt": "2026-12-31T15:58:45.794Z"
             }
           },
           "fileId": "BAACAgEAAxkDAAO0azZjleX6XqzXWTAQdqrs1GWuOhMAAjgJAAIdvrBFsbWI3ovQ-oY9BA",
