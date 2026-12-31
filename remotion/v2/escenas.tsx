@@ -248,6 +248,19 @@ const RedMapa: FC<{ d: CapDatos }> = ({ d }) => {
                   <div style={{ ...TIPO.etiqueta, fontSize: 20, color: T.support, marginTop: 8 }}>VLAN</div>
                 </div>
               </Entrada>
+            ))}
+          </div>
+        </Panel>
+      </Entrada>
+      {d.chip ? (
+        <Entrada delayFrames={14}>
+          <Chip texto={d.chip} />
+        </Entrada>
+      ) : null}
+    </Caja>
+  );
+};
+
 /** 4. Versiones V1 a V4 y restauracion en curso. */
 const RespaldoRestauracion: FC<{ d: CapDatos }> = ({ d }) => {
   const acento = acentoDe(d.acento);
@@ -338,6 +351,8 @@ const ServidorEstado: FC<{ d: CapDatos }> = ({ d }) => {
       ) : null}
     </Caja>
   );
+};
+
 /** 6. Escaneo y hallazgos ordenados por severidad. */
 const EscaneoVulnerabilidades: FC<{ d: CapDatos }> = ({ d }) => {
   const acento = acentoDe(d.acento);
@@ -433,20 +448,5 @@ export const ESCENAS: Record<EscenaId, FC<{ d: CapDatos }>> = {
   servidor_estado: ServidorEstado,
   escaneo_vulnerabilidades: EscaneoVulnerabilidades,
   cta_cierre: CtaCierre,
-};
-
-};
-
-            ))}
-          </div>
-        </Panel>
-      </Entrada>
-      {d.chip ? (
-        <Entrada delayFrames={14}>
-          <Chip texto={d.chip} />
-        </Entrada>
-      ) : null}
-    </Caja>
-  );
 };
 
