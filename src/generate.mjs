@@ -66,7 +66,7 @@ function descripcionesUtiles(guion) {
   return out;
 }
 
-export async function runGenerate({ dryRun = false, fechaSimulada = null, forceRegenerate = false, stateFile = null, musicOverride = null } = {}) {
+export async function runGenerate({ dryRun = false, fechaSimulada = null, forceRegenerate = false, stateFile = null, musicOverride = null, servicio = null, escenario = null } = {}) {
   void musicOverride;
   const cfg = loadConfig();
   const now = resolveNow(cfg, fechaSimulada);
@@ -96,7 +96,7 @@ export async function runGenerate({ dryRun = false, fechaSimulada = null, forceR
 
   // 1) Tema del dia y guion con compuerta de tono + anti-repeticion.
   const historial = historialDeEstado(state);
-  const tema = await temaDelDia({ historial, fecha: now.dateStr });
+  const tema = await temaDelDia({ historial, fecha: now.dateStr, servicio, escenario });
   tema.ruta = rutaSegura(tema.servicio);
   const empezadoGuion = Date.now();
   const resultado = await guionDelDia({ cfg, tema, historial, fecha: now.dateStr });
@@ -152,7 +152,7 @@ export async function runGenerate({ dryRun = false, fechaSimulada = null, forceR
     respaldo: Boolean(resultado.respaldo),
     title: guion.titulo,
     youtubeTitle: guion.titulo,
-    hookLine: (guion.capitulos[0]?.pantalla?.[0] ?? guion.tema).slice(0, 40),
+    hookLine: (guion.capitulos[0]?.etiquetas?.[0] ?? guion.tema).slice(0, 40),
     hook: frases[0] ?? '',
     points: frases.slice(1, 4),
     cta: guion.cta.linea,
@@ -167,12 +167,12 @@ export async function runGenerate({ dryRun = false, fechaSimulada = null, forceR
     tema: { escenario: tema.escenario, dominio: tema.dominio, origen: tema.origen, tendencia: tema.tendencia ?? null },
     storyboard: {
       texto: storyboardTextoV2(guion),
-      escenas: guion.capitulos.map((c) => ({ plantilla: c.plantilla, nombre: c.nombre, voz: c.voz, pantalla: c.pantalla, chip: c.chip ?? null, ancla: c.ancla ?? [], duracion: c.duracion_s })),
+      escenas: guion.capitulos.map((c) => ({ escena: c.escena, nombre: c.nombre, voz: c.voz, etiquetas: c.etiquetas, chip: c.chip ?? null, ancla: c.ancla ?? [], duracion: c.duracion_s })),
     },
     montaje: {
       shots: produccion.props.capitulos,
-      sequence: produccion.props.capitulos.map((c) => `${c.plantilla}@${c.inicio}s`),
-      distinctScenes: new Set(guion.capitulos.map((c) => c.plantilla)).size,
+      sequence: produccion.props.capitulos.map((c) => `${c.escena}@${c.inicio}s`),
+      distinctScenes: new Set(guion.capitulos.map((c) => c.escena)).size,
       durationSeconds: produccion.duracion,
     },
     audio: {

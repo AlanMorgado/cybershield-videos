@@ -12,8 +12,8 @@ mostrar_precio: false
 brand:
   name: CyberShield TI
   site: cybershieldti.net
-  tagline: "Tu información, nuestra prioridad"
-  cta: "Agenda tu diagnóstico gratuito"
+  tagline: "Tu informaciÃ³n, nuestra prioridad"
+  cta: "Agenda tu diagnÃ³stico gratuito"
   # Si se llena, el guion se rechaza cuando aparece este nombre (consultor).
   consultant_name: ""
 
@@ -32,47 +32,47 @@ calendar:
   thu:
     label: JUEVES
     series: alerta
-    pillar: "Seguridad Informática"
+    pillar: "Seguridad InformÃ¡tica"
   fri:
     label: VIERNES
     series: diagnostico
-    pillar: "Soporte y Consultoría"
+    pillar: "Soporte y ConsultorÃ­a"
   sat:
     label: SABADO
     series: [mito_realidad, pregunta_semana]
     pillar: rotate
 
 pillars:
-  - Seguridad Informática
+  - Seguridad InformÃ¡tica
   - Soluciones en la Nube
   - Infraestructura de TI
-  - Soporte y Consultoría
+  - Soporte y ConsultorÃ­a
 
 series:
   alerta:
     theme: "Alerta de la semana"
     mood: tenso
-    angle: "Explica un riesgo real y frecuente para empresas en México y una acción concreta. Usa un ejemplo hipotético con «imagina» y cita claims.json. Sin precios ni cifras inventadas."
+    angle: "Explica un riesgo real y frecuente para empresas en MÃ©xico y una acciÃ³n concreta. Usa un ejemplo hipotÃ©tico con Â«imaginaÂ» y cita claims.json. Sin precios ni cifras inventadas."
   tip:
-    theme: "Tip práctico"
+    theme: "Tip prÃ¡ctico"
     mood: ligero
-    angle: "Da un tip que una empresa pueda aplicar esta semana en la nube (respaldo, control de accesos, correo empresarial, carpetas compartidas). Ejemplo hipotético y claims.json."
+    angle: "Da un tip que una empresa pueda aplicar esta semana en la nube (respaldo, control de accesos, correo empresarial, carpetas compartidas). Ejemplo hipotÃ©tico y claims.json."
   red_asistida:
-    theme: "Así funciona Red Asistida"
+    theme: "AsÃ­ funciona Red Asistida"
     mood: futurista
-    angle: "Explica cómo funciona Red Asistida con IA: revisión con IA y criterio humano, hallazgos por prioridad, autorización por escrito, dos modalidades (sobre la infraestructura del cliente o a distancia desde México) y sin comprar equipo. Claims R01 a R13."
+    angle: "Explica cÃ³mo funciona Red Asistida con IA: revisiÃ³n con IA y criterio humano, hallazgos por prioridad, autorizaciÃ³n por escrito, dos modalidades (sobre la infraestructura del cliente o a distancia desde MÃ©xico) y sin comprar equipo. Claims R01 a R13."
   diagnostico:
-    theme: "Diagnóstico gratuito"
+    theme: "DiagnÃ³stico gratuito"
     mood: confiable
-    angle: "Invita al diagnóstico gratuito: revisamos tu operación sin tocar nada, respuesta en un máximo de un día hábil y propuesta con alcance y precio por escrito, sin compromiso. Claims B04, B05, B06, G01, B18 a B21."
+    angle: "Invita al diagnÃ³stico gratuito: revisamos tu operaciÃ³n sin tocar nada, respuesta en un mÃ¡ximo de un dÃ­a hÃ¡bil y propuesta con alcance y precio por escrito, sin compromiso. Claims B04, B05, B06, G01, B18 a B21."
   mito_realidad:
     theme: "Mito o realidad"
     mood: ligero
-    angle: "Desmiente un mito común de ciberseguridad para dueños de empresa con un ejemplo hipotético, sin cifras ni estadísticas. Claims B12 a B17."
+    angle: "Desmiente un mito comÃºn de ciberseguridad para dueÃ±os de empresa con un ejemplo hipotÃ©tico, sin cifras ni estadÃ­sticas. Claims B12 a B17."
   pregunta_semana:
     theme: "Pregunta de la semana"
     mood: ligero
-    angle: "Responde una duda frecuente de un dueño de negocio (respaldos, correos falsos, contraseñas, planes). Ejemplo hipotético y claims.json."
+    angle: "Responde una duda frecuente de un dueÃ±o de negocio (respaldos, correos falsos, contraseÃ±as, planes). Ejemplo hipotÃ©tico y claims.json."
 
 # Publicacion desde Telegram: al tocar Publicar se programa en las 5 redes a los pocos minutos.
 publish_delay_minutes: 10
@@ -173,113 +173,13 @@ voice:
     J: { label: "Gemini TTS (Kore)", engine: gemini, model: gemini-3.8-flash-lite-tts, voiceName: Kore, rate: "+0%", lexicon: true, pauses: false, postprocess: true }  # gratis: texto literal (solo guion), una peticion por video, ritmo natural
     C: { label: "Dalia con lexico, pausas y posproceso", es: es-MX-DaliaNeural, lexicon: true, pauses: true, postprocess: true }
     D: { label: "Jorge con lexico, pausas y posproceso", es: es-MX-JorgeNeural, lexicon: true, pauses: true, postprocess: true }
-
-# Motor visual v2 (seccion 4 y 5): tokens y plantillas en remotion/v2.
-# Las fuentes OFL (Space Grotesk y Space Mono) se vendorizan en assets/fuentes/v2.
+# Motor visual hibrido (direccion final): escenas UI simuladas y cierre limpio en navy.
+# Sin subtitulos ni guion en pantalla: solo escenas simuladas, estados, chips y etiquetas de 1 a 3 palabras.
 motor_v2:
   fuentes_dir: assets/fuentes/v2
-  plantillas: [alert_hook, stat_block, bridge_rings, slogan_stack, product_card, split_compare, trust_cards, cta_button]
-  subtitulos: false                # el texto narrado en pantalla se omitio: ruido visual
+  escenas: [accesos_mfa, phishing_correo, red_mapa, respaldo_restauracion, servidor_estado, escaneo_vulnerabilidades, cta_cierre]
+  subtitulos: false
 
-# Biblioteca de stock (Pixabay y Coverr). Solo material de archivo real: nunca clips generados con IA.
-# Los archivos viven en la cache de Actions (tools/stock-cache); el manifiesto vive en el repositorio.
-stock:
-  manifest: stock/manifest.json
-  cache_dir: tools/stock-cache
-  target_min: 24
-  target_max: 32
-  per_run: 8                   # maximo de clips nuevos por ejecucion
-  per_source_per_run: 4        # mitad Pixabay y mitad Coverr
-  runs_per_day: 1
-  renew_per_month: 4
-  min_seconds: 5
-  max_seconds: 12
-  max_megabytes: 4             # despues de convertir a 1080x1920 H.264
-  shots_min: 2
-  shots_max: 4
-  shot_min_seconds: 1.5
-  shot_max_seconds: 3
-  cache_hours: 24              # Pixabay exige guardar en cache las respuestas 24 h
-  faces:
-    enabled: true
-    samples: 5
-  # Palabras clave por tipo de escena (se reparten entre las dos fuentes).
-  keywords:
-    - centro de datos
-    - servidores con luces
-    - tarjeta de circuitos
-    - cables de red
-    - codigo en pantalla oscura
-    - candado digital
-    - flujo de datos
-    - alerta abstracta
-    - globo de red
-  # Consulta en ingles para cada palabra clave (los bancos de video buscan mejor en ingles).
-  query_map:
-    centro de datos: "data center server room"
-    servidores con luces: "server rack lights"
-    tarjeta de circuitos: "circuit board macro"
-    cables de red: "network cables"
-    codigo en pantalla oscura: "programming code screen dark"
-    candado digital: "cyber security padlock"
-    flujo de datos: "digital data flow abstract"
-    alerta abstracta: "abstract technology warning lights"
-    globo de red: "global network earth"
-  # Se rechazan clips cuyo titulo o etiquetas mencionen personas, rostros o texto/logos de terceros.
-  blocklist:
-    - man
-    - woman
-    - person
-    - people
-    - face
-    - hand
-    - hands
-    - finger
-    - girl
-    - boy
-    - child
-    - kid
-    - crowd
-    - portrait
-    - smile
-    - sign
-    - signs
-    - logo
-    - text
-    - letter
-    - letters
-    - woman
-    - hombre
-    - mujer
-    - persona
-    - personas
-    - mano
-    - rostro
-    - cara
-  sources:
-    pixabay:
-      enabled: true
-      api: https://pixabay.com/api/videos/
-      license: Pixabay Content License
-      license_url: https://pixabay.com/service/license-summary/
-    coverr:
-      enabled: true
-      api: https://api.coverr.co/videos
-      license: Coverr License
-      license_url: https://coverr.co/license
-      credit: "Videos by Coverr (coverr.co)"
-      exclude_ai: true
-      exclude_premium: true
-      vertical: true
-      max_requests_per_hour: 50
-    pexels:
-      enabled: false           # Pexels pauso la emision de llaves nuevas: opcional y desactivada
-      api: https://api.pexels.com/videos/search
-      license: Pexels License
-      license_url: https://www.pexels.com/license/
-
-# Guiones: Google AI Studio (API gratuita, endpoint compatible con OpenAI).
-# El secreto LLM_MODEL manda sobre llm.model; el respaldo es un Flash-Lite gratuito.
 llm:
   base_url: "https://generativelanguage.googleapis.com/v1beta/openai"
   model: gemini-3.5-flash-lite

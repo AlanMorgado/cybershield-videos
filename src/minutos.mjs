@@ -2,7 +2,7 @@ import { createLogger } from './logger.mjs';
 import { sendTelegram } from './notify.mjs';
 
 const log = createLogger('minutos');
-const WORKFLOWS = ['generar.yml', 'aprobar.yml', 'stock-semilla.yml'];
+const WORKFLOWS = ['generar.yml', 'aprobar.yml', 'muestra-video.yml', 'muestras.yml'];
 const FREE_MINUTES = 2000;
 
 /**

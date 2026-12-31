@@ -2,20 +2,17 @@ import type { FC } from 'react';
 import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { MOTION, T, acentoDe } from './tokens';
 import { Fondo, FuentesV2, Pie } from './Marco';
-import { PLANTILLAS, type CapDatos, type PlantillaId } from './plantillas';
+import { ESCENAS, type CapDatos, type EscenaId } from './escenas';
 
 export type CapituloV2 = {
-  plantilla: PlantillaId;
-  etiqueta: string;
-  pantalla: string[];
+  escena: EscenaId;
+  etiquetas: string[];
   chip: string | null;
   acento: 'orange' | 'cyan';
   cta?: string | null;
   inicio: number;
   duracion: number;
 };
-
-export type PalabraV2 = { text: string; start: number; end: number };
 
 export type VideoV2Props = {
   fps: number;
@@ -40,11 +37,10 @@ const Capitulo: FC<{ cap: CapituloV2; indice: number; sitio: string; esUltimo: b
   const push = indice % 2 === 0;
   const x = push ? (1 - entrada) * 48 : 0;
   const escala = MOTION.pushFrom + (MOTION.pushTo - MOTION.pushFrom) * p;
-  const Plantilla = PLANTILLAS[cap.plantilla];
+  const Escena = ESCENAS[cap.escena] ?? ESCENAS.red_mapa;
   const datos: CapDatos = {
-    plantilla: cap.plantilla,
-    etiqueta: cap.etiqueta,
-    pantalla: cap.pantalla,
+    escena: cap.escena,
+    etiquetas: cap.etiquetas ?? [],
     chip: cap.chip,
     acento: cap.acento,
     cta: cap.cta ?? null,
@@ -53,7 +49,7 @@ const Capitulo: FC<{ cap: CapituloV2; indice: number; sitio: string; esUltimo: b
   return (
     <AbsoluteFill style={{ opacity: Math.min(entrada, salida) }}>
       <AbsoluteFill style={{ transform: `translateX(${x.toFixed(2)}px) scale(${escala.toFixed(4)})`, transformOrigin: '50% 50%' }}>
-        <Plantilla d={datos} />
+        <Escena d={datos} />
       </AbsoluteFill>
     </AbsoluteFill>
   );
@@ -71,7 +67,7 @@ export const VideoV2: FC<VideoV2Props> = ({ capitulos, audioSrc, duracion, sitio
       <FuentesV2 />
       <Fondo progreso={frame / total} acento={acento} />
       {capitulos.map((cap, i) => (
-        <Sequence key={`${cap.plantilla}-${i}`} from={Math.round(cap.inicio * fps)} durationInFrames={Math.max(1, Math.round(cap.duracion * fps))}>
+        <Sequence key={`${cap.escena}-${i}`} from={Math.round(cap.inicio * fps)} durationInFrames={Math.max(1, Math.round(cap.duracion * fps))}>
           <Capitulo cap={cap} indice={i} sitio={sitio} esUltimo={i === capitulos.length - 1} />
         </Sequence>
       ))}
@@ -91,10 +87,9 @@ export const videoV2Default: VideoV2Props = {
   sitio: 'cybershieldti.net',
   capitulos: [
     {
-      plantilla: 'alert_hook',
-      etiqueta: 'ALERTA',
-      pantalla: ['recibieron un correo', 'nadie lo reportó'],
-      chip: null,
+      escena: 'accesos_mfa',
+      etiquetas: ['accesos'],
+      chip: 'SIMULACIÓN',
       acento: 'orange',
       inicio: 0,
       duracion: 6,
@@ -102,3 +97,4 @@ export const videoV2Default: VideoV2Props = {
   ],
   audioSrc: '',
 };
+

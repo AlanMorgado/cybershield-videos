@@ -1,13 +1,15 @@
 /**
- * Guion v2 del dia: tema (tendencias + banco), guion por capitulos con LLM, compuerta de tono
- * y anti-repeticion. Tres intentos y, si no pasa, se devuelve el motivo para el reporte.
+ * Guion v3 del dia: tema (tendencias + banco), guion por capitulos con escenas simuladas,
+ * compuerta de tono y anti-repeticion. Red de seguridad: reparacion de etiquetas y guion
+ * de respaldo cuando el LLM no pasa la compuerta en 3 intentos.
  */
 import { chatJson, llmLabel } from './llm.mjs';
 import { cifrasDe, claimDeCifra, loadClaims, sentenceSplit, stripAccents } from './claims.mjs';
 import { createLogger } from './logger.mjs';
-import { analizarGuion, CIERRE_PERMITIDO, esSubcadenaDeVoz, PLANTILLAS } from './tono.mjs';
+import { analizarGuion, CIERRE_PERMITIDO, esSubcadenaDeVoz, MAX_PALABRAS_ETIQUETA } from './tono.mjs';
+import { ESCENA_CIERRE, ESCENA_IDS, escenasDeServicio } from './escenas-v2.mjs';
 import { entradaDeGuion, evaluarContraHistorial, registrarEnHistorial } from './historial.mjs';
-import { leerTendencias, seleccionarTema } from './temas.mjs';
+import { BANCO, leerTendencias, seleccionarTema } from './temas.mjs';
 import { rutaSegura } from './utm.mjs';
 import { buildSystemPromptV2, buildUserPromptV2, scriptSchemaV2 } from './prompt-v2.mjs';
 
@@ -15,15 +17,15 @@ const log = createLogger('guion-v2');
 const PALABRAS_POR_SEGUNDO = 2.6;
 const palabras = (s) => String(s ?? '').trim().split(/\s+/).filter(Boolean);
 const limpio = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
+const segundos = (texto) => Number(Math.min(6.5, Math.max(4.5, palabras(texto).length / PALABRAS_POR_SEGUNDO)).toFixed(1));
 const norm = (s) =>
   stripAccents(String(s ?? ''))
     .toLowerCase()
     .replace(/[^a-z0-9\s]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
-const segundos = (texto) => Number(Math.min(6.5, Math.max(4.5, palabras(texto).length / PALABRAS_POR_SEGUNDO)).toFixed(1));
 
-/** Historial guardado en el estado (rama estado), con historial.json como semilla. */
+/** Historial guardado en el estado (rama estado). */
 export function historialDeEstado(state) {
   const videos = Array.isArray(state?.historialV2) ? state.historialV2 : [];
   return { version: 1, videos };
@@ -39,7 +41,15 @@ export function registrarGuionEnEstado(state, guion, { fecha, resultado = 'gener
 }
 
 /** Tema del dia: cruce de tendencias con el banco; si los feeds caen, banco por cobertura. */
-export async function temaDelDia({ historial, fecha, log: logger = log }) {
+export async function temaDelDia({ historial, fecha, servicio = null, escenario = null, log: logger = log }) {
+  if (servicio) {
+    const entrada = BANCO.find((b) => b.servicio === servicio);
+    if (!entrada) throw new Error(`Servicio desconocido para la prueba: ${servicio}`);
+    const usados = new Set((historial?.videos ?? []).map((v) => `${v.servicio}|${v.escenario}`));
+    const elegido = escenario ?? entrada.escenarios.find((e) => !usados.has(`${servicio}|${e}`)) ?? entrada.escenarios[0];
+    logger.info(`tema forzado: ${elegido} · ${servicio}`);
+    return { tema: elegido, escenario: elegido, servicio, dominio: entrada.dominio, origen: 'prueba', tendencia: null, motivo: 'servicio forzado en la corrida' };
+  }
   try {
     const { tendencias, caidos } = await leerTendencias();
     const tema = seleccionarTema({ tendencias, historial, fecha });
@@ -54,80 +64,22 @@ export async function temaDelDia({ historial, fecha, log: logger = log }) {
   }
 }
 
-/** Normaliza la respuesta del LLM al guion v2 que consumen la compuerta y el video. */
-export function normalizarGuionV2(raw, { cfg, tema, id, fecha }) {
-  const claimData = loadClaims();
-  const ctaLinea = CIERRE_PERMITIDO.includes(`${cfg.brand.cta} en ${cfg.brand.site}`)
-    ? `${cfg.brand.cta} en ${cfg.brand.site}`
-    : CIERRE_PERMITIDO[0];
-  const capitulosBrutos = Array.isArray(raw?.capitulos) ? raw.capitulos : [];
-  const trozoCta = ctaLinea.split(' ').slice(2, 4).join(' ');
-  const capitulos = capitulosBrutos.map((c, i) => {
-    const plantilla = PLANTILLAS.includes(c?.plantilla) ? c.plantilla : null;
-    const voz = limpio(c?.voz);
-    const pantalla = (Array.isArray(c?.pantalla) ? c.pantalla : [])
-      .map((p) => limpio(p).replace(/\.\s*$/, ''))
-      .filter(Boolean)
-      .slice(0, 3);
-    const esCta = plantilla === 'cta_button';
-    const textoVoz = esCta ? ctaLinea : voz;
-    // El texto en pantalla siempre es un pedazo literal de la voz de su capitulo.
-    const pantallaLiteral = pantalla
-      .map((p) => (esSubcadenaDeVoz(p, textoVoz) ? p : trozoLiteral(textoVoz, p)))
-      .filter(Boolean);
-    // El chip se decide por las cifras que de verdad hay en la voz, no por lo que diga el LLM.
-    const conEjemplo = cifrasDe(textoVoz).some(({ crudo }) => claimDeCifra(crudo, claimData, textoVoz)?.tipo === 'ejemplo');
-    return {
-      nombre: limpio(c?.nombre) || `Capitulo ${i + 1}`,
-      plantilla: esCta ? 'cta_button' : plantilla ?? 'bridge_rings',
-      voz: textoVoz,
-      pantalla: esCta ? [trozoCta] : pantallaLiteral,
-      chip: conEjemplo ? 'EJEMPLO DEL SITIO' : null,
-      ancla: (Array.isArray(c?.ancla) ? c.ancla : []).map((a) => String(a).trim().toUpperCase()).filter(Boolean),
-      duracion_s: esCta ? 4.5 : segundos(textoVoz),
-    };
-  });
-  // El cierre siempre existe y va al final; la apertura siempre es el gancho de alerta.
-  const sinCierre = capitulos.filter((c) => c.plantilla !== 'cta_button');
-  sinCierre.push({
-    nombre: 'Cierre',
-    plantilla: 'cta_button',
-    voz: ctaLinea,
-    pantalla: [trozoCta],
-    chip: null,
-    ancla: ['B04'],
-    duracion_s: 4.5,
-  });
-  if (sinCierre[0].plantilla !== 'alert_hook') {
-    const idx = sinCierre.findIndex((c) => c.plantilla === 'alert_hook');
-    if (idx > 0) [sinCierre[0], sinCierre[idx]] = [sinCierre[idx], sinCierre[0]];
+/** Pedazo literal de 1 a 3 palabras dentro de la voz (repara etiquetas inventadas o muy largas). */
+export function trozoLiteral(voz, etiqueta, maxPalabras = MAX_PALABRAS_ETIQUETA) {
+  const deVoz = palabras(voz);
+  if (!deVoz.length) return '';
+  const buscadas = palabras(etiqueta);
+  let mejor = { i: 0, coincidencias: 0 };
+  for (let i = 0; i < deVoz.length; i += 1) {
+    let coinciden = 0;
+    for (let k = 0; k < Math.min(maxPalabras, buscadas.length); k += 1) {
+      if (norm(deVoz[i + k] ?? '') === norm(buscadas[k])) coinciden += 1;
+    }
+    if (coinciden > mejor.coincidencias) mejor = { i, coincidencias: coinciden };
   }
-  capitulos.length = 0;
-  capitulos.push(...sinCierre);
-  const hashtags = (Array.isArray(raw?.hashtags) ? raw.hashtags : [])
-    .map((h) => '#' + stripAccents(limpio(h)).replace(/[^a-zA-Z0-9]/g, '').toLowerCase())
-    .filter((h) => h.length > 1)
-    .slice(0, 6);
-  const descripciones = {};
-  for (const red of ['linkedin', 'facebook', 'instagram', 'youtube', 'tiktok']) descripciones[red] = limpio(raw?.descripciones?.[red]);
-  return {
-    id,
-    nombre: limpio(raw?.titulo) || tema.escenario,
-    titulo: limpio(raw?.titulo),
-    tema: tema.escenario,
-    servicio: tema.servicio,
-    escenario: tema.escenario,
-    dominio: tema.dominio,
-    origen: tema.origen,
-    tendencia: tema.tendencia ?? null,
-    plantillaApertura: capitulos[0]?.plantilla ?? 'alert_hook',
-    precio: null,
-    fecha,
-    capitulos,
-    cta: { linea: ctaLinea, ruta: rutaSegura('Diagnóstico gratuito'), duracion_s: 4.5 },
-    hashtags,
-    descripciones,
-  };
+  const inicio = Math.min(mejor.i, Math.max(0, deVoz.length - 1));
+  const largo = Math.min(maxPalabras, Math.max(1, deVoz.length - inicio));
+  return deVoz.slice(inicio, inicio + largo).join(' ');
 }
 
 /** Claim que respalda a cada servicio (para anclar el riesgo del guion de respaldo). */
@@ -151,19 +103,81 @@ export const CLAIM_POR_SERVICIO = {
   'Diagnóstico gratuito': 'G01',
 };
 
-/** Pedazo natural de 3 a 5 palabras que no termina en articulo ni preposicion. */
-function trozoNatural(frase, minimo = 3, maximo = 5) {
-  const lista = palabras(frase);
-  const funcionales = new Set(['el', 'la', 'de', 'en', 'un', 'una', 'a', 'y', 'que', 'sin', 'tu', 'su', 'para', 'con', 'por', 'al', 'se', 'lo', 'los', 'las']);
-  const acc = [];
-  for (let i = 0; i < lista.length; i += 1) {
-    acc.push(lista[i]);
-    const siguiente = norm(lista[i + 1] ?? '');
-    const ultima = norm(acc[acc.length - 1]);
-    if (acc.length >= minimo && !funcionales.has(ultima) && (!siguiente || funcionales.has(siguiente))) break;
-    if (acc.length >= maximo) break;
-  }
-  return acc.join(' ');
+/** Normaliza la respuesta del LLM al guion v3 (escenas + etiquetas de 1 a 3 palabras). */
+export function normalizarGuionV2(raw, { cfg, tema, id, fecha }) {
+  const claimData = loadClaims();
+  const ctaLinea = CIERRE_PERMITIDO.includes(`${cfg.brand.cta} en ${cfg.brand.site}`)
+    ? `${cfg.brand.cta} en ${cfg.brand.site}`
+    : CIERRE_PERMITIDO[0];
+  const trozoCta = ctaLinea.split(' ').slice(2, 4).join(' ');
+  const brutos = Array.isArray(raw?.capitulos) ? raw.capitulos : [];
+  const vistos = new Set();
+  const capitulos = [];
+  brutos.forEach((c, i) => {
+    const escena = ESCENA_IDS.includes(c?.escena) ? c.escena : null;
+    const voz = limpio(c?.voz);
+    const esCta = escena === ESCENA_CIERRE;
+    const textoVoz = esCta ? ctaLinea : voz;
+    const conEjemplo = cifrasDe(textoVoz).some(({ crudo }) => claimDeCifra(crudo, claimData, textoVoz)?.tipo === 'ejemplo');
+    let etiquetas = (Array.isArray(c?.etiquetas) ? c.etiquetas : [])
+      .map((e) => limpio(e).replace(/\.\s*$/, ''))
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((e) => {
+        const corta = palabras(e).length > MAX_PALABRAS_ETIQUETA ? palabras(e).slice(0, MAX_PALABRAS_ETIQUETA).join(' ') : e;
+        return esSubcadenaDeVoz(corta, textoVoz) ? corta : trozoLiteral(textoVoz, corta);
+      })
+      .filter(Boolean);
+    if (esCta) etiquetas = [trozoCta];
+    if (!etiquetas.length && textoVoz) etiquetas = [trozoLiteral(textoVoz, palabras(textoVoz)[0] ?? '')];
+    const escenaFinal = esCta ? ESCENA_CIERRE : escena ?? escenasDeServicio(tema.servicio)[i] ?? 'red_mapa';
+    if (vistos.has(escenaFinal) && !esCta) return;
+    vistos.add(escenaFinal);
+    capitulos.push({
+      nombre: limpio(c?.nombre) || `Capitulo ${i + 1}`,
+      escena: escenaFinal,
+      voz: textoVoz,
+      etiquetas,
+      chip: conEjemplo ? 'EJEMPLO DEL SITIO' : escenaFinal === ESCENA_CIERRE ? null : 'SIMULACIÓN',
+      ancla: (Array.isArray(c?.ancla) ? c.ancla : []).map((a) => String(a).trim().toUpperCase()).filter(Boolean),
+      duracion_s: esCta ? 4.5 : segundos(textoVoz),
+    });
+  });
+  // El cierre siempre existe y va al final.
+  const sinCierre = capitulos.filter((c) => c.escena !== ESCENA_CIERRE);
+  sinCierre.push({
+    nombre: 'Cierre',
+    escena: ESCENA_CIERRE,
+    voz: ctaLinea,
+    etiquetas: [trozoCta],
+    chip: null,
+    ancla: ['B04'],
+    duracion_s: 4.5,
+  });
+  const hashtags = (Array.isArray(raw?.hashtags) ? raw.hashtags : [])
+    .map((h) => '#' + stripAccents(limpio(h)).replace(/[^a-zA-Z0-9]/g, '').toLowerCase())
+    .filter((h) => h.length > 1)
+    .slice(0, 6);
+  const descripciones = {};
+  for (const red of ['linkedin', 'facebook', 'instagram', 'youtube', 'tiktok']) descripciones[red] = limpio(raw?.descripciones?.[red]);
+  return {
+    id,
+    nombre: limpio(raw?.titulo) || tema.escenario,
+    titulo: limpio(raw?.titulo),
+    tema: tema.escenario,
+    servicio: tema.servicio,
+    escenario: tema.escenario,
+    dominio: tema.dominio,
+    origen: tema.origen,
+    tendencia: tema.tendencia ?? null,
+    escenaApertura: sinCierre[0]?.escena ?? 'red_mapa',
+    precio: null,
+    fecha,
+    capitulos: sinCierre,
+    cta: { linea: ctaLinea, ruta: rutaSegura('Diagnóstico gratuito'), duracion_s: 4.5 },
+    hashtags,
+    descripciones,
+  };
 }
 
 /** Aperturas de 8 palabras para el guion de respaldo (se rotan por dia). */
@@ -176,77 +190,28 @@ const APERTURAS = [
   'Esto ocurre dentro de una operacion sin revision.',
 ];
 
-/** Frase literal del fragmento (2 a 6 palabras) dentro de la voz: repara pantallas inventadas. */
-export function trozoLiteral(voz, fragmento) {
-  const deVoz = palabras(voz);
-  const buscadas = palabras(fragmento);
-  if (!buscadas.length) return deVoz.slice(0, 3).join(' ');
-  let mejor = null;
-  for (let i = 0; i < deVoz.length; i += 1) {
-    let coinciden = 0;
-    for (let k = 0; k < Math.min(6, buscadas.length); k += 1) {
-      if (norm(deVoz[i + k] ?? '') === norm(buscadas[k])) coinciden += 1;
-    }
-    if (!mejor || coinciden > mejor.coincidencias) mejor = { i, coincidencias: coinciden };
-  }
-  const inicio = Math.min(mejor && mejor.coincidencias > 0 ? mejor.i : 0, Math.max(0, deVoz.length - 2));
-  const largo = Math.min(4, Math.max(2, deVoz.length - inicio));
-  return deVoz.slice(inicio, inicio + largo).join(' ');
-}
-
 /**
  * Guion de respaldo (escenario que ya existe, validado por la misma compuerta): se usa cuando
- * el LLM falla los 3 intentos. Mantiene el tema del dia, el servicio y el CTA.
+ * el LLM falla los 3 intentos. Mantiene tema, servicio, escenas recomendadas y CTA.
  */
 export function guionDeRespaldo({ cfg, tema, fecha }) {
   const claim = CLAIM_POR_SERVICIO[tema.servicio] ?? 'I05';
   const escenario = limpio(tema.escenario);
   const apertura = APERTURAS[Math.abs([...String(fecha)].reduce((a, c) => a + c.charCodeAt(0), 0)) % APERTURAS.length];
-  // "puede" ancla la afirmacion de riesgo sin prometer nada y mantiene el capitulo en 16 a 18 palabras.
   const segunda = `${escenario.charAt(0).toUpperCase()}${escenario.slice(1)} puede pasar sin aviso.`;
+  const escenas = escenasDeServicio(tema.servicio).slice(0, 4);
+  const cap = (nombre, escena, voz, etiquetas, ancla) => ({ nombre, escena, voz, etiquetas, chip: 'SIMULACIÓN', ancla, duracion_s: segundos(voz) });
+  const ctaLinea = CIERRE_PERMITIDO[0];
   const capitulos = [
-    {
-      nombre: 'Alerta',
-      plantilla: 'alert_hook',
-      voz: `${apertura} ${segunda}`,
-      pantalla: [trozoNatural(apertura), trozoNatural(escenario)],
-      chip: null,
-      ancla: [claim, 'B19'],
-      duracion_s: segundos(`${apertura} ${segunda}`),
-    },
-    {
-      nombre: 'Puente',
-      plantilla: 'bridge_rings',
-      voz: 'Imagina que esto sigue igual durante seis meses. Nadie mide el avance ni el efecto en tu operacion.',
-      pantalla: ['esto sigue igual', 'el efecto en tu operacion'],
-      chip: null,
-      ancla: [claim],
-      duracion_s: segundos('Imagina que esto sigue igual durante seis meses. Nadie mide el avance ni el efecto en tu operacion.'),
-    },
-    {
-      nombre: 'Solucion',
-      plantilla: 'product_card',
-      voz: 'Revisamos tu operacion y ordenamos los riesgos por prioridad. Tu autorizas por escrito antes de cualquier cambio.',
-      pantalla: ['ordenamos los riesgos', 'Tu autorizas por escrito'],
-      chip: null,
-      ancla: [claim, 'B19', 'B13'],
-      duracion_s: segundos('Revisamos tu operacion y ordenamos los riesgos por prioridad. Tu autorizas por escrito antes de cualquier cambio.'),
-      fichaLogo: true,
-    },
-    {
-      nombre: 'Confianza',
-      plantilla: 'trust_cards',
-      voz: 'Compromisos por escrito en cada servicio y cada plan. Firmamos un acuerdo de confidencialidad antes de revisar.',
-      pantalla: ['Compromisos por escrito', 'un acuerdo de confidencialidad'],
-      chip: null,
-      ancla: ['B12', 'B14'],
-      duracion_s: segundos('Compromisos por escrito en cada servicio y cada plan. Firmamos un acuerdo de confidencialidad antes de revisar.'),
-    },
+    cap('Alerta', escenas[0], `${apertura} ${segunda}`, [trozoLiteral(`${apertura} ${segunda}`, escenario)], [claim, 'B19']),
+    cap('Contexto', escenas[1], 'Imagina que esto sigue igual durante seis meses. Nadie mide el avance ni el efecto en tu operacion.', ['seis meses', 'operacion'], [claim]),
+    cap('Solucion', escenas[2], 'Revisamos tu operacion y ordenamos los riesgos por prioridad. Tu autorizas por escrito antes de cualquier cambio.', ['riesgos por prioridad', 'autorizas'], [claim, 'B19', 'B13']),
+    cap('Confianza', escenas[3], 'Compromisos por escrito en cada servicio y cada plan. Firmamos un acuerdo de confidencialidad antes de revisar.', ['cada plan', 'confidencialidad'], ['B12', 'B14']),
     {
       nombre: 'Cierre',
-      plantilla: 'cta_button',
-      voz: CIERRE_PERMITIDO[0],
-      pantalla: [CIERRE_PERMITIDO[0].split(' ').slice(2, 4).join(' ')],
+      escena: ESCENA_CIERRE,
+      voz: ctaLinea,
+      etiquetas: [ctaLinea.split(' ').slice(2, 4).join(' ')],
       chip: null,
       ancla: ['B04'],
       duracion_s: 4.5,
@@ -262,12 +227,12 @@ export function guionDeRespaldo({ cfg, tema, fecha }) {
     dominio: tema.dominio,
     origen: tema.origen,
     tendencia: tema.tendencia ?? null,
-    plantillaApertura: 'alert_hook',
+    escenaApertura: escenas[0],
     precio: null,
     fecha,
     respaldo: true,
     capitulos,
-    cta: { linea: CIERRE_PERMITIDO[0], ruta: rutaSegura('Diagnóstico gratuito'), duracion_s: 4.5 },
+    cta: { linea: ctaLinea, ruta: rutaSegura('Diagnóstico gratuito'), duracion_s: 4.5 },
     hashtags: ['#ciberseguridad', '#empresas', '#soporte', '#respaldo'],
     descripciones: {},
   };
@@ -279,13 +244,13 @@ export function storyboardTextoV2(guion) {
     `Tema: ${guion.tema} · servicio ${guion.servicio} · origen ${guion.origen ?? 'banco'}`,
     guion.tendencia ? `Tendencia: ${guion.tendencia.titulo} (${guion.tendencia.fuente} ${guion.tendencia.fecha})` : 'Tendencia: sin cruce valido, tema del banco',
     '',
-    'Lo que se dice -> lo que se ve:',
+    'Lo que se dice -> lo que se ve (escena simulada y etiquetas, sin guion en pantalla):',
   ];
   let t = 0;
   for (const cap of guion.capitulos) {
-    lineas.push(`${t.toFixed(1)}-${(t + Number(cap.duracion_s)).toFixed(1)} s · ${cap.plantilla}${cap.chip ? ` [chip ${cap.chip}]` : ''}`);
+    lineas.push(`${t.toFixed(1)}-${(t + Number(cap.duracion_s)).toFixed(1)} s · ${cap.escena}${cap.chip ? ` [chip ${cap.chip}]` : ''}`);
     lineas.push(`   voz: ${cap.voz}`);
-    lineas.push(`   pantalla: ${(cap.pantalla ?? []).map((p) => `"${p}"`).join(' · ') || 'sin texto en pantalla'}`);
+    lineas.push(`   etiquetas: ${(cap.etiquetas ?? []).map((p) => `"${p}"`).join(' · ') || 'sin etiquetas'}`);
     lineas.push(`   ancla: ${(cap.ancla ?? []).join(', ') || 'sin ancla'}`);
     t += Number(cap.duracion_s);
   }
@@ -299,6 +264,7 @@ export function storyboardTextoV2(guion) {
  */
 export async function generarGuionV2({ cfg, tema, historial, fecha, intentosMax = 3, log: logger = log }) {
   const claimData = loadClaims();
+  const escenasSugeridas = escenasDeServicio(tema.servicio);
   const evitar = (historial?.videos ?? [])
     .filter((v) => v.servicio === tema.servicio || v.escenario === tema.escenario)
     .slice(-6)
@@ -310,9 +276,9 @@ export async function generarGuionV2({ cfg, tema, historial, fecha, intentosMax 
       logger.info(`guion v2: intento ${intento}/${intentosMax} (temperatura ${temperatura}) · LLM ${llmLabel(cfg)}`);
       const { data, metrics } = await chatJson(cfg, {
         system: buildSystemPromptV2(),
-        user: buildUserPromptV2(cfg, tema, { tendencia: tema.tendencia, evitar, problemas }),
+        user: buildUserPromptV2(cfg, tema, { tendencia: tema.tendencia, evitar, problemas, escenasSugeridas }),
         temperature: temperatura,
-        maxTokens: 2200, // 7 capitulos + 5 descripciones no caben en el limite por omision
+        maxTokens: 2200,
         schema: scriptSchemaV2(),
       });
       const guion = normalizarGuionV2(data, { cfg, tema, id: `video_${fecha}`, fecha });
@@ -320,14 +286,14 @@ export async function generarGuionV2({ cfg, tema, historial, fecha, intentosMax 
       const repeticion = evaluarContraHistorial(entradaDeGuion(guion, { fecha }), historial, { fecha });
       const total = gate.metricas.duracionTotal;
       const ajuste = [];
-      if (total < 28) ajuste.push(`el video dura ${total} s: agrega uno o dos capitulos narrativos mas (maximo 7 capitulos en total) con plantillas distintas`);
-      if (total > 38) ajuste.push(`el video dura ${total} s: quita un capitulo narrativo`);
+      if (total < 28) ajuste.push(`el video dura ${total} s: agrega uno o dos capitulos con escena simulada (maximo 7 capitulos en total)`);
+      if (total > 38) ajuste.push(`el video dura ${total} s: quita un capitulo`);
       const primera = sentenceSplit(guion.capitulos[0]?.voz ?? '')[0] ?? '';
       const ganchoLargo = palabras(primera).length > 8 ? [`el gancho tiene ${palabras(primera).length} palabras: la primera frase debe tener EXACTAMENTE 8`] : [];
       const todos = [...gate.problemas, ...repeticion.problemas, ...ganchoLargo, ...ajuste];
-      logger.info(`guion v2: ${guion.capitulos.map((c) => `${c.plantilla}:${palabras(c.voz).length}p/${c.duracion_s}s`).join(' ')} · total ${gate.metricas.duracionTotal} s`);
+      logger.info(`guion v2: ${guion.capitulos.map((c) => `${c.escena}:${palabras(c.voz).length}p/${c.duracion_s}s`).join(' ')} · total ${total} s`);
       if (!todos.length) {
-        logger.info(`guion v2 ok: ${guion.capitulos.length} capitulos, ${gate.metricas.duracionTotal} s, ${gate.metricas.palabrasPorFrase.promedio} palabras/frase, tokens/s ${metrics?.tokensPerSecond ?? 'n/d'}`);
+        logger.info(`guion v2 ok: ${guion.capitulos.length} capitulos, ${total} s, ${gate.metricas.palabrasPorFrase.promedio} palabras/frase, tokens/s ${metrics?.tokensPerSecond ?? 'n/d'}`);
         return { ok: true, guion, problemas: [], intentos: intento, metricas: gate.metricas, similitudMaxima: repeticion.similitudMaxima, tokensPerSecond: metrics?.tokensPerSecond ?? null };
       }
       problemas = todos;
@@ -358,19 +324,6 @@ export async function guionDelDia({ cfg, tema, historial, fecha, intentosMax = 3
     return { ok: false, guion: null, problemas: [...problemas, ...resultado.problemas], intentos: intentosMax, respaldoFallido: true };
   }
   logger.info(`guion de respaldo ok: ${respaldo.capitulos.length} capitulos, ${gate.metricas.duracionTotal} s, ${gate.metricas.palabrasPorFrase.promedio} palabras/frase`);
-  return {
-    ok: true,
-    guion: respaldo,
-    problemas: [],
-    intentos: intentosMax,
-    respaldo: true,
-    metricas: gate.metricas,
-    similitudMaxima: repeticion.similitudMaxima,
-    tokensPerSecond: null,
-  };
+  return { ok: true, guion: respaldo, problemas: [], intentos: intentosMax, respaldo: true, metricas: gate.metricas, similitudMaxima: repeticion.similitudMaxima, tokensPerSecond: null };
 }
 
-/** Resumen corto de frases del guion, para descripciones y metadata. */
-export function frasesDelGuionV2(guion) {
-  return guion.capitulos.flatMap((c) => sentenceSplit(c.voz));
-}

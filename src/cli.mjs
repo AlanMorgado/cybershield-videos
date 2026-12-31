@@ -6,16 +6,14 @@ import { sendTelegram } from './notify.mjs';
 loadEnv();
 const log = createLogger('cli');
 const USAGE = [
-  'Uso: node src/cli.mjs generar [--dry-run] [--fecha-simulada "AAAA-MM-DD HH:MM"] [--forzar]',
+  'Uso: node src/cli.mjs generar [--dry-run] [--prueba] [--servicio X] [--escenario "Y"] [--fecha-simulada "AAAA-MM-DD HH:MM"] [--forzar]',
   '     node src/cli.mjs aprobar [--dry-run] [--fecha-simulada "AAAA-MM-DD HH:MM"]',
-  '     node src/cli.mjs vigilar [--dry-run] [--fecha-simulada "AAAA-MM-DD HH:MM"] [--simular N] [--comando pendientes|estado]',
+  '     node src/cli.mjs bot [--minutes N] [--dry-run]',
   '     node src/cli.mjs generate [--dry-run] [--fecha-simulada "AAAA-MM-DD HH:MM"]',
-  '     node src/cli.mjs stock-semilla [--dry-run] [--max N]',
-  '     node src/cli.mjs audio catalog [--aceptar-sugeridos] [--fuente X] [--licencia X] [--url-licencia X] [--mood "archivo=mood"]',
   '     node src/cli.mjs audio sfx',
   '     node src/cli.mjs channels',
   '     node src/cli.mjs muestras [--fecha AAAA-MM-DD] [--sin-telegram] [--registrar]',
-  '     node src/cli.mjs muestra-video [--muestra muestra_alerta] [--sin-telegram] [--sin-render]',
+  '     node src/cli.mjs muestra-video [--muestra muestra_iam] [--sin-telegram] [--sin-render]',
 ].join('\n');
 
 function valueOf(rest, index, flag) {
@@ -79,6 +77,8 @@ function parseArgs(argv) {
     else if (arg === '--muestra') opts.muestra = valueOf(rest, ++i, arg);
     else if (arg === '--sin-render') opts.sinRender = true;
     else if (arg === '--prueba') opts.prueba = true;
+    else if (arg === '--servicio') opts.servicio = valueOf(rest, ++i, arg);
+    else if (arg === '--escenario') opts.escenario = valueOf(rest, ++i, arg);
     else if (!arg.startsWith('--') && command === 'audio' && sub === null) sub = arg;
     else throw new Error(`Argumento no reconocido: ${arg}`);
   }
@@ -105,16 +105,6 @@ async function main() {
   if (command === 'generate') {
     const { runGenerate } = await import('./generate.mjs');
     await runGenerate(opts);
-    return;
-  }
-  if (command === 'stock-semilla') {
-    const { runStockSemilla } = await import('./stock.mjs');
-    await runStockSemilla(opts);
-    return;
-  }
-  if (command === 'audio' && sub === 'catalog') {
-    const { runAudioCatalog } = await import('./audio/catalog.mjs');
-    await runAudioCatalog(opts);
     return;
   }
   if (command === 'audio' && sub === 'sfx') {

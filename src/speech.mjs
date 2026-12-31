@@ -1,4 +1,3 @@
-import { narrationParts } from './content.mjs';
 import { UserFacingError } from './errors.mjs';
 import { loadLexicon, normKey } from './lexicon.mjs';
 
@@ -28,10 +27,6 @@ export function profileFor(cfg, letter = null) {
     highpassHz: voice.highpass_hz ?? 80,
     targetLufs: voice.target_lufs ?? -16,
   };
-}
-
-export function voiceProfile(cfg, letter = null) {
-  return profileFor(cfg, letter);
 }
 
 export function voiceLabel(profile) {
@@ -115,9 +110,6 @@ function sentencePieces({ words, matches, profile }) {
 }
 
 /** Plan de habla: utterances (cada una se sintetiza aparte) + joins (silencio o mezcla tras cada una). */
-export function buildSpeechPlan({ cfg, script, letter = null }) {
-  return planParts({ cfg, parts: narrationParts(script, cfg), profile: voiceProfile(cfg, letter) });
-}
 
 export function planParts({ cfg, parts, profile }) {
   const lexicon = loadLexicon(cfg);
@@ -185,8 +177,4 @@ export function planParts({ cfg, parts, profile }) {
   return { narration, signature, profile, utterances, joins };
 }
 
-export function speechSignature(cfg, letter = null) {
-  const profile = voiceProfile(cfg, letter);
-  const lexicon = loadLexicon(cfg);
-  return `${profile.letter}|${profile.rate}|${profile.pitch}|${profile.lexicon ? lexicon.fingerprint : 'x'}`;
-}
+

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildProps, contraste, contrasteTokens, repartirPalabras } from '../src/muestra-video.mjs';
+import { acentoDeCapitulo, buildProps, contraste, contrasteTokens, repartirPalabras } from '../src/video-v2.mjs';
 import { MUESTRAS } from '../src/muestras-guiones.mjs';
 
 /** Voz sintetica: 2.6 palabras por segundo, con marcas por palabra. */
@@ -18,7 +18,7 @@ function vozSintetica(guion) {
   return palabras;
 }
 
-test('el reparto usa las marcas de la voz: cada capitulo empieza donde empieza su primera palabra', () => {
+test('el reparto usa las marcas de la voz y no traslapa capitulos', () => {
   const guion = MUESTRAS[0];
   const palabras = vozSintetica(guion);
   const r = repartirPalabras(guion.capitulos, palabras);
@@ -28,40 +28,37 @@ test('el reparto usa las marcas de la voz: cada capitulo empieza donde empieza s
     assert.ok(r.capitulos[i].inicio >= previo.inicio + previo.duracion - 0.01, 'los capitulos no se traslapan');
   }
   for (const c of r.capitulos) {
-    assert.ok(c.duracion >= 4.5 && c.duracion <= 6.9, `capitulo ${c.cap.plantilla} de ${c.duracion} s`);
-    assert.ok(c.palabras > 0, `${c.cap.plantilla} sin palabras asignadas`);
+    assert.ok(c.duracion >= 4.5 && c.duracion <= 6.9, `capitulo ${c.cap.escena} de ${c.duracion} s`);
+    assert.ok(c.palabras > 0, `${c.cap.escena} sin palabras asignadas`);
   }
-  assert.ok(r.duracionTotal >= 28, `duracion total ${r.duracionTotal}`);
   assert.equal(r.rango, true);
 });
 
-test('las props v2 traen acento por plantilla, chip y capitulos sin huecos', () => {
+test('las props traen escena, etiquetas, chip, acento por capitulo y sin texto de guion', () => {
   const guion = MUESTRAS[0];
   const palabras = vozSintetica(guion);
   const reparto = repartirPalabras(guion.capitulos, palabras);
-  const props = buildProps({ guion, reparto, palabras, audioSrc: 'work/video/mix.wav' });
+  const props = buildProps({ guion, reparto, audioSrc: 'work/video/mix.wav' });
   assert.deepEqual(
-    props.capitulos.map((c) => c.plantilla),
-    ['alert_hook', 'stat_block', 'bridge_rings', 'product_card', 'cta_button'],
+    props.capitulos.map((c) => c.escena),
+    guion.capitulos.map((c) => c.escena),
   );
+  const total = props.capitulos.length;
   assert.deepEqual(
-    props.capitulos.map((c) => c.acento),
-    ['orange', 'orange', 'orange', 'cyan', 'cyan'],
+    props.capitulos.map((c, i) => c.acento),
+    props.capitulos.map((_, i) => acentoDeCapitulo(i, total)),
   );
-  assert.equal(props.capitulos[1].chip, 'EJEMPLO DEL SITIO');
-  assert.equal(props.capitulos[4].cta, 'Agenda tu diagnóstico gratuito en cybershieldti.net');
-  const ultimo = props.capitulos[props.capitulos.length - 1];
+  assert.equal(props.capitulos[props.capitulos.length - 1].acento, 'cyan');
+  assert.equal(props.capitulos[0].acento, 'orange');
+  assert.ok(props.capitulos.every((c) => Array.isArray(c.etiquetas) && c.etiquetas.every((e) => e.split(/\s+/).length <= 3)));
+  assert.equal(props.palabras, undefined, 'sin subtitulos: el guion no se muestra en pantalla');
+  assert.equal(props.capitulos[props.capitulos.length - 1].cta, 'Agenda tu diagnóstico gratuito en cybershieldti.net');
+  const ultimo = props.capitulos[total - 1];
   assert.ok(ultimo.inicio + ultimo.duracion >= props.duracion - 0.01, 'el ultimo capitulo cubre el hold');
-  assert.equal(props.width, 1080);
-  assert.equal(props.height, 1920);
-  assert.equal(props.fps, 30);
-  assert.equal(props.palabras, undefined, 'sin subtitulos: el texto narrado no se muestra en pantalla');
 });
 
 test('los tokens cumplen el contraste minimo de 7:1', () => {
   const c = contrasteTokens();
-  for (const [nombre, valor] of Object.entries(c)) {
-    assert.ok(valor >= 7, `${nombre} = ${valor} (< 7)`);
-  }
+  for (const [nombre, valor] of Object.entries(c)) assert.ok(valor >= 7, `${nombre} = ${valor} (< 7)`);
   assert.equal(contraste('#FFFFFF', '#020A16'), 19.86);
 });

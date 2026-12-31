@@ -10,6 +10,7 @@ import { loadClaims } from './claims.mjs';
 import { createLogger } from './logger.mjs';
 import { enlaceUtm, LANDINGS, REDES, rutaDeServicio } from './utm.mjs';
 import { analizarGuion, CIERRE_PERMITIDO, vozCompleta } from './tono.mjs';
+import { ESCENAS } from './escenas-v2.mjs';
 import { cargarHistorial, entradaDeGuion, evaluarContraHistorial, guardarHistorial, registrarEnHistorial } from './historial.mjs';
 import { ejecutarPaso, guardarEstado, leerEstado, marcarPaso, registrarIncidente, rutaEstado } from './estado-run.mjs';
 import { MUESTRAS } from './muestras-guiones.mjs';
@@ -19,17 +20,8 @@ import { dateInTz } from './dates.mjs';
 
 const log = createLogger('muestras');
 
-/** Plantillas del catalogo y que mensaje cubre cada una (seccion 5). */
-export const PLANTILLA_INFO = {
-  alert_hook: 'gancho de alerta, maximo 3 s',
-  stat_block: 'contador con leyenda y chip obligatorio',
-  bridge_rings: 'frase puente con anillos de radar',
-  slogan_stack: 'eslogan apilado con escudo',
-  product_card: 'ficha de logo y lista de lo que se revisa',
-  split_compare: 'pantalla dividida de 3 metricas por lado',
-  trust_cards: 'tarjetas POR QUE CONFIAR escalonadas',
-  cta_button: 'boton cian grande con la URL',
-};
+/** Escenas del catalogo y que muestra cada una. */
+export const ESCENA_INFO = Object.fromEntries(ESCENAS.map((e) => [e.id, e.describe]));
 
 export function storyboardTexto(guion, { similitudMaxima = 0, contra = null } = {}) {
   const lineas = [
@@ -39,14 +31,14 @@ export function storyboardTexto(guion, { similitudMaxima = 0, contra = null } = 
     `Escenario: ${guion.escenario}`,
     `Similitud maxima contra el historial: ${similitudMaxima}${contra ? ` (${contra})` : ''}`,
     '',
-    'Lo que se dice -> lo que se ve:',
+    'Lo que se dice -> lo que se ve (escena simulada y etiquetas, sin guion en pantalla):',
   ];
   let t = 0;
   for (const cap of guion.capitulos) {
     const chip = cap.chip ? ` [chip ${cap.chip}]` : '';
-    lineas.push(`${t.toFixed(1)}-${(t + cap.duracion_s).toFixed(1)} s · ${cap.plantilla} (${PLANTILLA_INFO[cap.plantilla] ?? ''})${chip}`);
+    lineas.push(`${t.toFixed(1)}-${(t + cap.duracion_s).toFixed(1)} s · ${cap.escena} (${ESCENA_INFO[cap.escena] ?? ''})${chip}`);
     lineas.push(`   voz: ${cap.voz}`);
-    lineas.push(`   pantalla: ${(cap.pantalla ?? []).map((p) => `"${p}"`).join(' · ')}`);
+    lineas.push(`   etiquetas: ${(cap.etiquetas ?? []).map((p) => `"${p}"`).join(' · ')}`);
     lineas.push(`   ancla: ${(cap.ancla ?? []).join(', ') || 'sin ancla'}`);
     t += cap.duracion_s;
   }
@@ -61,7 +53,7 @@ export function metricasTexto(analisis, enlaces) {
     `Adjetivos por sustantivo: ${m.adjetivosPorSustantivo}`,
     `Coincidencias de la lista prohibida: ${m.coincidenciasListaProhibida}`,
     `Anclaje de riesgo: ${m.afirmacionesAncladas}/${m.afirmacionesRiesgo}`,
-    `Congruencia pantalla-voz: ${m.congruenciaPantalla}/${m.textosEnPantalla}`,
+    `Etiquetas literales de la voz: ${m.congruenciaPantalla}/${m.textosEnPantalla}`,
     `Capitulos: ${m.capitulos} · duracion ${m.duracionTotal} s`,
     `Compuerta: ${analisis.ok ? 'OK' : `RECHAZADO (${(analisis.problemas ?? []).length})`}`,
     enlaces?.length ? `UTM de ejemplo: ${enlaces[0]}` : '',

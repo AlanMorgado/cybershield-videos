@@ -1,6 +1,6 @@
 /**
  * Anti-repeticion (seccion 9). historial.json guarda tema, servicio, escenario, gancho,
- * frases clave, plantillas y secuencia de escenas de cada video, aprobado o no.
+ * frases clave, escenas y secuencia de escenas de cada video, aprobado o no.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -66,9 +66,9 @@ export function entradaDeGuion(guion, { fecha }) {
     gancho: sentenceSplit(guion.capitulos[0].voz)[0] ?? '',
     frasesClave: guion.capitulos.flatMap((c) => sentenceSplit(c.voz)).slice(0, 4),
     texto,
-    plantillas: guion.capitulos.map((c) => c.plantilla),
-    secuenciaEscenas: guion.capitulos.map((c) => `${c.plantilla}:${c.nombre ?? ''}`),
-    apertura: guion.capitulos[0].plantilla,
+    escenas: guion.capitulos.map((c) => c.escena),
+    secuenciaEscenas: guion.capitulos.map((c) => `${c.escena}:${c.nombre ?? ''}`),
+    apertura: guion.capitulos[0].escena,
     resultado: 'pendiente',
   };
 }
@@ -78,7 +78,7 @@ const diasEntre = (a, b) => Math.abs(Date.parse(a) - Date.parse(b)) / 86400000;
 /**
  * Devuelve { ok, problemas, similitudMaxima, motivo } contra el historial.
  * Limites: pareja servicio+escenario 60 dias, 6 primeras palabras del gancho,
- * similitud de 3-gramas <= 0.35, secuencia de plantillas y apertura del dia anterior.
+ * similitud de 3-gramas <= 0.35, secuencia de escenas y apertura del dia anterior.
  */
 export function evaluarContraHistorial(entrada, historial, { fecha = entrada.fecha, maxSimilitud = 0.35 } = {}) {
   const problemas = [];
@@ -103,12 +103,12 @@ export function evaluarContraHistorial(entrada, historial, { fecha = entrada.fec
       contra = v.fecha;
     }
     if (sim > maxSimilitud) problemas.push(`similitud ${sim} con el video de ${v.fecha} (maximo ${maxSimilitud})`);
-    if (JSON.stringify(v.plantillas ?? []) === JSON.stringify(entrada.plantillas ?? [])) {
-      problemas.push(`secuencia de plantillas repetida del video de ${v.fecha}`);
+    if (JSON.stringify(v.escenas ?? []) === JSON.stringify(entrada.escenas ?? [])) {
+      problemas.push(`secuencia de escenas repetida del video de ${v.fecha}`);
     }
   }
   if (aperturaAyer && aperturaAyer.apertura === entrada.apertura) {
-    problemas.push(`misma plantilla de apertura que el dia anterior (${aperturaAyer.fecha})`);
+    problemas.push(`misma escena de apertura que el dia anterior (${aperturaAyer.fecha})`);
   }
   return { ok: problemas.length === 0, problemas: [...new Set(problemas)], similitudMaxima, contra };
 }

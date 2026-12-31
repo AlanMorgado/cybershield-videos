@@ -1,6 +1,6 @@
 /**
- * Produccion del video v2 (seccion 4-5, 10): voz, mezcla con efectos suaves, render con las
- * plantillas y tokens v2, QA y hoja de fotogramas. Lo usan el flujo diario y las muestras.
+ * Produccion del video v3 (direccion hibrida): voz, mezcla con efectos suaves, render con las
+ * escenas simuladas y los tokens v2, QA y hoja de fotogramas. Lo usan el diario y las muestras.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -18,17 +18,14 @@ import { probeMedia } from './render.mjs';
 const ENTRY = path.join(ROOT, 'remotion', 'v2', 'index.ts');
 const COMPOSITION_ID = 'CybershieldV2';
 
-/** Acento por plantilla: naranja = riesgo, cian = solucion (nunca se invierte en un video). */
-export const ACENTO_POR_PLANTILLA = {
-  alert_hook: 'orange',
-  stat_block: 'orange',
-  bridge_rings: 'orange',
-  split_compare: 'orange',
-  slogan_stack: 'cyan',
-  product_card: 'cyan',
-  trust_cards: 'cyan',
-  cta_button: 'cyan',
-};
+/**
+ * Acento por capitulo: naranja = riesgo (primera mitad del relato) y cian = solucion
+ * (segunda mitad y cierre). Nunca se invierte dentro de un video.
+ */
+export function acentoDeCapitulo(indice, total) {
+  if (indice >= total - 1) return 'cyan';
+  return indice < Math.ceil((total - 1) / 2) ? 'orange' : 'cyan';
+}
 
 /** Contraste WCAG entre dos colores (seccion 4: minimo 7:1 en todo texto principal). */
 export function contraste(hexA, hexB) {
@@ -87,7 +84,7 @@ export function repartirPalabras(capitulos, palabras, { minimo = 28, maximo = 38
     if (encontradas.length) {
       inicio = Math.max(inicioPrevio, encontradas[0].start - 0.3);
       const finVoz = encontradas[encontradas.length - 1].end;
-      duracion = Math.max(4.5, finVoz - inicio + (cap.plantilla === 'cta_button' ? 0.8 : 0.55));
+      duracion = Math.max(4.5, finVoz - inicio + (cap.escena === 'cta_cierre' ? 0.8 : 0.55));
       cursor = j;
     }
     const inicioR = Number(inicio.toFixed(2));
@@ -99,15 +96,15 @@ export function repartirPalabras(capitulos, palabras, { minimo = 28, maximo = 38
   return { capitulos: salida, duracionTotal: total, rango: total >= minimo && total <= maximo };
 }
 
-/** Props de Remotion a partir del guion (sin subtitulos: solo plantillas y movimiento). */
+/** Props de Remotion a partir del guion (sin guion en pantalla: escenas, etiquetas y chips). */
 export function buildProps({ guion, reparto, audioSrc, sitio = 'cybershieldti.net' }) {
-  const capitulos = reparto.capitulos.map(({ cap, inicio, duracion }) => ({
-    plantilla: cap.plantilla,
-    etiqueta: String(cap.nombre ?? cap.plantilla).toUpperCase(),
-    pantalla: cap.pantalla ?? [],
+  const total = reparto.capitulos.length;
+  const capitulos = reparto.capitulos.map(({ cap, inicio, duracion }, i) => ({
+    escena: cap.escena,
+    etiquetas: cap.etiquetas ?? [],
     chip: cap.chip ?? null,
-    acento: ACENTO_POR_PLANTILLA[cap.plantilla] ?? 'cyan',
-    cta: cap.plantilla === 'cta_button' ? guion.cta.linea : null,
+    acento: acentoDeCapitulo(i, total),
+    cta: cap.escena === 'cta_cierre' ? guion.cta.linea : null,
     inicio,
     duracion,
   }));
@@ -177,14 +174,14 @@ export async function producirVideoV2({ cfg, guion, outDir, videoName, workDir =
 
   const reparto = repartirPalabras(guion.capitulos, words);
   const ultimo = reparto.capitulos[reparto.capitulos.length - 1];
-  log.info(`capitulos: ${reparto.capitulos.map((c) => `${c.cap.plantilla}@${c.inicio}s(${c.duracion}s)`).join(' ')} · total ${reparto.duracionTotal} s`);
+  log.info(`capitulos: ${reparto.capitulos.map((c) => `${c.cap.escena}@${c.inicio}s(${c.duracion}s)`).join(' ')} · total ${reparto.duracionTotal} s`);
 
   const catalog = loadCatalog(cfg);
   const { track: music } = pickTrack(catalog, { mood: 'confiable', lastUsed: [], noRepeat: 0 });
   const taglineStart = Number((ultimo.inicio + 0.9).toFixed(2));
   const timeline = { segments: [], closingStart: ultimo.inicio, taglineStart, durationSeconds: reparto.duracionTotal, words };
   const cfgAudio = { ...cfg, audio: { ...cfg.audio, sfx_gain_db: -18 } };
-  const cuesSuaves = buildCuesSuaves(reparto.capitulos.map((c) => ({ plantilla: c.cap.plantilla, inicio: c.inicio })), taglineStart);
+  const cuesSuaves = buildCuesSuaves(reparto.capitulos.map((c) => ({ escena: c.cap.escena, inicio: c.inicio })), taglineStart);
   const audio = await mixAudio({ cfg: cfgAudio, workVideoDir, timeline, music, log, cuesOverride: cuesSuaves });
   log.info(`audio: ${audio.stats.lufs} LUFS · pico ${audio.stats.truePeakDb} dBTP · ${audio.cues.length} efectos suaves a -18 dBFS`);
 

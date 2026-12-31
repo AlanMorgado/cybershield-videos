@@ -1,10 +1,12 @@
 /**
  * Compuerta de tono y texto (secciones 6, 7 y 13). Bloqueante: un fallo detiene ese video.
- * Modelo de guion v2 (capitulos):
- *   { id, tema, servicio, escenario, capitulos: [{ nombre, plantilla, voz, pantalla, chip, ancla, duracion_s }],
+ * Modelo de guion v3 (direccion hibrida, sin guion narrado en pantalla):
+ *   { id, tema, servicio, escenario, capitulos: [{ nombre, escena, voz, etiquetas, chip, ancla, duracion_s }],
  *     cta: { linea, ruta, duracion_s }, precio: null | { texto, claimId } }
+ * "etiquetas" son 1 a 3 palabras (nunca el guion), literales de la voz de su capitulo.
  */
 import { cifrasDe, cifrasSinClaim, claimDeCifra, sentenceSplit, stripAccents, tokensOf } from './claims.mjs';
+import { ESCENA_CIERRE, ESCENA_IDS } from './escenas-v2.mjs';
 import { RUTAS_PERMITIDAS, validarUtm } from './utm.mjs';
 
 /** Lista prohibida (seccion 7) mas los equivalentes de 24/7 (seccion 6). */
@@ -56,13 +58,15 @@ const JERGA = ['ransomware', 'phishing', 'firewall', 'zero trust', 'backup', 'en
 
 const RIESGO = /\b(riesgo|riesgos|perder|cifra|cifrado|cifrada|ataque|ca[ií]da|filtra|exfiltra|secuestr|robo|robar|vulnerab|exposici|fraude|bloquead|detenid|sin respaldo|no puede|falla|fallas|intruso|acceso no autorizado)\b/i;
 
-export const PLANTILLAS = ['alert_hook', 'stat_block', 'bridge_rings', 'slogan_stack', 'product_card', 'split_compare', 'trust_cards', 'cta_button'];
-export const TARJETAS = new Set(['product_card', 'trust_cards']);
+export const ESCENAS = ESCENA_IDS;
 export const CIERRE_PERMITIDO = [
   'Agenda tu diagnóstico gratuito en cybershieldti.net',
   'Pide tu diagnóstico gratuito',
   'Revisa tu red sin costo',
 ];
+export const CHIPS = ['EJEMPLO DEL SITIO', 'SIMULACIÓN'];
+export const MAX_ETIQUETAS = 2;
+export const MAX_PALABRAS_ETIQUETA = 3;
 
 export const PALABRAS_POR_SEGUNDO = 2.6;
 export const segundosDe = (texto) => Number((String(texto ?? '').trim().split(/\s+/).filter(Boolean).length / PALABRAS_POR_SEGUNDO).toFixed(2));
@@ -81,10 +85,6 @@ export function esSubcadenaDeVoz(fragmento, lineaVoz) {
 /** Cifras del capitulo: en claims.json, con chip correcto, 1 cada dos frases y maximo 2. */
 function revisarCifras(capitulo, claimData, problemas) {
   const frases = sentenceSplit(capitulo.voz);
-  // El contador solo tiene sentido con una cifra de claims.json en su linea de voz.
-  if (capitulo.plantilla === 'stat_block' && !cifrasDe(capitulo.voz).length) {
-    problemas.push('stat_block sin cifra: usa una cifra de claims.json en ese capitulo o cambia la plantilla (split_compare)');
-  }
   let anteriorConCifra = false;
   let total = 0;
   const ejemplosUsados = new Set();
@@ -95,21 +95,26 @@ function revisarCifras(capitulo, claimData, problemas) {
       continue;
     }
     total += cifras.length;
-    if (anteriorConCifra) problemas.push(`${capitulo.plantilla}: cifras en frases seguidas (maximo una cada dos frases)`);
+    if (anteriorConCifra) problemas.push(`${capitulo.escena}: cifras en frases seguidas (maximo una cada dos frases)`);
     anteriorConCifra = true;
     const sinClaim = cifrasSinClaim(frase, claimData);
-    if (sinClaim.length) problemas.push(`${capitulo.plantilla}: cifra fuera de claims.json (${sinClaim.join(', ')})`);
+    if (sinClaim.length) problemas.push(`${capitulo.escena}: cifra fuera de claims.json (${sinClaim.join(', ')})`);
     for (const { crudo } of cifras) {
       const claim = claimDeCifra(crudo, claimData, frase);
       if (claim?.tipo === 'ejemplo') ejemplosUsados.add(claim.id);
     }
   }
-  if (total > 2) problemas.push(`${capitulo.plantilla}: ${total} cifras en un capitulo (maximo 2)`);
+  if (total > 2) problemas.push(`${capitulo.escena}: ${total} cifras en un capitulo (maximo 2)`);
+  // Chips: EJEMPLO DEL SITIO solo con cifra de ejemplo; SIMULACION en escenas simuladas; nada en el cierre.
+  if (capitulo.chip && !CHIPS.includes(capitulo.chip)) problemas.push(`${capitulo.escena}: chip desconocido "${capitulo.chip}"`);
   if (ejemplosUsados.size && capitulo.chip !== 'EJEMPLO DEL SITIO') {
-    problemas.push(`${capitulo.plantilla}: cifra de ejemplo sin chip EJEMPLO DEL SITIO`);
+    problemas.push(`${capitulo.escena}: cifra de ejemplo sin chip EJEMPLO DEL SITIO`);
   }
   if (!ejemplosUsados.size && capitulo.chip === 'EJEMPLO DEL SITIO') {
-    problemas.push(`${capitulo.plantilla}: chip EJEMPLO DEL SITIO sin cifra de ejemplo`);
+    problemas.push(`${capitulo.escena}: chip EJEMPLO DEL SITIO sin cifra de ejemplo`);
+  }
+  if (capitulo.chip === 'SIMULACIÓN' && capitulo.escena === ESCENA_CIERRE) {
+    problemas.push('el cierre no lleva chip SIMULACIÓN');
   }
   return { total };
 }
@@ -121,21 +126,21 @@ function revisarJerga(capitulo, claimData, problemas) {
   for (const termino of JERGA) {
     if (!new RegExp(`\\b${termino}\\b`).test(txt)) continue;
     if (claimData.claims.some((c) => normPlano(c.text).includes(termino))) continue;
-    if (!new RegExp(`\\b${termino}\\s*,`).test(conComas)) problemas.push(`${capitulo.plantilla}: jerga sin explicar "${termino}"`);
+    if (!new RegExp(`\\b${termino}\\s*,`).test(conComas)) problemas.push(`${capitulo.escena}: jerga sin explicar "${termino}"`);
   }
 }
 
 function revisarFrases(capitulo, problemas) {
   const frases = sentenceSplit(capitulo.voz);
-  const esCta = capitulo.plantilla === 'cta_button';
+  const esCta = capitulo.escena === ESCENA_CIERRE;
   for (const frase of frases) {
     const n = palabras(frase).length;
     // El CTA es una linea fija de cierre: no se le aplica el rango de 8 a 14 palabras.
-    if (!esCta && (n < 8 || n > 14)) problemas.push(`${capitulo.plantilla}: frase de ${n} palabras (se esperan 8 a 14)`);
+    if (!esCta && (n < 8 || n > 14)) problemas.push(`${capitulo.escena}: frase de ${n} palabras (se esperan 8 a 14)`);
     const limpia = frase.replace(/(\d),(?=\d{3}\b)/g, '$1');
     let clausulas = 1 + (limpia.match(/,/g)?.length ?? 0);
     for (const re of CONECTORES_CLAUSULA) clausulas += (limpia.match(re)?.length ?? 0);
-    if (clausulas > 2) problemas.push(`${capitulo.plantilla}: ${clausulas} clausulas en una frase (maximo 2)`);
+    if (clausulas > 2) problemas.push(`${capitulo.escena}: ${clausulas} clausulas en una frase (maximo 2)`);
   }
   return frases;
 }
@@ -187,20 +192,28 @@ export function adjetivosPorSustantivo(texto) {
   return { pares: pares.size, maximo, problemas: [...new Set(problemas)] };
 }
 
-function revisarPantalla(capitulo, problemas) {
-  for (const fragmento of capitulo.pantalla ?? []) {
-    const n = palabras(fragmento).length;
-    if (n < 2 || n > 6) problemas.push(`${capitulo.plantilla}: texto en pantalla "${fragmento}" con ${n} palabras (2 a 6)`);
-    if (/[.]\s*$/.test(fragmento)) problemas.push(`${capitulo.plantilla}: texto en pantalla con punto final: "${fragmento}"`);
-    if (!esSubcadenaDeVoz(fragmento, capitulo.voz)) {
-      problemas.push(`${capitulo.plantilla}: el texto en pantalla "${fragmento}" no es subcadena literal de su linea de voz`);
+/**
+ * Etiquetas en pantalla (regla anti-guion): 1 a 3 palabras, maximo 2 por capitulo, literales de
+ * la voz de su capitulo, sin punto final y nunca una frase del guion.
+ */
+function revisarEtiquetas(capitulo, problemas) {
+  const etiquetas = capitulo.etiquetas ?? [];
+  if (etiquetas.length > MAX_ETIQUETAS) problemas.push(`${capitulo.escena}: ${etiquetas.length} etiquetas (maximo ${MAX_ETIQUETAS})`);
+  for (const etiqueta of etiquetas) {
+    const n = palabras(etiqueta).length;
+    if (n < 1 || n > MAX_PALABRAS_ETIQUETA) {
+      problemas.push(`${capitulo.escena}: etiqueta "${etiqueta}" con ${n} palabras (1 a ${MAX_PALABRAS_ETIQUETA}; el guion no se escribe en pantalla)`);
+    }
+    if (/[.]\s*$/.test(etiqueta)) problemas.push(`${capitulo.escena}: etiqueta con punto final: "${etiqueta}"`);
+    if (!esSubcadenaDeVoz(etiqueta, capitulo.voz)) {
+      problemas.push(`${capitulo.escena}: la etiqueta "${etiqueta}" no es literal de su linea de voz`);
     }
   }
 }
 
 function revisarAnclaje(capitulo, claimData, problemas, metricas) {
   const ids = capitulo.ancla ?? [];
-  for (const id of ids) if (!claimData.byId.has(id)) problemas.push(`${capitulo.plantilla}: ancla inexistente "${id}"`);
+  for (const id of ids) if (!claimData.byId.has(id)) problemas.push(`${capitulo.escena}: ancla inexistente "${id}"`);
   for (const frase of sentenceSplit(capitulo.voz)) {
     if (!RIESGO.test(frase)) continue;
     metricas.afirmacionesRiesgo += 1;
@@ -215,7 +228,7 @@ function revisarAnclaje(capitulo, claimData, problemas, metricas) {
     });
     if (ids.length && cubierta) metricas.afirmacionesAncladas += 1;
     else if (!/\bpuede\b|\bpodr[ií]a\b/i.test(frase)) {
-      problemas.push(`${capitulo.plantilla}: afirmacion de riesgo sin ancla en claims.json y sin "puede": "${frase.slice(0, 70)}"`);
+      problemas.push(`${capitulo.escena}: afirmacion de riesgo sin ancla en claims.json y sin "puede": "${frase.slice(0, 70)}"`);
     }
   }
 }
@@ -242,7 +255,7 @@ function revisarPrecios(guion, cfg, claimData, problemas) {
     else if (!normPlano(claim.text).includes(normPlano(texto))) problemas.push('el precio no es literal de claims.json');
     if (normPlano(guion.cta?.linea ?? '').includes(normPlano(texto))) problemas.push('el precio no puede ir en el CTA');
     const conPrecio = guion.capitulos.filter((c) => normPlano(c.voz).includes(normPlano(texto)));
-    if (conPrecio.some((c) => c.plantilla !== 'product_card')) problemas.push('el precio solo va en el capitulo de solucion');
+    if (conPrecio.some((c) => c.escena === ESCENA_CIERRE)) problemas.push('el precio no va en el capitulo de cierre');
   }
 }
 
@@ -266,15 +279,12 @@ export function analizarGuion(guion, { claimData, cfg = {}, enlaces = [] } = {})
   metricas.capitulos = caps.length;
   if (caps.length < 5 || caps.length > 7) problemas.push(`${caps.length} capitulos (se esperan 5 a 7)`);
 
-  const plantillas = caps.map((c) => c.plantilla);
-  if (new Set(plantillas).size !== plantillas.length) problemas.push('una plantilla se repite entre capitulos');
-  for (const p of plantillas) if (!PLANTILLAS.includes(p)) problemas.push(`plantilla desconocida "${p}"`);
-  if (plantillas.filter((p) => p === 'stat_block').length > 1) problemas.push('mas de un contador (stat_block) por video');
-  if (plantillas.filter((p) => TARJETAS.has(p)).length > 2) problemas.push('mas de 2 capitulos con tarjetas');
-  if (plantillas[0] !== 'alert_hook') problemas.push('el primer capitulo debe ser alert_hook');
-  if (plantillas[plantillas.length - 1] !== 'cta_button') problemas.push('el ultimo capitulo debe ser cta_button');
-  const fichaMal = caps.filter((c) => c.fichaLogo && !['product_card', 'cta_button'].includes(c.plantilla));
-  if (fichaMal.length) problemas.push('ficha de logo solo permitida en Solucion y en el cierre');
+  const escenas = caps.map((c) => c.escena);
+  if (new Set(escenas).size !== escenas.length) problemas.push('una escena se repite entre capitulos');
+  for (const e of escenas) if (!ESCENAS.includes(e)) problemas.push(`escena desconocida "${e}"`);
+  if (escenas[0] === ESCENA_CIERRE) problemas.push('el cierre va al final, no de primero');
+  if (escenas[escenas.length - 1] !== ESCENA_CIERRE) problemas.push('el ultimo capitulo debe ser el cierre (cta_cierre)');
+  if (escenas.filter((e) => e === ESCENA_CIERRE).length > 1) problemas.push('solo un capitulo de cierre');
 
   let palabrasTotales = 0;
   let frasesTotales = 0;
@@ -282,7 +292,7 @@ export function analizarGuion(guion, { claimData, cfg = {}, enlaces = [] } = {})
   let maximo = 0;
 
   for (const cap of caps) {
-    const esCta = cap.plantilla === 'cta_button';
+    const esCta = cap.escena === ESCENA_CIERRE;
     const frases = revisarFrases(cap, problemas);
     for (const frase of esCta ? [] : frases) {
       const n = palabras(frase).length;
@@ -292,25 +302,25 @@ export function analizarGuion(guion, { claimData, cfg = {}, enlaces = [] } = {})
       maximo = Math.max(maximo, n);
     }
     const dur = Number(cap.duracion_s ?? 0);
-    if (dur < 4.5 || dur > 6.5) problemas.push(`${cap.plantilla}: capitulo de ${dur} s (se esperan 4.5 a 6.5 s)`);
+    if (dur < 4.5 || dur > 6.5) problemas.push(`${cap.escena}: capitulo de ${dur} s (se esperan 4.5 a 6.5 s)`);
     const estimado = segundosDe(cap.voz);
-    if (!esCta && Math.abs(estimado - dur) > 1.5) problemas.push(`${cap.plantilla}: la voz dura ~${estimado} s y el capitulo declara ${dur} s`);
+    if (!esCta && Math.abs(estimado - dur) > 1.5) problemas.push(`${cap.escena}: la voz dura ~${estimado} s y el capitulo declara ${dur} s`);
     const adj = adjetivosPorSustantivo(cap.voz);
-    for (const p of adj.problemas) problemas.push(`${cap.plantilla}: ${p}`);
+    for (const p of adj.problemas) problemas.push(`${cap.escena}: ${p}`);
     metricas.adjetivosPorSustantivo = Math.max(metricas.adjetivosPorSustantivo, adj.maximo);
     for (const [re, motivo] of LISTA_PROHIBIDA) {
-      if (re.test(cap.voz) || (cap.pantalla ?? []).some((t) => re.test(t))) {
+      if (re.test(cap.voz) || (cap.etiquetas ?? []).some((t) => re.test(t))) {
         metricas.coincidenciasListaProhibida += 1;
-        problemas.push(`${cap.plantilla}: texto prohibido (${motivo})`);
+        problemas.push(`${cap.escena}: texto prohibido (${motivo})`);
       }
     }
     revisarCifras(cap, claimData, problemas);
     revisarJerga(cap, claimData, problemas);
     revisarAnclaje(cap, claimData, problemas, metricas);
     revisarContinuo(cap.voz, claimData, problemas);
-    revisarPantalla(cap, problemas);
-    metricas.textosEnPantalla += (cap.pantalla ?? []).length;
-    metricas.congruenciaPantalla += (cap.pantalla ?? []).filter((t) => esSubcadenaDeVoz(t, cap.voz)).length;
+    revisarEtiquetas(cap, problemas);
+    metricas.textosEnPantalla += (cap.etiquetas ?? []).length;
+    metricas.congruenciaPantalla += (cap.etiquetas ?? []).filter((t) => esSubcadenaDeVoz(t, cap.voz)).length;
   }
 
   // Gancho: primera frase, una linea de 8 palabras son ~3.1 s a 0.95 de ritmo (tope 3 s con 0.3 de holgura).

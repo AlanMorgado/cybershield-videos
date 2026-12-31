@@ -27,6 +27,14 @@ on:
         description: 'Opcional: archivo de pista del catalogo para forzar la musica'
         required: false
         default: ''
+      servicio:
+        description: 'Opcional: servicio del catalogo para forzar el tema (solo con prueba)'
+        required: false
+        default: ''
+      escenario:
+        description: 'Opcional: escenario del banco para forzar el tema (solo con prueba)'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -60,14 +68,6 @@ jobs:
         with:
           path: tools/piper/voices
           key: piper-es-mx-v1
-
-      - name: Cache de la biblioteca de stock (clips y respuestas de API)
-        uses: actions/cache@v4
-        with:
-          path: tools/stock-cache
-          key: stock-cache-v1-${{ github.run_id }}
-          restore-keys: |
-            stock-cache-v1-
 
       - name: Dependencias del sistema (ffmpeg, audio y navegador)
         run: |
@@ -118,6 +118,8 @@ jobs:
           if [ "${{ inputs.forzar }}" = "true" ]; then ARGS+=(--forzar); fi
           if [ -n "${{ inputs.fecha_simulada }}" ]; then ARGS+=(--fecha-simulada "${{ inputs.fecha_simulada }}"); fi
           if [ -n "${{ inputs.musica }}" ]; then ARGS+=(--musica "${{ inputs.musica }}"); fi
+          if [ -n "${{ inputs.servicio }}" ]; then ARGS+=(--servicio "${{ inputs.servicio }}"); fi
+          if [ -n "${{ inputs.escenario }}" ]; then ARGS+=(--escenario "${{ inputs.escenario }}"); fi
           node src/cli.mjs generar "${ARGS[@]}"
 
       - name: Guardar video como artefacto (3 dias)

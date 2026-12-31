@@ -602,7 +602,7 @@ async function checkDeadline(ctx) {
   void ctx;
 }
 
-export async function runGenerar({ dryRun = false, fechaSimulada = null, forzar = false, musica = null, prueba = false } = {}) {
+export async function runGenerar({ dryRun = false, fechaSimulada = null, forzar = false, musica = null, prueba = false, servicio = null, escenario = null } = {}) {
   const cfg = loadConfig();
   const stateFile = stateFileFor(fechaSimulada);
   const ctx = makeCtx({ cfg, stateFile, fechaSimulada, dryRun });
@@ -641,7 +641,7 @@ export async function runGenerar({ dryRun = false, fechaSimulada = null, forzar 
   if (forzar && !dryRun && existing?.approval?.messageId) {
     await clearKeys(ctx, [existing.approval.messageId, ...(existing.approval.reminderMessageIds ?? [])]);
   }
-  const meta = await runGenerate({ dryRun, fechaSimulada, stateFile, forceRegenerate: Boolean(forzar), musicOverride: musica });
+  const meta = await runGenerate({ dryRun, fechaSimulada, stateFile, forceRegenerate: Boolean(forzar), musicOverride: musica, servicio, escenario });
   if (!meta) {
     log.info('no se generó video.');
     return null;

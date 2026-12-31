@@ -49,7 +49,7 @@ test('la normalizacion quita CTA, puntuacion y stopwords', () => {
 test('la similitud en 3-gramas detecta copias y no infla falsos positivos', () => {
   const texto = MUESTRAS[0].capitulos.map((c) => c.voz).join(' ');
   assert.equal(similitud(trigramas(texto), trigramas(texto)), 1);
-  assert.ok(similitud(texto, MUESTRAS[3].capitulos.map((c) => c.voz).join(' ')) < 0.35);
+  assert.ok(similitud(texto, MUESTRAS[1].capitulos.map((c) => c.voz).join(' ')) < 0.35);
 });
 
 test('el anti-repeticion rechaza pareja repetida, gancho repetido y similitud alta', () => {
@@ -57,8 +57,8 @@ test('el anti-repeticion rechaza pareja repetida, gancho repetido y similitud al
   const guion = MUESTRAS[0];
   const previo = entradaDeGuion(guion, { fecha: '2026-12-01' });
   previo.id = 'video_anterior';
-  previo.plantillas = ['slogan_stack', 'bridge_rings', 'product_card', 'trust_cards', 'cta_button'];
-  previo.apertura = 'slogan_stack';
+  previo.escenas = ['red_mapa', 'servidor_estado', 'escaneo_vulnerabilidades', 'respaldo_restauracion', 'cta_cierre'];
+  previo.apertura = 'red_mapa';
   historial.videos.push(previo);
   const r = evaluarContraHistorial(entradaDeGuion(guion, { fecha: '2026-12-30' }), historial, { fecha: '2026-12-30' });
   assert.equal(r.ok, false);
@@ -70,9 +70,12 @@ test('el anti-repeticion rechaza pareja repetida, gancho repetido y similitud al
 
 test('el anti-repeticion marca la apertura repetida del dia anterior', () => {
   const historial = vacio();
-  historial.videos.push(entradaDeGuion(MUESTRAS[1], { fecha: '2026-12-29' }));
-  const r = evaluarContraHistorial(entradaDeGuion(MUESTRAS[3], { fecha: '2026-12-30' }), historial, { fecha: '2026-12-30' });
-  assert.ok(r.problemas.some((p) => /plantilla de apertura/.test(p)));
+  const ayer = entradaDeGuion(MUESTRAS[0], { fecha: '2026-12-29' });
+  historial.videos.push(ayer);
+  const hoy = entradaDeGuion(MUESTRAS[1], { fecha: '2026-12-30' });
+  hoy.apertura = ayer.apertura;
+  const r = evaluarContraHistorial(hoy, historial, { fecha: '2026-12-30' });
+  assert.ok(r.problemas.some((p) => /escena de apertura/.test(p)), r.problemas.join(' | '));
   assert.ok(r.similitudMaxima <= 0.35);
 });
 

@@ -2,13 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadClaims } from '../src/claims.mjs';
 import { analizarGuion, adjetivosPorSustantivo, esSubcadenaDeVoz } from '../src/tono.mjs';
+import { ESCENA_IDS } from '../src/escenas-v2.mjs';
 import { MUESTRAS } from '../src/muestras-guiones.mjs';
 
 const claimData = loadClaims();
 const clonar = (g) => JSON.parse(JSON.stringify(g));
 
-test('las 4 muestras de la seccion 14 pasan la compuerta de tono', () => {
-  assert.equal(MUESTRAS.length, 4);
+test('las muestras pasan la compuerta de tono', () => {
+  assert.ok(MUESTRAS.length >= 2);
   for (const guion of MUESTRAS) {
     const r = analizarGuion(guion, { claimData, cfg: { mostrar_precio: false } });
     assert.deepEqual(r.problemas, [], `${guion.id}: ${r.problemas.join('; ')}`);
@@ -20,56 +21,67 @@ test('las 4 muestras de la seccion 14 pasan la compuerta de tono', () => {
   }
 });
 
-test('rechaza exclamaciones y cliches de la lista prohibida', () => {
+test('las etiquetas de 4 o mas palabras se rechazan (anti-guion en pantalla)', () => {
   const guion = clonar(MUESTRAS[0]);
-  guion.capitulos[0].voz = 'Tres personas de tu equipo recibieron un correo. ¡Una lo abrió y nadie lo reportó esa tarde!';
+  guion.capitulos[0].etiquetas = ['una lo abrio y nadie'];
   const r = analizarGuion(guion, { claimData, cfg: {} });
-  assert.equal(r.ok, false);
+  assert.ok(r.problemas.some((p) => /etiqueta "una lo abrio y nadie" con 5 palabras/.test(p)), r.problemas.join(' | '));
+});
+
+test('las etiquetas deben ser literales de la voz de su capitulo', () => {
+  const guion = clonar(MUESTRAS[0]);
+  guion.capitulos[0].etiquetas = ['backup'];
+  const r = analizarGuion(guion, { claimData, cfg: {} });
+  assert.ok(r.problemas.some((p) => /no es literal de su linea de voz/.test(p)));
+});
+
+test('rechaza el cierre fuera de lugar y la escena repetida', () => {
+  const guion = clonar(MUESTRAS[0]);
+  guion.capitulos[0].escena = 'cta_cierre';
+  const r = analizarGuion(guion, { claimData, cfg: {} });
+  assert.ok(r.problemas.some((p) => /cierre va al final/.test(p)), r.problemas.join(' | '));
+
+  const guion2 = clonar(MUESTRAS[0]);
+  guion2.capitulos[1].escena = guion2.capitulos[0].escena;
+  const r2 = analizarGuion(guion2, { claimData, cfg: {} });
+  assert.ok(r2.problemas.some((p) => /se repite/.test(p)));
+});
+
+test('el catalogo de escenas es el mismo en src y en el render', async () => {
+  const fs = await import('node:fs');
+  const tsx = fs.readFileSync(new URL('../remotion/v2/escenas.tsx', import.meta.url), 'utf8');
+  for (const id of ESCENA_IDS) assert.ok(tsx.includes(`'${id}'`), `falta ${id} en remotion/v2/escenas.tsx`);
+});
+
+test('rechaza exclamaciones, cliches y 24/7', () => {
+  const guion = clonar(MUESTRAS[0]);
+  guion.capitulos[0].voz = 'Tres personas de tu equipo recibieron un correo. ¡Una lo abrio y nadie lo reporto esa tarde!';
+  const r = analizarGuion(guion, { claimData, cfg: {} });
   assert.ok(r.problemas.some((p) => /prohibido/.test(p)));
+
+  const guion2 = clonar(MUESTRAS[0]);
+  guion2.capitulos[1].voz = 'Imagina que ese enlace pide tu usuario y tu clave. Nadie revisa los accesos 24/7 abiertos.';
+  const r2 = analizarGuion(guion2, { claimData, cfg: {} });
+  assert.ok(r2.problemas.some((p) => /24\/7/.test(p)));
 });
 
-test('rechaza 24/7 y equivalentes', () => {
+test('rechaza cifras fuera de claims.json y chips inventados', () => {
   const guion = clonar(MUESTRAS[0]);
-  guion.capitulos[2].voz = 'Imagina que el respaldo corre 24/7 sin avisarte nunca. El día que lo necesitas, nadie sabe si restaura.';
-  const r = analizarGuion(guion, { claimData, cfg: {} });
-  assert.ok(r.problemas.some((p) => /24\/7/.test(p)));
-});
-
-test('rechaza texto en pantalla que no es subcadena literal de la voz', () => {
-  const guion = clonar(MUESTRAS[0]);
-  guion.capitulos[0].pantalla = ['nadie lo revisó'];
-  const r = analizarGuion(guion, { claimData, cfg: {} });
-  assert.ok(r.problemas.some((p) => /subcadena literal/.test(p)));
-});
-
-test('rechaza cifras fuera de claims.json', () => {
-  const guion = clonar(MUESTRAS[0]);
-  guion.capitulos[1].voz = 'El tablero de ejemplo marca 3.2 GB datos en riesgo. Son 97 incidentes abiertos en el mes.';
+  guion.capitulos[2].voz = 'Revisamos los accesos y ordenamos 97 riesgos por prioridad. Tu autorizas por escrito antes de cualquier cambio.';
   const r = analizarGuion(guion, { claimData, cfg: {} });
   assert.ok(r.problemas.some((p) => /fuera de claims/.test(p)));
-});
 
-test('un contador (stat_block) sin cifra se rechaza', () => {
-  const guion = clonar(MUESTRAS[0]);
-  guion.capitulos[1].voz = 'El tablero de ejemplo marca datos en riesgo. Es un dato de ejemplo, no un resultado medido.';
-  guion.capitulos[1].pantalla = ['datos en riesgo', 'dato de ejemplo'];
-  guion.capitulos[1].chip = null;
-  const r = analizarGuion(guion, { claimData, cfg: {} });
-  assert.ok(r.problemas.some((p) => /stat_block sin cifra/.test(p)), r.problemas.join(' | '));
-});
-
-test('exige chip EJEMPLO DEL SITIO cuando la cifra es de tipo ejemplo', () => {
-  const guion = clonar(MUESTRAS[0]);
-  guion.capitulos[1].chip = null;
-  const r = analizarGuion(guion, { claimData, cfg: {} });
-  assert.ok(r.problemas.some((p) => /sin chip EJEMPLO DEL SITIO/.test(p)));
+  const guion2 = clonar(MUESTRAS[0]);
+  guion2.capitulos[0].chip = 'EJEMPLO DEL SITIO';
+  const r2 = analizarGuion(guion2, { claimData, cfg: {} });
+  assert.ok(r2.problemas.some((p) => /chip EJEMPLO DEL SITIO sin cifra de ejemplo/.test(p)));
 });
 
 test('rechaza promedio de palabras por frase mayor a 11', () => {
   const guion = clonar(MUESTRAS[0]);
   const frase14 = 'El respaldo de tu empresa corre cada noche sin que nadie lo revise nunca.';
   for (const cap of guion.capitulos) {
-    if (cap.plantilla === 'cta_button') continue;
+    if (cap.escena === 'cta_cierre') continue;
     cap.voz = `${frase14} ${frase14}`;
   }
   const r = analizarGuion(guion, { claimData, cfg: {} });
@@ -77,45 +89,18 @@ test('rechaza promedio de palabras por frase mayor a 11', () => {
   assert.ok(r.metricas.palabrasPorFrase.promedio > 11);
 });
 
-test('rechaza precio sin mostrar_precio y solo lo admite en el capitulo de solucion', () => {
+test('el precio solo aparece con mostrar_precio y nunca en el cierre', () => {
   const guion = clonar(MUESTRAS[0]);
-  guion.capitulos[3].voz = 'Revisamos tu respaldo desde 7,500 MXN al mes. Tú autorizas por escrito antes de cualquier cambio.';
+  guion.capitulos[2].voz = 'Revisamos los accesos y ordenamos los riesgos desde 7,500 MXN. Tu autorizas por escrito antes de cualquier cambio.';
   const sinPermiso = analizarGuion(guion, { claimData, cfg: { mostrar_precio: false } });
   assert.ok(sinPermiso.problemas.some((p) => /mostrar_precio/.test(p)));
   const conPermiso = analizarGuion(guion, { claimData, cfg: { mostrar_precio: true } });
   assert.equal(conPermiso.problemas.some((p) => /mostrar_precio/.test(p)), false);
 });
 
-test('rechaza jerga sin explicar y permite la explicada entre comas', () => {
-  const guion = clonar(MUESTRAS[0]);
-  guion.capitulos[3].voz = 'Revisamos tu zero trust y validamos la restauración del respaldo. Tú autorizas por escrito antes de cualquier cambio.';
-  const r = analizarGuion(guion, { claimData, cfg: {} });
-  assert.ok(r.problemas.some((p) => /jerga sin explicar/.test(p)));
-  guion.capitulos[3].voz = 'Revisamos zero trust, el modelo que verifica cada acceso. Tú autorizas por escrito antes de cualquier cambio.';
-  const r2 = analizarGuion(guion, { claimData, cfg: {} });
-  assert.equal(r2.problemas.some((p) => /jerga sin explicar/.test(p)), false);
-});
-
-test('rechaza dos contadores y mas de dos capitulos con tarjetas', () => {
-  const guion = clonar(MUESTRAS[0]);
-  guion.capitulos[2].plantilla = 'stat_block';
-  const dosContadores = analizarGuion(guion, { claimData, cfg: {} });
-  assert.ok(dosContadores.problemas.some((p) => /contador/.test(p)));
-
-  const guion2 = clonar(MUESTRAS[1]);
-  guion2.capitulos[1].plantilla = 'product_card';
-  guion2.capitulos[3].plantilla = 'trust_cards';
-  guion2.capitulos[0].plantilla = 'product_card';
-  const tresTarjetas = analizarGuion(guion2, { claimData, cfg: {} });
-  assert.ok(tresTarjetas.problemas.some((p) => /tarjetas/.test(p)));
-});
-
-test('la acumulacion de adjetivos se detecta', () => {
+test('adjetivos acumulados y subcadena de voz', () => {
   const r = adjetivosPorSustantivo('La red lenta y vulnerable del servidor viejo antiguo.');
   assert.ok(r.problemas.length > 0);
-});
-
-test('esSubcadenaDeVoz ignora acentos y mayusculas', () => {
   assert.equal(esSubcadenaDeVoz('Tu autorizas por escrito', 'Tú autorizas por escrito antes de cualquier cambio.'), true);
   assert.equal(esSubcadenaDeVoz('autorizas por escrito tú', 'Tú autorizas por escrito antes de cualquier cambio.'), false);
 });

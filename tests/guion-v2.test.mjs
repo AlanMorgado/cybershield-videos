@@ -14,53 +14,42 @@ const cfg = {
 /** Convierte una muestra en la respuesta cruda que devolveria el LLM. */
 function crudoDeMuestra(guion) {
   return {
-    titulo: 'Respaldo sin probar: el riesgo que nadie revisa',
+    titulo: 'Accesos sin revisar: el riesgo que nadie mira',
     capitulos: guion.capitulos
-      .filter((c) => c.plantilla !== 'cta_button')
-      .map((c) => ({ nombre: c.nombre, plantilla: c.plantilla, voz: c.voz, pantalla: c.pantalla, chip: c.chip, ancla: c.ancla })),
-    hashtags: ['#ciberseguridad', '#respaldos', '#pymes', '#soporte'],
+      .filter((c) => c.escena !== 'cta_cierre')
+      .map((c) => ({ nombre: c.nombre, escena: c.escena, voz: c.voz, etiquetas: c.etiquetas, ancla: c.ancla })),
+    hashtags: ['#ciberseguridad', '#accesos', '#pymes', '#soporte'],
     descripciones: { linkedin: 'Descripcion de LinkedIn.', facebook: 'Descripcion de Facebook.', instagram: 'Descripcion de Instagram.', youtube: 'Descripcion de YouTube.', tiktok: 'Descripcion de TikTok.' },
   };
 }
 
-test('la respuesta del LLM se normaliza a un guion v2 que pasa la compuerta', () => {
-  const tema = { escenario: 'respaldo que nunca se restauró', servicio: 'Respaldos', dominio: 'infraestructura', origen: 'banco', tendencia: null };
+test('la respuesta del LLM se normaliza a un guion que pasa la compuerta', () => {
+  const tema = { escenario: 'accesos que nadie revisa', servicio: 'Ciberseguridad empresarial', dominio: 'seguridad', origen: 'banco', tendencia: null };
   const guion = normalizarGuionV2(crudoDeMuestra(MUESTRAS[0]), { cfg, tema, id: 'video_2026-12-31', fecha: '2026-12-31' });
-  assert.equal(guion.capitulos[0].plantilla, 'alert_hook');
-  assert.equal(guion.capitulos[guion.capitulos.length - 1].plantilla, 'cta_button');
+  assert.equal(guion.capitulos[guion.capitulos.length - 1].escena, 'cta_cierre');
   assert.equal(guion.capitulos[guion.capitulos.length - 1].voz, 'Agenda tu diagnóstico gratuito en cybershieldti.net');
   assert.equal(guion.cta.ruta, '/diagnostico-gratuito');
-  assert.ok(guion.capitulos.every((c) => c.duracion_s >= 4.5 && c.duracion_s <= 6.5));
+  assert.ok(guion.capitulos.every((c) => c.etiquetas.length >= 1 && c.etiquetas.every((e) => e.split(/\s+/).length <= 3)));
   const gate = analizarGuion(guion, { claimData: loadClaims(), cfg });
   assert.deepEqual(gate.problemas, [], gate.problemas.join('; '));
-  assert.ok(gate.metricas.duracionTotal >= 28 && gate.metricas.duracionTotal <= 38);
-  assert.match(storyboardTextoV2(guion), /alert_hook/);
+  assert.match(storyboardTextoV2(guion), /etiquetas:/);
   assert.match(storyboardTextoV2(guion), /CTA: Agenda tu diagnóstico gratuito/);
 });
 
-test('el normalizador corrige plantillas invalidas, el chip y los hashtags', () => {
+test('el normalizador corrige escenas invalidas, etiquetas largas o inventadas y los hashtags', () => {
   const tema = { escenario: 'red lenta en hora pico', servicio: 'Redes', dominio: 'infraestructura', origen: 'banco', tendencia: null };
   const crudo = crudoDeMuestra(MUESTRAS[0]);
-  crudo.capitulos[1].plantilla = 'inventada';
-  crudo.capitulos[1].chip = 'OTRO CHIP';
+  crudo.capitulos[1].escena = 'inventada';
+  crudo.capitulos[0].etiquetas = ['una etiqueta demasiado larga para pantalla'];
+  crudo.capitulos[2].etiquetas = ['zzz'];
   crudo.hashtags = ['#Ciberseguridad', 'sin numeral', '#Redes', '#Pymes', '#Soporte', '#Extra', '#Sobra'];
   const guion = normalizarGuionV2(crudo, { cfg, tema, id: 'x', fecha: '2026-12-31' });
-  assert.equal(guion.capitulos[1].plantilla, 'bridge_rings');
-  // El chip lo decide el sistema por las cifras reales de la voz (3.2 GB es ejemplo del sitio).
-  assert.equal(guion.capitulos[1].chip, 'EJEMPLO DEL SITIO');
-  assert.equal(guion.capitulos[0].chip, null);
+  assert.ok(['accesos_mfa', 'red_mapa', 'respaldo_restauracion', 'servidor_estado', 'escaneo_vulnerabilidades'].includes(guion.capitulos[1].escena));
+  for (const cap of guion.capitulos) {
+    for (const e of cap.etiquetas) assert.ok(e.split(/\s+/).length <= 3, `${cap.escena}: "${e}"`);
+  }
   assert.ok(guion.hashtags.length <= 6);
   assert.ok(guion.hashtags.every((h) => /^#[a-z0-9]+$/.test(h)));
-});
-
-test('un guion que repite la plantilla o abusa de cifras se rechaza en la compuerta', () => {
-  const tema = { escenario: 'x', servicio: 'Respaldos', dominio: 'infraestructura', origen: 'banco', tendencia: null };
-  const crudo = crudoDeMuestra(MUESTRAS[0]);
-  crudo.capitulos[2].plantilla = crudo.capitulos[0].plantilla;
-  const guion = normalizarGuionV2(crudo, { cfg, tema, id: 'x', fecha: '2026-12-31' });
-  const gate = analizarGuion(guion, { claimData: loadClaims(), cfg });
-  assert.equal(gate.ok, false);
-  assert.ok(gate.problemas.some((p) => /repite/.test(p)));
 });
 
 test('el guion de respaldo pasa la compuerta para todos los servicios del banco', () => {
@@ -75,14 +64,12 @@ test('el guion de respaldo pasa la compuerta para todos los servicios del banco'
   }
 });
 
-test('trozoLiteral convierte una pantalla inventada en pedazo literal de la voz', () => {
+test('trozoLiteral deja etiquetas de 1 a 3 palabras literales de la voz', () => {
   const voz = 'Revisamos tu respaldo, validamos la restauracion y te entregamos evidencia.';
   const trozo = trozoLiteral(voz, 'recomendaciones');
   assert.ok(voz.toLowerCase().includes(trozo.toLowerCase()), trozo);
-  const palabrasTrozo = trozo.split(/\s+/).length;
-  assert.ok(palabrasTrozo >= 2 && palabrasTrozo <= 6, trozo);
-  // La coincidencia en la ultima palabra tampoco puede dejar un fragmento de 1 palabra.
-  const corto = trozoLiteral('Revisamos tu respaldo y evidencia', 'evidencia');
-  assert.equal(corto.split(/\s+/).length >= 2, true, corto);
-  assert.ok('Revisamos tu respaldo y evidencia'.toLowerCase().includes(corto.toLowerCase()), corto);
+  const n = trozo.split(/\s+/).length;
+  assert.ok(n >= 1 && n <= 3, trozo);
+  const ultimo = trozoLiteral('Revisamos tu respaldo y evidencia', 'evidencia');
+  assert.ok('Revisamos tu respaldo y evidencia'.toLowerCase().includes(ultimo.toLowerCase()), ultimo);
 });

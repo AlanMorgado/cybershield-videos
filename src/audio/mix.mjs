@@ -52,13 +52,15 @@ function parseLoudnorm(stderr) {
 export function buildCuesSuaves(capitulos, taglineStart) {
   const cues = [];
   const add = (file, at) => cues.push({ file: abs(file), at: Math.max(0, Number(Number(at).toFixed(3))) });
+  const TIC = new Set(['escaneo_vulnerabilidades', 'servidor_estado']);
+  const TECLEO = new Set(['accesos_mfa', 'phishing_correo', 'red_mapa', 'respaldo_restauracion']);
   capitulos.forEach((cap, i) => {
     const inicio = cap.inicio;
     if (i > 0) add('assets/audio/sfx/whoosh.wav', inicio - WHOOSH_PEAK_SECONDS);
     add('assets/audio/sfx/blip_2.wav', inicio + 0.12);
-    if (cap.plantilla === 'stat_block') add('assets/audio/sfx/blip_1.wav', inicio + 0.55);
-    if (cap.plantilla === 'product_card' || cap.plantilla === 'trust_cards') add('assets/audio/sfx/tecleo.wav', inicio + 0.4);
-    if (cap.plantilla === 'cta_button') add('assets/audio/sfx/blip_3.wav', inicio + 0.5);
+    if (TIC.has(cap.escena)) add('assets/audio/sfx/blip_1.wav', inicio + 0.55);
+    if (TECLEO.has(cap.escena)) add('assets/audio/sfx/tecleo.wav', inicio + 0.4);
+    if (cap.escena === 'cta_cierre') add('assets/audio/sfx/blip_3.wav', inicio + 0.5);
   });
   if (Number.isFinite(taglineStart)) add('assets/audio/firma/firma.wav', taglineStart);
   return cues;
