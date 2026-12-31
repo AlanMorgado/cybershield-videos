@@ -75,6 +75,17 @@ En GitHub: **Actions > Muestras de prueba (draft) > Run workflow** (corre `npm t
 
 `node scripts/migrar-claims.mjs` regenera `claims.json` al esquema de la seccion 6 (aditivo, conserva ids y textos).
 
+## Motor visual v2 y recordatorios
+
+- `remotion/v2/`: tokens de la seccion 4 (paleta `#020A16`, cuadricula 48 px al 3%, banda de escaneo de 240 px cada 6 s, paneles `#0B1621`, comparativa `#0F1114` / `#02131F`, naranja `#F89810` = riesgo, cian `#00D8E8` = solucion), zona segura 220/450/120/140, Space Grotesk y Space Mono vendorizadas con su OFL en `assets/fuentes/v2/`, y las 8 plantillas (`alert_hook`, `stat_block`, `bridge_rings`, `slogan_stack`, `product_card`, `split_compare`, `trust_cards`, `cta_button`). Subtitulos palabra por palabra en mono 34 px con la palabra actual en cian.
+- `src/muestra-video.mjs`: renderiza una muestra v2 con voz, mezcla a -14 LUFS, efectos suaves a -18 dBFS, subtitulos sincronizados con las marcas reales de la voz y QA (1080x1920, 30 fps, 28 a 38 s, <= 18 MB, LUFS, contraste de tokens >= 7:1).
+- `scripts/fetch-fuentes-v2.mjs`: baja las dos fuentes OFL y sus licencias (sin costo, sin llaves).
+- `node src/cli.mjs muestra-video --muestra muestra_alerta` (local) o **Actions > Muestra visual v2 (render)** (nube, manda el MP4 a Telegram).
+
+### Recordatorios de publicacion
+
+Horario: ventana de publicacion 11:00 a 12:00. Antes de la ventana solo hay **un aviso previo a las 10:00** (nada a las 08:00). Dentro de la ventana no se mandan recordatorios: la vista previa ya trae sus botones. Si no se autoriza ni se publica: **3 recordatorios, uno cada 2 h**; al agotarse, el pendiente **pasa solo al siguiente dia de publicacion** a las 11:30 y el contador se reinicia. Lo aprobado, programado a futuro o publicado deja de ser pendiente y no genera avisos. Config: `pendientes` en `config.yaml`.
+
 ## Estado
 
 `state.json` vive en la rama huérfana **estado** del mismo repositorio (no hay estado local): videos, estado por red, `file_id` de Telegram, offset del bot, pista usada, contadores de recordatorios y consumo. Los flujos comparten el grupo de concurrencia `cybershield-estado` para no escribir a la vez.

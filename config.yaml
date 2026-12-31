@@ -90,10 +90,17 @@ bot:
   refresh_minutes: 5      # cada cuanto confirma por API el estado real de las redes
 
 # Pendientes: el sondeo de Telegram (aprobar.yml) procesa botones/comandos y recuerda lo no resuelto.
+# Horario de publicacion: ventana de 11:00 a 12:00. Dentro de la ventana no hay recordatorios.
+# Antes de la ventana: un solo aviso previo a las 10:00 (nunca desde las 08:00).
+# Si no se autoriza ni se publica: 3 recordatorios, uno cada 2 horas, y al agotarse el
+# pendiente pasa solo al siguiente dia de publicacion (el contador se reinicia).
 pendientes:
-  every_min: 15
-  window: "08:00-21:00"        # mismo horario del cron de aprobar.yml (todos los dias)
-  max_reminders_per_day: 24
+  every_min: 15                # cada cuanto revisa el bot si toca avisar (no implica enviar)
+  ventana_publicacion: "11:00-12:00"
+  aviso_previo: "10:00"
+  max_recordatorios: 3
+  intervalo_recordatorio_min: 120
+  reprogramar_al_agotar: true
   quiet_from: "21:00"
   quiet_to: "07:30"
   overdue_minutes: 15          # un post programado cuenta como "no salio" pasados estos minutos

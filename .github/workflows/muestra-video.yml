@@ -1,0 +1,82 @@
+name: Muestra visual v2 (render)
+
+# Renderiza UNA muestra con el motor visual v2 (tokens, plantillas, subtitulos palabra por
+# palabra) y la manda a Telegram. No publica en redes. Capa gratuita: sin servicios de pago.
+
+on:
+  workflow_dispatch:
+    inputs:
+      muestra:
+        description: 'muestra_alerta | muestra_solucion | muestra_comparativa | muestra_confianza'
+        required: false
+        default: 'muestra_alerta'
+      telegram:
+        description: 'true = manda el video a Telegram'
+        required: false
+        default: 'true'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cybershield-muestra-video
+  cancel-in-progress: false
+
+jobs:
+  muestra-video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Dependencias del sistema (ffmpeg y audio)
+        run: |
+          set +e
+          sudo timeout 90 apt-get update -qq
+          sudo timeout 180 apt-get install -y -qq --no-install-recommends ffmpeg libsndfile1 > /dev/null 2>&1 || true
+          exit 0
+
+      - name: Dependencias Node y Python
+        run: |
+          npm ci --no-audit --no-fund
+          pip install -q -r requirements.txt
+
+      - name: Navegador de Remotion (solo descarga si falta)
+        run: node -e "import('@remotion/renderer').then((m) => m.ensureBrowser())"
+
+      - name: Pruebas
+        run: npm test
+
+      - name: Render de la muestra v2
+        env:
+          GOOGLE_AI_STUDIO_API_KEY: ${{ secrets.GOOGLE_AI_STUDIO_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          ARGS=(--muestra "${{ inputs.muestra }}")
+          if [ "${{ inputs.telegram }}" = "false" ]; then ARGS+=(--sin-telegram); fi
+          node src/cli.mjs muestra-video "${ARGS[@]}"
+
+      - name: Guardar el MP4, la hoja de fotogramas y la metadata (14 dias)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: muestra-v2-${{ inputs.muestra }}-${{ github.run_id }}
+          path: |
+            out/muestra-v2-*/muestra-v2-*.mp4
+            out/muestra-v2-*/contacto.jpg
+            out/muestra-v2-*/muestra.json
+          retention-days: 14
+          if-no-files-found: ignore

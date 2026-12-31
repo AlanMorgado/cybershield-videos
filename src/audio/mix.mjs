@@ -65,6 +65,25 @@ export function buildCues(segments, taglineStart) {
   return cues;
 }
 
+/**
+ * Efectos suaves de interfaz sintetizados por codigo (seccion 10): clic, tic de contador,
+ * check, entrada de tarjeta y whoosh corto. Se mezclan a -18 dBFS o menos.
+ */
+export function buildCuesSuaves(capitulos, taglineStart) {
+  const cues = [];
+  const add = (file, at) => cues.push({ file: abs(file), at: Math.max(0, Number(Number(at).toFixed(3))) });
+  capitulos.forEach((cap, i) => {
+    const inicio = cap.inicio;
+    if (i > 0) add('assets/audio/sfx/whoosh.wav', inicio - WHOOSH_PEAK_SECONDS);
+    add('assets/audio/sfx/blip_2.wav', inicio + 0.12);
+    if (cap.plantilla === 'stat_block') add('assets/audio/sfx/blip_1.wav', inicio + 0.55);
+    if (cap.plantilla === 'product_card' || cap.plantilla === 'trust_cards') add('assets/audio/sfx/tecleo.wav', inicio + 0.4);
+    if (cap.plantilla === 'cta_button') add('assets/audio/sfx/blip_3.wav', inicio + 0.5);
+  });
+  if (Number.isFinite(taglineStart)) add('assets/audio/firma/firma.wav', taglineStart);
+  return cues;
+}
+
 export function measureLoudness(filePath) {
   const measured = parseLoudnorm(
     ffmpeg(['-i', filePath, '-map', '0:a:0', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-']),
@@ -72,7 +91,7 @@ export function measureLoudness(filePath) {
   return { lufs: measured.inputI, truePeakDb: measured.inputTp };
 }
 
-export async function mixAudio({ cfg, workVideoDir, timeline, music, log, extraCues = [] }) {
+export async function mixAudio({ cfg, workVideoDir, timeline, music, log, extraCues = [], cuesOverride = null }) {
   const voiceMp3 = path.join(workVideoDir, 'voice.mp3');
   const voiceWav = path.join(workVideoDir, 'voice44.wav');
   const premixWav = path.join(workVideoDir, 'premix.wav');
@@ -83,7 +102,7 @@ export async function mixAudio({ cfg, workVideoDir, timeline, music, log, extraC
   if (!fs.existsSync(musicPath)) throw new UserFacingError(`Audio incompleto: falta la pista ${music.file} en assets/audio/musica.`);
 
   const cues = [
-    ...buildCues(timeline.segments, timeline.taglineStart),
+    ...(cuesOverride ? cuesOverride : buildCues(timeline.segments, timeline.taglineStart)),
     ...extraCues.map((c) => ({ file: abs(c.file), at: Math.max(0, Number(Number(c.at).toFixed(3))) })),
   ];
   const missing = cues.filter((cue) => !fs.existsSync(cue.file)).map((cue) => path.basename(cue.file));

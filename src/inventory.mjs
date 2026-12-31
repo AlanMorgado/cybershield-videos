@@ -77,8 +77,12 @@ export function networkPendingReason(network, info, { nowMs, overdueMinutes }) {
       return null;
     }
     case NETWORK_STATUS.NO_SUBIDO:
-    default:
+    default: {
+      // Autorizado y programado a futuro: no es pendiente todavia (ni su aviso).
+      const at = Date.parse(info.plannedAt ?? '');
+      if (Number.isFinite(at) && at + overdueMinutes * 60000 > nowMs) return null;
       return 'sin subir';
+    }
   }
 }
 

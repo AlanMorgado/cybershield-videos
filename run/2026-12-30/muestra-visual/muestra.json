@@ -1,0 +1,607 @@
+{
+  "muestra": "muestra_alerta",
+  "nombre": "Alerta con contador",
+  "tema": "respaldo que nunca se restauró",
+  "servicio": "Respaldos",
+  "landing": "/servicios/respaldos-y-recuperacion",
+  "escenario": "respaldo que nunca se restauró",
+  "plantillas": [
+    "alert_hook",
+    "stat_block",
+    "bridge_rings",
+    "product_card",
+    "cta_button"
+  ],
+  "duracion": 32,
+  "enRango": true,
+  "tono": {
+    "capitulos": 5,
+    "duracionTotal": 28.5,
+    "palabrasPorFrase": {
+      "promedio": 9,
+      "minimo": 8,
+      "maximo": 10,
+      "total": 72
+    },
+    "adjetivosPorSustantivo": 0,
+    "coincidenciasListaProhibida": 0,
+    "afirmacionesRiesgo": 1,
+    "afirmacionesAncladas": 1,
+    "textosEnPantalla": 9,
+    "congruenciaPantalla": 9
+  },
+  "voz": {
+    "perfil": "C",
+    "etiqueta": "C: Dalia con lexico, pausas y posproceso (es-MX-DaliaNeural)",
+    "palabras": 87,
+    "stats": {
+      "engine": "edge",
+      "utterances": 13,
+      "durationSeconds": 35.752,
+      "lufs": -20.66,
+      "truePeakDb": -5.41,
+      "normalizeGainDb": 3.71,
+      "postprocess": true
+    }
+  },
+  "audio": {
+    "lufs": -14.01,
+    "truePeakDb": -1.73,
+    "musica": "alexgrohl-corporate-technology-dreamer-112176.mp3",
+    "efectos": 13,
+    "gananciaEfectosDb": -18
+  },
+  "capitulos": [
+    {
+      "plantilla": "alert_hook",
+      "etiqueta": "ALERTA",
+      "pantalla": [
+        "recibieron un correo",
+        "nadie lo reportó"
+      ],
+      "chip": null,
+      "acento": "orange",
+      "cta": null,
+      "inicio": 0,
+      "duracion": 5.7
+    },
+    {
+      "plantilla": "stat_block",
+      "etiqueta": "CONTADOR",
+      "pantalla": [
+        "3.2 GB datos en riesgo",
+        "dato de ejemplo"
+      ],
+      "chip": "EJEMPLO DEL SITIO",
+      "acento": "orange",
+      "cta": null,
+      "inicio": 5.7,
+      "duracion": 6.9
+    },
+    {
+      "plantilla": "bridge_rings",
+      "etiqueta": "PUENTE",
+      "pantalla": [
+        "el respaldo corre cada noche",
+        "nadie sabe si restaura"
+      ],
+      "chip": null,
+      "acento": "orange",
+      "cta": null,
+      "inicio": 12.6,
+      "duracion": 6.9
+    },
+    {
+      "plantilla": "product_card",
+      "etiqueta": "SOLUCIÓN",
+      "pantalla": [
+        "validamos la restauración",
+        "Tú autorizas por escrito"
+      ],
+      "chip": null,
+      "acento": "cyan",
+      "cta": null,
+      "inicio": 19.5,
+      "duracion": 6.9
+    },
+    {
+      "plantilla": "cta_button",
+      "etiqueta": "CIERRE",
+      "pantalla": [
+        "diagnóstico gratuito"
+      ],
+      "chip": null,
+      "acento": "cyan",
+      "cta": "Agenda tu diagnóstico gratuito en cybershieldti.net",
+      "inicio": 27.15,
+      "duracion": 4.85
+    }
+  ],
+  "palabras": [
+    {
+      "text": "Tres",
+      "start": 0,
+      "end": 0.152
+    },
+    {
+      "text": "personas",
+      "start": 0.165,
+      "end": 0.639
+    },
+    {
+      "text": "de",
+      "start": 0.652,
+      "end": 0.757
+    },
+    {
+      "text": "tu",
+      "start": 0.77,
+      "end": 0.849
+    },
+    {
+      "text": "equipo",
+      "start": 0.863,
+      "end": 1.244
+    },
+    {
+      "text": "recibieron",
+      "start": 1.257,
+      "end": 1.836
+    },
+    {
+      "text": "un",
+      "start": 1.849,
+      "end": 1.968
+    },
+    {
+      "text": "correo.",
+      "start": 1.981,
+      "end": 2.481
+    },
+    {
+      "text": "Una",
+      "start": 2.718,
+      "end": 2.878
+    },
+    {
+      "text": "lo",
+      "start": 2.891,
+      "end": 2.97
+    },
+    {
+      "text": "abrió",
+      "start": 2.983,
+      "end": 3.299
+    },
+    {
+      "text": "y",
+      "start": 3.312,
+      "end": 3.417
+    },
+    {
+      "text": "nadie",
+      "start": 3.43,
+      "end": 3.825
+    },
+    {
+      "text": "lo",
+      "start": 3.838,
+      "end": 3.956
+    },
+    {
+      "text": "reportó",
+      "start": 3.97,
+      "end": 4.47
+    },
+    {
+      "text": "esa",
+      "start": 4.483,
+      "end": 4.72
+    },
+    {
+      "text": "tarde.",
+      "start": 4.733,
+      "end": 5.154
+    },
+    {
+      "text": "El",
+      "start": 5.642,
+      "end": 5.746
+    },
+    {
+      "text": "tablero",
+      "start": 5.759,
+      "end": 6.207
+    },
+    {
+      "text": "de",
+      "start": 6.22,
+      "end": 6.338
+    },
+    {
+      "text": "ejemplo",
+      "start": 6.352,
+      "end": 6.812
+    },
+    {
+      "text": "marca",
+      "start": 6.825,
+      "end": 7.22
+    },
+    {
+      "text": "3.2",
+      "start": 7.233,
+      "end": 7.72
+    },
+    {
+      "text": "GB",
+      "start": 7.962,
+      "end": 8.917
+    },
+    {
+      "text": "datos",
+      "start": 8.93,
+      "end": 8.93
+    },
+    {
+      "text": "en",
+      "start": 8.93,
+      "end": 9.325
+    },
+    {
+      "text": "riesgo.",
+      "start": 9.338,
+      "end": 9.456
+    },
+    {
+      "text": "Es",
+      "start": 9.469,
+      "end": 9.943
+    },
+    {
+      "text": "un",
+      "start": 10.169,
+      "end": 10.281
+    },
+    {
+      "text": "dato",
+      "start": 10.294,
+      "end": 10.413
+    },
+    {
+      "text": "de",
+      "start": 10.426,
+      "end": 10.689
+    },
+    {
+      "text": "ejemplo,",
+      "start": 10.702,
+      "end": 10.794
+    },
+    {
+      "text": "no",
+      "start": 10.807,
+      "end": 11.242
+    },
+    {
+      "text": "un",
+      "start": 11.597,
+      "end": 11.794
+    },
+    {
+      "text": "resultado",
+      "start": 11.807,
+      "end": 11.939
+    },
+    {
+      "text": "medido.",
+      "start": 11.952,
+      "end": 12.544
+    },
+    {
+      "text": "Imagina",
+      "start": 12.557,
+      "end": 13.057
+    },
+    {
+      "text": "que",
+      "start": 13.515,
+      "end": 13.98
+    },
+    {
+      "text": "el",
+      "start": 13.993,
+      "end": 14.125
+    },
+    {
+      "text": "respaldo",
+      "start": 14.138,
+      "end": 14.243
+    },
+    {
+      "text": "corre",
+      "start": 14.257,
+      "end": 14.796
+    },
+    {
+      "text": "cada",
+      "start": 14.809,
+      "end": 15.112
+    },
+    {
+      "text": "noche",
+      "start": 15.125,
+      "end": 15.441
+    },
+    {
+      "text": "sin",
+      "start": 15.454,
+      "end": 15.836
+    },
+    {
+      "text": "avisarte.",
+      "start": 15.849,
+      "end": 16.072
+    },
+    {
+      "text": "El",
+      "start": 16.086,
+      "end": 16.757
+    },
+    {
+      "text": "día",
+      "start": 16.994,
+      "end": 17.114
+    },
+    {
+      "text": "que",
+      "start": 17.127,
+      "end": 17.337
+    },
+    {
+      "text": "lo",
+      "start": 17.35,
+      "end": 17.469
+    },
+    {
+      "text": "necesitas,",
+      "start": 17.482,
+      "end": 17.574
+    },
+    {
+      "text": "nadie",
+      "start": 17.587,
+      "end": 18.337
+    },
+    {
+      "text": "sabe",
+      "start": 18.614,
+      "end": 18.995
+    },
+    {
+      "text": "si",
+      "start": 19.008,
+      "end": 19.337
+    },
+    {
+      "text": "restaura.",
+      "start": 19.35,
+      "end": 19.522
+    },
+    {
+      "text": "Revisamos",
+      "start": 19.535,
+      "end": 20.153
+    },
+    {
+      "text": "tu",
+      "start": 20.622,
+      "end": 21.068
+    },
+    {
+      "text": "respaldo,",
+      "start": 21.081,
+      "end": 21.16
+    },
+    {
+      "text": "validamos",
+      "start": 21.173,
+      "end": 21.699
+    },
+    {
+      "text": "la",
+      "start": 22.054,
+      "end": 22.607
+    },
+    {
+      "text": "restauración",
+      "start": 22.62,
+      "end": 22.739
+    },
+    {
+      "text": "y",
+      "start": 22.752,
+      "end": 23.581
+    },
+    {
+      "text": "te",
+      "start": 23.594,
+      "end": 23.673
+    },
+    {
+      "text": "entregamos",
+      "start": 23.686,
+      "end": 23.752
+    },
+    {
+      "text": "evidencia.",
+      "start": 23.765,
+      "end": 24.357
+    },
+    {
+      "text": "Tú",
+      "start": 24.37,
+      "end": 25.015
+    },
+    {
+      "text": "autorizas",
+      "start": 25.256,
+      "end": 25.268
+    },
+    {
+      "text": "por",
+      "start": 25.282,
+      "end": 25.861
+    },
+    {
+      "text": "escrito",
+      "start": 25.874,
+      "end": 26.005
+    },
+    {
+      "text": "antes",
+      "start": 26.018,
+      "end": 26.518
+    },
+    {
+      "text": "de",
+      "start": 26.532,
+      "end": 26.847
+    },
+    {
+      "text": "cualquier",
+      "start": 26.861,
+      "end": 26.953
+    },
+    {
+      "text": "cambio.",
+      "start": 26.966,
+      "end": 27.439
+    },
+    {
+      "text": "Agenda",
+      "start": 27.453,
+      "end": 27.874
+    },
+    {
+      "text": "tu",
+      "start": 28.361,
+      "end": 28.737
+    },
+    {
+      "text": "diagnóstico",
+      "start": 28.75,
+      "end": 28.882
+    },
+    {
+      "text": "gratuito",
+      "start": 28.895,
+      "end": 29.645
+    },
+    {
+      "text": "en",
+      "start": 29.658,
+      "end": 30.211
+    },
+    {
+      "text": "cybershieldti.net.",
+      "start": 30.224,
+      "end": 30.355
+    },
+    {
+      "text": "Agenda",
+      "start": 30.369,
+      "end": 31.211
+    },
+    {
+      "text": "tu",
+      "start": 31.481,
+      "end": 31.935
+    },
+    {
+      "text": "diagnóstico",
+      "start": 32.281,
+      "end": 32.658
+    },
+    {
+      "text": "gratuito",
+      "start": 32.671,
+      "end": 32.803
+    },
+    {
+      "text": "en",
+      "start": 32.816,
+      "end": 33.566
+    },
+    {
+      "text": "cybershieldti.net",
+      "start": 33.579,
+      "end": 34.132
+    },
+    {
+      "text": "",
+      "start": 34.145,
+      "end": 34.276
+    },
+    {
+      "text": "",
+      "start": 34.289,
+      "end": 35.132
+    },
+    {
+      "text": "",
+      "start": 35.402,
+      "end": 35.856
+    }
+  ],
+  "contrasteTokens": {
+    "texto_sobre_fondo": 19.86,
+    "apoyo_sobre_panel": 7.04,
+    "apoyo_sobre_fondo": 7.66,
+    "naranja_sobre_fondo": 8.97,
+    "cian_sobre_fondo": 11.33,
+    "boton_cian": 11.33
+  },
+  "renderSeconds": 166.1,
+  "video": "out/muestra-v2-muestra_alerta/muestra-v2-muestra_alerta.mp4",
+  "pesoMb": 3.51,
+  "validacion": {
+    "durationSeconds": 32,
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "audioCodec": "aac",
+    "hasAudio": true,
+    "lufs": -14.02,
+    "truePeakDb": -1.84,
+    "problemas": []
+  },
+  "hoja": "out/muestra-v2-muestra_alerta/contacto.jpg",
+  "contraste": {
+    "passed": true,
+    "minRatio": 5.17,
+    "threshold": 4.5,
+    "frames": [
+      {
+        "t": 3,
+        "main": null,
+        "subs": 5.97
+      },
+      {
+        "t": 8,
+        "main": null,
+        "subs": 7.45
+      },
+      {
+        "t": 14,
+        "main": null,
+        "subs": 5.17
+      },
+      {
+        "t": 20,
+        "main": null,
+        "subs": 6.88
+      }
+    ]
+  }
+}

@@ -20,6 +20,56 @@ export function immediateMinutes(now, cfg) {
   return Math.ceil((now.minutes + publishDelayMinutes(cfg)) / 5) * 5;
 }
 
+/**
+ * Ventana de publicacion del dia (config.pendientes.ventana_publicacion, por omision 11:00 a 12:00).
+ * Dentro de la ventana no se mandan recordatorios: la vista previa ya trae sus botones.
+ */
+export function ventanaPublicacion(cfg) {
+  const [desde, hasta] = String(cfg.pendientes?.ventana_publicacion ?? '11:00-12:00').split('-');
+  return { desde: minutesOfTime(desde ?? '11:00'), hasta: minutesOfTime(hasta ?? '12:00') };
+}
+
+/** Hora del primer aviso del dia (config.pendientes.aviso_previo, por omision 10:00). */
+export function avisoPrevioMinutos(cfg) {
+  return minutesOfTime(cfg.pendientes?.aviso_previo ?? '10:00');
+}
+
+/** Maximo de recordatorios tras cerrar la ventana (por omision 3) y su separacion (120 min). */
+export function cadenciaRecordatorios(cfg) {
+  return {
+    maximo: Number(cfg.pendientes?.max_recordatorios ?? 3),
+    intervaloMin: Number(cfg.pendientes?.intervalo_recordatorio_min ?? 120),
+    reprogramarAlAgotar: cfg.pendientes?.reprogramar_al_agotar !== false,
+  };
+}
+
+/**
+ * Decide que toca hacer con un pendiente segun la hora local (minutos desde medianoche).
+ * ciclo = { avisos, ultimoAvisoMin, avisoPrevio } del dia en curso.
+ * Devuelve: 'silencio' | 'espera' | 'aviso_previo' | 'ventana' | 'recordatorio' | 'reprogramar'.
+ */
+export function planAviso({ cfg, nowMinutes, ciclo = {} }) {
+  const quietFrom = minutesOfTime(cfg.pendientes?.quiet_from ?? '21:00');
+  const quietTo = minutesOfTime(cfg.pendientes?.quiet_to ?? '07:30');
+  const enSilencio = quietFrom > quietTo ? nowMinutes >= quietFrom || nowMinutes < quietTo : nowMinutes >= quietFrom && nowMinutes < quietTo;
+  if (enSilencio) return 'silencio';
+
+  const { desde, hasta } = ventanaPublicacion(cfg);
+  const { maximo, intervaloMin } = cadenciaRecordatorios(cfg);
+  const avisos = Number(ciclo.avisos ?? 0);
+  const ultimo = ciclo.ultimoAvisoMin === null || ciclo.ultimoAvisoMin === undefined ? null : Number(ciclo.ultimoAvisoMin);
+
+  if (nowMinutes < avisoPrevioMinutos(cfg)) return 'espera';
+  if (nowMinutes < desde) return ciclo.avisoPrevio ? 'espera' : 'aviso_previo';
+  if (nowMinutes < hasta) return 'ventana';
+  if (avisos < maximo) {
+    if (ultimo === null || nowMinutes - ultimo >= intervaloMin) return 'recordatorio';
+    return 'espera';
+  }
+  if (ultimo === null || nowMinutes - ultimo >= intervaloMin) return 'reprogramar';
+  return 'espera';
+}
+
 /** Plan de un dia: las 5 redes a la misma hora. null si es dia de descanso (salvo requireCalendar=false). */
 export function planForDate(cfg, dateStr, minutes = null, requireCalendar = true) {
   if (requireCalendar && !cfg.calendar?.[dayKeyOfDateStr(dateStr)]) return null;
