@@ -126,6 +126,34 @@ Ensayos en la nube con el commit final (`dd59325`):
 
 Con esto el video diario sale siempre: con LLM cuando cumple, con el respaldo cuando no. Lo unico que cambia en el respaldo es que es mas generico que un guion escrito por el LLM.
 
+### Estado de publicacion (corregido 2026-12-31 01:35 UTC)
+
+- `scripts/marcar-publicado.mjs 2026-12-30` cerro ese video como **PUBLICADO** en las 5 redes dentro de la rama `estado` (nota: publicado desde el boton de Telegram; el bot no lo registro). Los 3 dias (28, 29 y 30) quedan PUBLICADO y **ningun pendiente abierto**: no habra aviso previo a las 10:00 ni reprogramacion.
+- Causa del fallo original: el bot no corrio entre las 06:20 y las 11:45 (hora de Mexico) del 30/12 (hueco entre turnos), asi que el toque quedo en la cola de Telegram y se perdio al confirmarse actualizaciones mas nuevas. El script de cierre manual queda para cualquier caso igual.
+- `scripts/marcar-publicado.mjs AAAA-MM-DD "nota"` sirve para cerrar a mano cualquier video publicado fuera del bot (desde el panel de Buffer/Zernio).
+
+### Defecto encontrado y corregido en la prueba
+
+La primera prueba (run `52879013145`) salio con el capitulo `stat_block` **sin cifra** (el LLM lo uso con texto normal) y el contador de 168 px desbordaba el margen derecho. Corregido:
+
+1. Compuerta: `stat_block` exige una cifra de `claims.json` en su linea de voz; si no, se rechaza y el LLM reintenta (y el prompt dice que use `slogan_stack` cuando el tema no tiene cifra).
+2. Plantilla: la cifra se encoge si pasa de 7 caracteres y el titular si una linea pasa de 16, con corte de palabra, para no salir nunca de la zona segura 220/450/120/140.
+3. Pruebas: **44/44** en la nube (run `52880524100`), incluida la nueva de `stat_block sin cifra`.
+
+### Prueba enviada a Telegram (run `52880502198`, commit `9f2dbe1`)
+
+| Dato | Valor |
+| --- | --- |
+| Guion | LLM en el intento 1: 7 capitulos (alert_hook, bridge_rings, slogan_stack, product_card, trust_cards, split_compare, cta_button) |
+| Duracion / formato | **31.87 s** · 1080x1920 · 30 fps · **2.61 MB** |
+| Voz | Gemini TTS (Kore) |
+| Audio | **-14.05 LUFS** · pico -1.47 dBTP · 17 efectos suaves a -18 dBFS |
+| Contraste de tokens | minimo 7.04 (umbral 7) |
+| Texto en pantalla | sin subtitulos; cada fragmento es literal de su linea de voz |
+| Estado | sin cambios (dry-run + `--prueba`): no se registro nada ni se publico |
+
+El modo prueba es nuevo: `generar.yml` con `prueba=true` y `dry_run=true` manda el video a Telegram con la etiqueta **PRUEBA (no se publica)**, la hoja de fotogramas y el storyboard, y no toca el estado.
+
 ### Estado de publicacion
 
 - 2026-12-28 y 2026-12-29: PUBLICADO en las 5 redes.
