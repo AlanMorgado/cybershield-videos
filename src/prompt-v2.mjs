@@ -76,7 +76,7 @@ export function buildSystemPromptV2() {
     '- Sin precios, sin porcentajes, sin casos de clientes, sin personas ni rostros, sin promesas absolutas.',
     '',
     'Estructura: entre 5 y 7 capitulos (4 a 6 con escena simulada + el cierre cta_cierre). El video completo dura entre 28 y 38 segundos.',
-    '- Cada capitulo con escena simulada lleva UNA o DOS frases de 8 a 13 palabras (entre 8 y 20 palabras por capitulo).',
+    '- Cada capitulo con escena simulada lleva DOS frases de 8 a 10 palabras cada una (16 a 20 palabras por capitulo). Un capitulo con una sola frase deja el video por debajo de 28 segundos y se rechaza.',
     '- La primera frase del capitulo 1 tiene EXACTAMENTE 8 palabras: es el gancho y dura 3 segundos.',
     '- Relato: 1) alerta o situacion concreta, 2) que pasa despues, 3) giro ("pero hay una forma de..."), 4) como se resuelve paso a paso, 5) resultado; el cierre va al final.',
     `- Linea de cierre obligatoria: "${CIERRE_PERMITIDO[0]}".`,
