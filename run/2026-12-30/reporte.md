@@ -91,6 +91,29 @@ Codigo: `planAviso` en `src/schedule.mjs`, `remindPending` en `src/pendientes.mj
 
 Codigo nuevo: `remotion/v2/` (tokens, Marco, 8 plantillas, Video, Root), `src/muestra-video.mjs`, `scripts/fetch-fuentes-v2.mjs`, `.github/workflows/muestra-video.yml`, `assets/fuentes/v2/` (Space Grotesk 700 y Space Mono 700 con sus dos OFL).
 
+## Anexo 3 (tercera corrida): video diario con motor v2, sin subtitulos y limpieza local
+
+### Motor v2 conectado al flujo diario (corre en la nube)
+
+- `src/guion-v2.mjs` + `src/prompt-v2.mjs`: tema del dia (cruce de los 5 feeds RSS con el banco de 17 servicios; si los feeds caen, banco por cobertura), guion de 7 capitulos (6 narrativos + cierre) con el LLM, compuerta de tono y anti-repeticion. El chip EJEMPLO DEL SITIO lo decide el sistema por las cifras reales, no el LLM.
+- `src/video-v2.mjs`: voz (perfil J y respaldos), mezcla a -14 LUFS con efectos suaves a -18 dBFS, render con las 8 plantillas, QA y hoja de fotogramas. **Sin subtitulos** (el texto narrado en pantalla se elimino por ser ruido visual).
+- `src/generate.mjs`: flujo diario completo con motor v2; `generar.yml` a las 08:00 no cambio de disparo. El historial anti-repeticion vive en `state.historialV2` (rama estado), no en la laptop.
+- Ensayo general en la nube (dry-run, run `52874637731`, commit `6138b97`): tema por tendencia (BleepingComputer 30/12), guion 7 capitulos en el intento 1, 9.5 palabras/frase, 0 similitud con el historial, voz Gemini TTS, **32.09 s**, 1080x1920, **2.73 MB**, **-14.04 LUFS**, pico -1.69 dBTP, render **42.1 s**, total 72.2 s, 0 problemas de QA. Hoja de fotogramas en `run/2026-12-31/muestra-diaria-contacto.jpg`.
+- Para que ese ensayo pasara hicieron falta 4 ajustes, todos ya en el repo: chip automatico, `max_tokens` 2200 por llamada, prompt con ejemplo de longitudes y guion de 7 capitulos con reintento que pide agregar o quitar capitulos segun la duracion.
+
+### Eliminado (codigo muerto del v1 y efectos prohibidos)
+
+`src/escenas/*`, `remotion/escenas/*`, `src/prompt.mjs`, `scripts/escenas/*`, `assets/efectos/` (grano y destello), `assets/audio/sfx/golpe_grave.wav`, `assets/audio/sfx/barrido_escaneo.wav`, `buildCues` en `src/audio/mix.mjs` y las funciones de impacto en `src/audio/make_sfx.py`. El bloque `escenas` de `config.yaml` se sustituyo por `motor_v2`. Se conserva la biblioteca de stock (`src/stock.mjs`, `stock/manifest.json`, `stock-semilla.yml`) porque la seccion 5 pide mantenerla.
+
+### Limpieza de la laptop (todo corre en GitHub Actions)
+
+Borrado en local: `out/` (66 MB de renders de prueba), `logs/` (6 MB), `tools/`, `node_modules/` (788 MB con el navegador de Remotion) y `src/__pycache__`. La carpeta del proyecto queda solo con el codigo y el estado versionado; si algun dia hace falta correr algo local, `npm ci` y `python -m pip install -r requirements.txt` lo reconstruyen.
+
+### Estado de publicacion
+
+- 2026-12-28 y 2026-12-29: PUBLICADO en las 5 redes.
+- 2026-12-30: la rama `estado` sigue marcandolo `PENDIENTE_APROBACION` con las 5 redes en `NO_SUBIDO` (ultima escritura 14:13 UTC). El bot solo confirma por API lo que el mismo subio (necesita `postId`), asi que una publicacion hecha a mano desde el panel de Buffer no se refleja. Con la cadencia nueva, el 31 a las 10:00 llegaria el aviso previo y a las 18:00 se reprogramaria solo: si ya esta publicado, hay que tocar **🗑 Descartar** en ese pendiente para que no se duplique.
+
 ## Decisiones tomadas por mi cuenta
 
 1. `claims.json`: migracion **aditiva** (nada se borro) y `fecha_lectura` 2026-12-23 para lo previo y 2026-12-30 para la semilla §16.
