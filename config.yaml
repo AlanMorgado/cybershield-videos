@@ -127,13 +127,13 @@ video:
   width: 1080
   height: 1920
   fps: 30
-  crf: 20
+  crf: 23
   jpeg_quality: 90
   # null = concurrencia por defecto de Remotion (mitad de hilos, maximo 8).
   concurrency: null
   hold_seconds: 0.7
-  min_seconds: 20
-  max_seconds: 35
+  min_seconds: 28
+  max_seconds: 38
   contact_sheet:
     times: [0.5, 3, 8, 14, 20]
     cell_width: 360
@@ -174,15 +174,12 @@ voice:
     C: { label: "Dalia con lexico, pausas y posproceso", es: es-MX-DaliaNeural, lexicon: true, pauses: true, postprocess: true }
     D: { label: "Jorge con lexico, pausas y posproceso", es: es-MX-JorgeNeural, lexicon: true, pauses: true, postprocess: true }
 
-# Motor de escenas (rediseno 2): cada frase del guion se simula con una escena del catalogo.
-# El catalogo vive en src/escenas/catalogo.mjs (12 escenas, todas propias y animadas por codigo).
-escenas:
-  catalogo: src/escenas/catalogo.mjs
-  efectos_dir: assets/efectos      # bucles pre-renderizados: grano.mp4 y destello.mp4
-  fuentes_dir: assets/fuentes      # Inter y JetBrains Mono (OFL)
-  max_cambio_visual_seconds: 3     # ningun plano dura mas de 3 s sin cambiar de angulo
-  min_cambio_visual_seconds: 1.5   # los planos muy cortos se unen al anterior
-  max_genericas_ratio: 0.3         # si mas del 30% cae en escenas genericas, se regenera el guion
+# Motor visual v2 (seccion 4 y 5): tokens y plantillas en remotion/v2.
+# Las fuentes OFL (Space Grotesk y Space Mono) se vendorizan en assets/fuentes/v2.
+motor_v2:
+  fuentes_dir: assets/fuentes/v2
+  plantillas: [alert_hook, stat_block, bridge_rings, slogan_stack, product_card, split_compare, trust_cards, cta_button]
+  subtitulos: false                # el texto narrado en pantalla se omitio: ruido visual
 
 # Biblioteca de stock (Pixabay y Coverr). Solo material de archivo real: nunca clips generados con IA.
 # Los archivos viven en la cache de Actions (tools/stock-cache); el manifiesto vive en el repositorio.

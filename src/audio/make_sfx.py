@@ -50,26 +50,6 @@ def whoosh(seed: int) -> np.ndarray:
     return normalize(x * env)
 
 
-def golpe_grave(seed: int) -> np.ndarray:
-    t = timeline(1.3)
-    u = t / t[-1]
-    rng = np.random.default_rng(seed)
-    f = 42.0 + 46.0 * np.exp(-t / 0.16)
-    phase = 2 * np.pi * np.cumsum(f) / SR
-    sub = np.sin(phase) * np.exp(-t / 0.42) * np.clip(t / 0.006, 0, 1)
-    knock = np.sin(2 * np.pi * 64.0 * t) * np.exp(-t / 0.07) * 0.5
-    burst = svf_bandpass(rng.standard_normal(len(t)), np.full(len(t), 1800.0), 0.8)
-    burst = burst * np.exp(-t / 0.025) * 0.35
-    glitch = np.zeros_like(t)
-    gate = ((t > 0.04) & (t < 0.30)).astype(float)
-    stutter = (np.floor(t * 44.0) % 2).astype(float)
-    square = np.sign(np.sin(2 * np.pi * 185.0 * t))
-    crushed = np.round(square * 3.0) / 3.0
-    glitch = crushed * gate * stutter * 0.28
-    x = np.tanh((sub + knock + burst + glitch) * 1.4)
-    x *= np.clip((1.0 - u) / 0.1, 0, 1)
-    return normalize(x)
-
 
 def blip(freq: float, seed: int) -> np.ndarray:
     t = timeline(0.16)
@@ -79,23 +59,6 @@ def blip(freq: float, seed: int) -> np.ndarray:
     click = rng.standard_normal(len(t)) * np.exp(-t / 0.002) * 0.25
     return normalize((tone * 0.7 + click) * np.clip(t / 0.004, 0, 1))
 
-
-def barrido_escaneo(seed: int) -> np.ndarray:
-    t = timeline(1.4)
-    u = t / t[-1]
-    rng = np.random.default_rng(seed)
-    freq = 480.0 + 1250.0 * u ** 1.3
-    phase = 2 * np.pi * np.cumsum(freq) / SR
-    trem = 0.62 + 0.38 * np.sin(2 * np.pi * 13.0 * t)
-    sweep = np.sin(phase) * trem * 0.55
-    air = svf_bandpass(rng.standard_normal(len(t)), freq * 0.9, 2.2) * 0.4
-    ticks = np.zeros_like(t)
-    for i in range(6):
-        start = 0.18 + i * 0.2
-        local = np.maximum(0.0, t - start)
-        ticks += np.sin(2 * np.pi * 2400.0 * local) * np.exp(-local / 0.006) * (t >= start) * (0.16 * (1.0 - i / 8.0))
-    env = np.sin(np.pi * np.clip(u, 0, 1)) ** 0.7
-    return normalize((sweep + air + ticks) * env)
 
 
 def tecleo(seed: int) -> np.ndarray:
@@ -141,11 +104,9 @@ def main() -> int:
     firma_dir = Path(args.firma_dir)
     targets = {
         sfx_dir / "whoosh.wav": whoosh(11),
-        sfx_dir / "golpe_grave.wav": golpe_grave(12),
         sfx_dir / "blip_1.wav": blip(1046.5, 13),
         sfx_dir / "blip_2.wav": blip(1318.5, 14),
         sfx_dir / "blip_3.wav": blip(1568.0, 15),
-        sfx_dir / "barrido_escaneo.wav": barrido_escaneo(16),
         sfx_dir / "tecleo.wav": tecleo(17),
         firma_dir / "firma.wav": firma(18),
     }

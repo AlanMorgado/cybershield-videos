@@ -7,7 +7,6 @@ import { loadCatalog, pickTrack } from './audio/catalog.mjs';
 import { suggestDescriptions, suggestTitles } from './edit.mjs';
 import { createLogger } from './logger.mjs';
 import { isCloud } from './osutil.mjs';
-import { storyboardResumen } from './escenas/storyboard.mjs';
 import { planLine, reportLines } from './lines.mjs';
 import { handlePendingAction, pendingItems, remindPending, sendAllPending, sendDailyPendingSummary } from './pendientes.mjs';
 import { PUBLISH_MODE } from './publish.mjs';
@@ -178,16 +177,14 @@ async function sendContactSheet(ctx, dateStr) {
 
 async function sendStoryboard(ctx, meta) {
   const sb = meta?.storyboard;
-  if (!sb?.escenas?.length) return;
+  const texto = sb?.texto ?? null;
+  if (!texto) return;
   const lines = [
     `Storyboard · ${meta.weekdayLabel ?? ''} ${meta.date ?? ''} · ${meta.series ?? ''}`.trim(),
-    'Lo que se dice → lo que se ve:',
-    storyboardResumen({ escenas: sb.escenas }),
-    '',
-    `Escenas distintas: ${sb.distintas ?? '?'} · genéricas: ${sb.genericas ?? 0}`,
+    texto,
   ];
   try {
-    await sendMessage(ctx.chatId, lines.join('\n'));
+    await sendMessage(ctx.chatId, lines.join('\n').slice(0, 4000));
   } catch (err) {
     log.warn(`no se pudo enviar el storyboard: ${err.message}`);
   }

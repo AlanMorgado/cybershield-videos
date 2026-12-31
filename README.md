@@ -75,12 +75,14 @@ En GitHub: **Actions > Muestras de prueba (draft) > Run workflow** (corre `npm t
 
 `node scripts/migrar-claims.mjs` regenera `claims.json` al esquema de la seccion 6 (aditivo, conserva ids y textos).
 
-## Motor visual v2 y recordatorios
+## Motor visual v2 (el que genera los videos diarios)
 
-- `remotion/v2/`: tokens de la seccion 4 (paleta `#020A16`, cuadricula 48 px al 3%, banda de escaneo de 240 px cada 6 s, paneles `#0B1621`, comparativa `#0F1114` / `#02131F`, naranja `#F89810` = riesgo, cian `#00D8E8` = solucion), zona segura 220/450/120/140, Space Grotesk y Space Mono vendorizadas con su OFL en `assets/fuentes/v2/`, y las 8 plantillas (`alert_hook`, `stat_block`, `bridge_rings`, `slogan_stack`, `product_card`, `split_compare`, `trust_cards`, `cta_button`). Subtitulos palabra por palabra en mono 34 px con la palabra actual en cian.
-- `src/muestra-video.mjs`: renderiza una muestra v2 con voz, mezcla a -14 LUFS, efectos suaves a -18 dBFS, subtitulos sincronizados con las marcas reales de la voz y QA (1080x1920, 30 fps, 28 a 38 s, <= 18 MB, LUFS, contraste de tokens >= 7:1).
+- `remotion/v2/`: tokens de la seccion 4 (paleta `#020A16`, cuadricula 48 px al 3%, banda de escaneo de 240 px cada 6 s, paneles `#0B1621`, comparativa `#0F1114` / `#02131F`, naranja `#F89810` = riesgo, cian `#00D8E8` = solucion), zona segura 220/450/120/140, Space Grotesk y Space Mono vendorizadas con su OFL en `assets/fuentes/v2/`, y las 8 plantillas (`alert_hook`, `stat_block`, `bridge_rings`, `slogan_stack`, `product_card`, `split_compare`, `trust_cards`, `cta_button`). **Sin subtitulos**: el texto narrado en pantalla se omitio a proposito.
+- `src/guion-v2.mjs` + `src/prompt-v2.mjs`: tema del dia (cruce de los 5 feeds RSS con el banco de 17 servicios, o banco por cobertura), guion por capitulos con el LLM (hasta 3 intentos), compuerta de tono (`src/tono.mjs`) y anti-repeticion (`src/historial.mjs`, historial en `state.historialV2`).
+- `src/video-v2.mjs`: voz (perfil J y respaldos), mezcla a -14 LUFS con efectos suaves a -18 dBFS, render v2, QA (1080x1920, 30 fps, 28 a 38 s, <= 18 MB, LUFS) y hoja de fotogramas.
+- `src/generate.mjs`: flujo diario completo con motor v2 (lo dispara `generar.yml` a las 08:00). El v1 (escenas simuladas, grano, destello, golpes de impacto) quedo eliminado.
+- `src/muestra-video.mjs` + **Actions > Muestra visual v2 (render)**: renderiza una de las 4 muestras y la manda a Telegram sin publicar.
 - `scripts/fetch-fuentes-v2.mjs`: baja las dos fuentes OFL y sus licencias (sin costo, sin llaves).
-- `node src/cli.mjs muestra-video --muestra muestra_alerta` (local) o **Actions > Muestra visual v2 (render)** (nube, manda el MP4 a Telegram).
 
 ### Recordatorios de publicacion
 

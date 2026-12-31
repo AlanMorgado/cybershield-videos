@@ -45,26 +45,6 @@ function parseLoudnorm(stderr) {
   };
 }
 
-export function buildCues(segments, taglineStart) {
-  const segOf = (kind) => segments.find((s) => s.kind === kind);
-  const hook = segOf('hook');
-  const closing = segOf('closing');
-  const cues = [];
-  const add = (file, at) => cues.push({ file: abs(file), at: Math.max(0, Number(at.toFixed(3))) });
-  add('assets/audio/sfx/golpe_grave.wav', hook.start);
-  add('assets/audio/sfx/barrido_escaneo.wav', hook.start + 0.18);
-  for (const kind of ['point1', 'point2', 'point3']) {
-    const seg = segOf(kind);
-    add(`assets/audio/sfx/blip_${kind.slice(-1)}.wav`, seg.start + 0.02);
-    add('assets/audio/sfx/tecleo.wav', seg.start + 0.32);
-  }
-  for (const boundary of [segOf('point1').start, segOf('point2').start, segOf('point3').start, closing.start]) {
-    add('assets/audio/sfx/whoosh.wav', boundary - WHOOSH_PEAK_SECONDS);
-  }
-  add('assets/audio/firma/firma.wav', taglineStart);
-  return cues;
-}
-
 /**
  * Efectos suaves de interfaz sintetizados por codigo (seccion 10): clic, tic de contador,
  * check, entrada de tarjeta y whoosh corto. Se mezclan a -18 dBFS o menos.
@@ -102,7 +82,7 @@ export async function mixAudio({ cfg, workVideoDir, timeline, music, log, extraC
   if (!fs.existsSync(musicPath)) throw new UserFacingError(`Audio incompleto: falta la pista ${music.file} en assets/audio/musica.`);
 
   const cues = [
-    ...(cuesOverride ? cuesOverride : buildCues(timeline.segments, timeline.taglineStart)),
+    ...(cuesOverride ?? []),
     ...extraCues.map((c) => ({ file: abs(c.file), at: Math.max(0, Number(Number(c.at).toFixed(3))) })),
   ];
   const missing = cues.filter((cue) => !fs.existsSync(cue.file)).map((cue) => path.basename(cue.file));

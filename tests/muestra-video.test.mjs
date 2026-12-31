@@ -55,7 +55,7 @@ test('las props v2 traen acento por plantilla, chip y capitulos sin huecos', () 
   assert.equal(props.width, 1080);
   assert.equal(props.height, 1920);
   assert.equal(props.fps, 30);
-  assert.ok(props.palabras.every((w) => typeof w.start === 'number' && typeof w.end === 'number'));
+  assert.equal(props.palabras, undefined, 'sin subtitulos: el texto narrado no se muestra en pantalla');
 });
 
 test('los tokens cumplen el contraste minimo de 7:1', () => {

@@ -1,0 +1,233 @@
+/**
+ * Produccion del video v2 (seccion 4-5, 10): voz, mezcla con efectos suaves, render con las
+ * plantillas y tokens v2, QA y hoja de fotogramas. Lo usan el flujo diario y las muestras.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { bundle } from '@remotion/bundler';
+import { renderMedia, selectComposition } from '@remotion/renderer';
+import { ROOT, abs } from './config.mjs';
+import { stripAccents } from './claims.mjs';
+import { loadCatalog, pickTrack } from './audio/catalog.mjs';
+import { buildCuesSuaves, measureLoudness, mixAudio } from './audio/mix.mjs';
+import { planParts, profileFor, voiceLabel } from './speech.mjs';
+import { synthesize } from './tts.mjs';
+import { buildContactSheet } from './contact.mjs';
+import { probeMedia } from './render.mjs';
+
+const ENTRY = path.join(ROOT, 'remotion', 'v2', 'index.ts');
+const COMPOSITION_ID = 'CybershieldV2';
+
+/** Acento por plantilla: naranja = riesgo, cian = solucion (nunca se invierte en un video). */
+export const ACENTO_POR_PLANTILLA = {
+  alert_hook: 'orange',
+  stat_block: 'orange',
+  bridge_rings: 'orange',
+  split_compare: 'orange',
+  slogan_stack: 'cyan',
+  product_card: 'cyan',
+  trust_cards: 'cyan',
+  cta_button: 'cyan',
+};
+
+export const norm = (s) =>
+  stripAccents(String(s ?? ''))
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+/** Reparte las marcas de tiempo reales de la voz entre los capitulos del guion. */
+export function repartirPalabras(capitulos, palabras, { minimo = 28, maximo = 38 } = {}) {
+  const tokens = palabras.map((w) => ({ ...w, key: norm(w.text) }));
+  let cursor = 0;
+  let inicioPrevio = 0;
+  const salida = [];
+  for (const cap of capitulos) {
+    const esperadas = norm(cap.voz).split(' ').filter(Boolean);
+    const encontradas = [];
+    let j = cursor;
+    for (const esperada of esperadas) {
+      const limite = Math.min(tokens.length, j + 6);
+      let k = j;
+      while (k < limite && tokens[k].key !== esperada) k += 1;
+      if (k >= limite) continue;
+      encontradas.push(tokens[k]);
+      j = k + 1;
+    }
+    let inicio = inicioPrevio;
+    let duracion = Math.max(4.5, Number(cap.duracion_s ?? 5));
+    if (encontradas.length) {
+      inicio = Math.max(inicioPrevio, encontradas[0].start - 0.3);
+      const finVoz = encontradas[encontradas.length - 1].end;
+      duracion = Math.max(4.5, finVoz - inicio + (cap.plantilla === 'cta_button' ? 0.8 : 0.55));
+      cursor = j;
+    }
+    const inicioR = Number(inicio.toFixed(2));
+    const duracionR = Number(Math.min(6.9, duracion).toFixed(2));
+    salida.push({ cap, inicio: inicioR, duracion: duracionR, palabras: encontradas.length });
+    inicioPrevio = Number((inicioR + duracionR).toFixed(2));
+  }
+  const total = Number((inicioPrevio + 0.35).toFixed(2));
+  return { capitulos: salida, duracionTotal: total, rango: total >= minimo && total <= maximo };
+}
+
+/** Props de Remotion a partir del guion (sin subtitulos: solo plantillas y movimiento). */
+export function buildProps({ guion, reparto, audioSrc, sitio = 'cybershieldti.net' }) {
+  const capitulos = reparto.capitulos.map(({ cap, inicio, duracion }) => ({
+    plantilla: cap.plantilla,
+    etiqueta: String(cap.nombre ?? cap.plantilla).toUpperCase(),
+    pantalla: cap.pantalla ?? [],
+    chip: cap.chip ?? null,
+    acento: ACENTO_POR_PLANTILLA[cap.plantilla] ?? 'cyan',
+    cta: cap.plantilla === 'cta_button' ? guion.cta.linea : null,
+    inicio,
+    duracion,
+  }));
+  if (capitulos.length) {
+    const ultimo = capitulos[capitulos.length - 1];
+    ultimo.duracion = Number(Math.max(ultimo.duracion, reparto.duracionTotal - ultimo.inicio).toFixed(2));
+  }
+  return { fps: 30, width: 1080, height: 1920, duracion: reparto.duracionTotal, tema: guion.tema, servicio: guion.servicio, sitio, capitulos, audioSrc };
+}
+
+export function copiarFuentes(workDir) {
+  const dest = path.join(workDir, 'fuentes');
+  fs.mkdirSync(dest, { recursive: true });
+  for (const f of ['space-grotesk-700.woff2', 'space-mono-700.woff2', 'OFL-SpaceGrotesk.txt', 'OFL-SpaceMono.txt']) {
+    const src = abs(`assets/fuentes/v2/${f}`);
+    if (!fs.existsSync(src)) throw new Error(`Falta assets/fuentes/v2/${f}. Ejecuta: node scripts/fetch-fuentes-v2.mjs`);
+    fs.copyFileSync(src, path.join(dest, f));
+  }
+}
+
+async function prepararVoz({ cfg, guion, workVideoDir, log }) {
+  const parts = [...guion.capitulos.map((c) => c.voz), guion.cta.linea];
+  const intentos = [cfg.voice?.profile ?? 'J', cfg.voice?.fallback_profile ?? 'G', 'C', 'D'].filter((v, i, a) => v && a.indexOf(v) === i);
+  let ultimoError = null;
+  for (const letra of intentos) {
+    try {
+      const profile = profileFor(cfg, letra);
+      const speech = planParts({ cfg, parts, profile });
+      log.info(`voz: ${voiceLabel(profile)} (${speech.utterances.length} segmentos)`);
+      const mp3Path = path.join(workVideoDir, 'voice.mp3');
+      const wordsPath = path.join(workVideoDir, 'words.json');
+      const { words, stats } = await synthesize({ speech, cfg, mp3Path, wordsPath });
+      fs.writeFileSync(wordsPath, JSON.stringify({ words, stats }, null, 1), 'utf8');
+      return { words, profile, stats };
+    } catch (err) {
+      ultimoError = err;
+      log.warn(`voz ${letra} fallo (${err.message}); se intenta la siguiente de respaldo.`);
+    }
+  }
+  throw ultimoError ?? new Error('No se pudo sintetizar la voz.');
+}
+
+export function problemasDeVideo(info, filePath, cfg) {
+  const problemas = [];
+  if (info.width !== cfg.video.width || info.height !== cfg.video.height) problemas.push(`resolucion ${info.width}x${info.height}`);
+  if (!info.hasAudio) problemas.push('sin pista de audio');
+  const dur = Number(info.durationSeconds ?? 0);
+  if (dur < 28 || dur > 38) problemas.push(`duracion ${dur.toFixed(2)} s fuera de 28 a 38 s`);
+  const pesoMb = fs.statSync(filePath).size / 1024 / 1024;
+  if (pesoMb > 18) problemas.push(`peso ${pesoMb.toFixed(1)} MB mayor a 18 MB`);
+  return problemas;
+}
+
+/**
+ * Produce el video completo: voz, mezcla, render, QA y hoja de fotogramas.
+ * Deja el MP4 en outDir/videoName y devuelve los datos para la metadata.
+ */
+export async function producirVideoV2({ cfg, guion, outDir, videoName, workDir = null, log, renderizar = true }) {
+  const work = workDir ?? path.join(outDir, 'work');
+  const workVideoDir = path.join(work, 'video');
+  fs.mkdirSync(workVideoDir, { recursive: true });
+  copiarFuentes(work);
+
+  const started = Date.now();
+  const { words, profile, stats } = await prepararVoz({ cfg, guion, workVideoDir, log });
+  log.info(`voz: ${words.length} palabras en ${((Date.now() - started) / 1000).toFixed(1)} s`);
+
+  const reparto = repartirPalabras(guion.capitulos, words);
+  const ultimo = reparto.capitulos[reparto.capitulos.length - 1];
+  log.info(`capitulos: ${reparto.capitulos.map((c) => `${c.cap.plantilla}@${c.inicio}s(${c.duracion}s)`).join(' ')} · total ${reparto.duracionTotal} s`);
+
+  const catalog = loadCatalog(cfg);
+  const { track: music } = pickTrack(catalog, { mood: 'confiable', lastUsed: [], noRepeat: 0 });
+  const taglineStart = Number((ultimo.inicio + 0.9).toFixed(2));
+  const timeline = { segments: [], closingStart: ultimo.inicio, taglineStart, durationSeconds: reparto.duracionTotal, words };
+  const cfgAudio = { ...cfg, audio: { ...cfg.audio, sfx_gain_db: -18 } };
+  const cuesSuaves = buildCuesSuaves(reparto.capitulos.map((c) => ({ plantilla: c.cap.plantilla, inicio: c.inicio })), taglineStart);
+  const audio = await mixAudio({ cfg: cfgAudio, workVideoDir, timeline, music, log, cuesOverride: cuesSuaves });
+  log.info(`audio: ${audio.stats.lufs} LUFS · pico ${audio.stats.truePeakDb} dBTP · ${audio.cues.length} efectos suaves a -18 dBFS`);
+
+  const props = buildProps({ guion, reparto, audioSrc: 'work/video/mix.wav', sitio: cfg.brand.site });
+  const outputLocation = path.join(outDir, videoName);
+  const salida = {
+    reparto,
+    props,
+    voz: { perfil: profile.letter, etiqueta: voiceLabel(profile), palabras: words.length, stats },
+    audio: { lufs: audio.stats.lufs, truePeakDb: audio.stats.truePeakDb, musica: music.file, efectos: audio.cues.length, gananciaEfectosDb: -18 },
+    timeline,
+    duracion: reparto.duracionTotal,
+  };
+  if (!renderizar) return { ...salida, videoPath: null };
+
+  const serveUrl = await bundle({ entryPoint: ENTRY, publicDir: outDir, onProgress: () => undefined });
+  const composition = await selectComposition({ serveUrl, id: COMPOSITION_ID, inputProps: props, logLevel: 'error' });
+  const t0 = Date.now();
+  let ultimoPaso = -1;
+  await renderMedia({
+    composition,
+    serveUrl,
+    codec: 'h264',
+    audioCodec: 'aac',
+    audioBitrate: '128k',
+    crf: 23,
+    pixelFormat: 'yuv420p',
+    imageFormat: 'jpeg',
+    jpegQuality: 92,
+    concurrency: cfg.video.concurrency ?? null,
+    outputLocation,
+    inputProps: props,
+    logLevel: 'error',
+    timeoutInMilliseconds: 600000,
+    overwrite: true,
+    onProgress: ({ progress }) => {
+      const paso = Math.floor(progress * 4);
+      if (paso !== ultimoPaso) {
+        ultimoPaso = paso;
+        log.info(`render: ${Math.min(100, paso * 25)}%`);
+      }
+    },
+  });
+  const renderSeconds = Number(((Date.now() - t0) / 1000).toFixed(1));
+  log.info(`render: ${renderSeconds} s`);
+
+  const info = await probeMedia(outputLocation);
+  const problemas = problemasDeVideo(info, outputLocation, cfg);
+  const final = measureLoudness(outputLocation);
+  const pesoMb = Number((fs.statSync(outputLocation).size / 1024 / 1024).toFixed(2));
+  log.info(`validacion: ${info.width}x${info.height} ${info.fps} fps ${Number(info.durationSeconds).toFixed(2)} s ${pesoMb} MB · ${final.lufs} LUFS · pico ${final.truePeakDb} dBTP`);
+  if (problemas.length) log.warn(`problemas: ${problemas.join('; ')}`);
+
+  const sheet = buildContactSheet({
+    cfg,
+    videoPath: outputLocation,
+    outDir,
+    durationSeconds: info.durationSeconds ?? reparto.duracionTotal,
+    closingStart: timeline.closingStart,
+    log,
+  });
+  if (sheet?.contrast) log.info(`contraste minimo ${sheet.contrast.minRatio} (umbral ${sheet.contrast.threshold})`);
+
+  return {
+    ...salida,
+    videoPath: outputLocation,
+    renderSeconds,
+    pesoMb,
+    validacion: { ...info, lufs: final.lufs, truePeakDb: final.truePeakDb, problemas },
+    hoja: sheet?.sheet ? path.relative(ROOT, sheet.sheet).split(path.sep).join('/') : null,
+    contraste: sheet?.contrast ?? null,
+  };
+}
