@@ -71,12 +71,20 @@ export const FRASES_CIERRE = [
   'Más de 7 años protegiendo la información.',
 ];
 
-/** Voz completa del capitulo de cierre: CTA + frase de marca (sin repetir el CTA). */
-export function lineaCierre(ctaLinea, cfg = null) {
+/**
+ * Voz completa del capitulo de cierre: el CTA una sola vez y, al final, una frase de marca.
+ * Rota entre la frase del sitio (config.brand.tagline) y la cobertura, por fecha.
+ */
+export function lineaCierre(ctaLinea, cfg = null, fecha = null) {
   const tagline = String(cfg?.brand?.tagline ?? '').trim();
-  const frase = tagline ? (tagline.endsWith('.') ? tagline : `${tagline}.`) : null;
-  const valida = frase && FRASES_CIERRE.includes(frase);
-  return valida && !ctaLinea.includes(frase) ? `${ctaLinea} ${frase}` : ctaLinea;
+  const fraseTag = tagline ? (tagline.endsWith('.') ? tagline : `${tagline}.`) : null;
+  const opciones = [];
+  if (fraseTag && FRASES_CIERRE.includes(fraseTag)) opciones.push(fraseTag);
+  if (FRASES_CIERRE.includes('Cobertura en todo México.')) opciones.push('Cobertura en todo México.');
+  if (!opciones.length) return ctaLinea;
+  const idx = fecha ? Math.abs([...String(fecha)].reduce((a, c) => a + c.charCodeAt(0), 0)) % opciones.length : 0;
+  const frase = opciones[idx];
+  return ctaLinea.includes(frase) ? ctaLinea : `${ctaLinea}. ${frase}`;
 }
 export const CHIPS = ['EJEMPLO DEL SITIO', 'SIMULACIÓN'];
 export const MAX_ETIQUETAS = 2;

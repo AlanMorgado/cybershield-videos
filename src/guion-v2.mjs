@@ -109,7 +109,7 @@ export function normalizarGuionV2(raw, { cfg, tema, id, fecha }) {
   const ctaLinea = CIERRE_PERMITIDO.includes(`${cfg.brand.cta} en ${cfg.brand.site}`)
     ? `${cfg.brand.cta} en ${cfg.brand.site}`
     : CIERRE_PERMITIDO[0];
-  const vozCierre = lineaCierre(ctaLinea, cfg);
+  const vozCierre = lineaCierre(ctaLinea, cfg, fecha);
   const trozoCta = ctaLinea.split(' ').slice(2, 4).join(' ');
   const brutos = Array.isArray(raw?.capitulos) ? raw.capitulos : [];
   const vistos = new Set();
@@ -211,7 +211,7 @@ export function guionDeRespaldo({ cfg, tema, fecha }) {
     {
       nombre: 'Cierre',
       escena: ESCENA_CIERRE,
-      voz: lineaCierre(ctaLinea, cfg),
+      voz: lineaCierre(ctaLinea, cfg, fecha),
       etiquetas: [ctaLinea.split(' ').slice(2, 4).join(' ')],
       chip: null,
       ancla: ['B04'],
