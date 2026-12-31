@@ -5,7 +5,7 @@
 import { chatJson, llmLabel } from './llm.mjs';
 import { cifrasDe, claimDeCifra, loadClaims, sentenceSplit, stripAccents } from './claims.mjs';
 import { createLogger } from './logger.mjs';
-import { analizarGuion, CIERRE_PERMITIDO, PLANTILLAS } from './tono.mjs';
+import { analizarGuion, CIERRE_PERMITIDO, esSubcadenaDeVoz, PLANTILLAS } from './tono.mjs';
 import { entradaDeGuion, evaluarContraHistorial, registrarEnHistorial } from './historial.mjs';
 import { leerTendencias, seleccionarTema } from './temas.mjs';
 import { rutaSegura } from './utm.mjs';
@@ -65,13 +65,17 @@ export function normalizarGuionV2(raw, { cfg, tema, id, fecha }) {
       .slice(0, 3);
     const esCta = plantilla === 'cta_button';
     const textoVoz = esCta ? ctaLinea : voz;
+    // El texto en pantalla siempre es un pedazo literal de la voz de su capitulo.
+    const pantallaLiteral = pantalla
+      .map((p) => (esSubcadenaDeVoz(p, textoVoz) ? p : trozoLiteral(textoVoz, p)))
+      .filter(Boolean);
     // El chip se decide por las cifras que de verdad hay en la voz, no por lo que diga el LLM.
     const conEjemplo = cifrasDe(textoVoz).some(({ crudo }) => claimDeCifra(crudo, claimData, textoVoz)?.tipo === 'ejemplo');
     return {
       nombre: limpio(c?.nombre) || `Capitulo ${i + 1}`,
       plantilla: esCta ? 'cta_button' : plantilla ?? 'bridge_rings',
       voz: textoVoz,
-      pantalla: esCta ? [trozoCta] : pantalla,
+      pantalla: esCta ? [trozoCta] : pantallaLiteral,
       chip: conEjemplo ? 'EJEMPLO DEL SITIO' : null,
       ancla: (Array.isArray(c?.ancla) ? c.ancla : []).map((a) => String(a).trim().toUpperCase()).filter(Boolean),
       duracion_s: esCta ? 4.5 : segundos(textoVoz),
@@ -117,6 +121,134 @@ export function normalizarGuionV2(raw, { cfg, tema, id, fecha }) {
     cta: { linea: ctaLinea, ruta: rutaSegura('Diagnóstico gratuito'), duracion_s: 4.5 },
     hashtags,
     descripciones,
+  };
+}
+
+/** Claim que respalda a cada servicio (para anclar el riesgo del guion de respaldo). */
+export const CLAIM_POR_SERVICIO = {
+  Firewall: 'C01',
+  'Ciberseguridad empresarial': 'C02',
+  'Auditoría': 'C03',
+  'Vulnerabilidades': 'C04',
+  'Continuidad y DRP': 'C05',
+  'Red Asistida': 'R02',
+  Redes: 'I01',
+  'Microsoft 365 / Workspace': 'I02',
+  Respaldos: 'I03',
+  Servidores: 'I04',
+  Monitoreo: 'I05',
+  'Soporte remoto': 'I06',
+  'Consultoría': 'I07',
+  'Analítica': 'D01',
+  Dashboards: 'D02',
+  'Automatización': 'D03',
+  'Diagnóstico gratuito': 'G01',
+};
+
+/** Aperturas de 8 palabras para el guion de respaldo (se rotan por dia). */
+const APERTURAS = [
+  'Esto pasa en una empresa como la tuya.',
+  'Nadie reviso el acceso de aquel proveedor.',
+  'Tres correos llegaron a la misma oficina hoy.',
+  'La red de tu oficina abrio una puerta.',
+  'Un respaldo sin prueba es solo una copia.',
+  'Esto ocurre en una operacion sin revision.',
+];
+
+/** Frase literal del fragmento (2 a 6 palabras) dentro de la voz: repara pantallas inventadas. */
+export function trozoLiteral(voz, fragmento) {
+  const deVoz = palabras(voz);
+  const buscadas = palabras(fragmento);
+  if (!buscadas.length) return deVoz.slice(0, 3).join(' ');
+  let mejor = null;
+  for (let i = 0; i < deVoz.length; i += 1) {
+    let coinciden = 0;
+    for (let k = 0; k < Math.min(6, buscadas.length); k += 1) {
+      if (norm(deVoz[i + k] ?? '') === norm(buscadas[k])) coinciden += 1;
+    }
+    if (!mejor || coinciden > mejor.coincidencias) mejor = { i, coincidencias: coinciden };
+  }
+  const inicio = mejor && mejor.coincidencias > 0 ? mejor.i : 0;
+  const largo = Math.min(4, Math.max(2, deVoz.length - inicio));
+  return deVoz.slice(inicio, inicio + largo).join(' ');
+}
+
+/**
+ * Guion de respaldo (escenario que ya existe, validado por la misma compuerta): se usa cuando
+ * el LLM falla los 3 intentos. Mantiene el tema del dia, el servicio y el CTA.
+ */
+export function guionDeRespaldo({ cfg, tema, fecha }) {
+  const claim = CLAIM_POR_SERVICIO[tema.servicio] ?? 'I05';
+  const escenario = limpio(tema.escenario);
+  const apertura = APERTURAS[Math.abs([...String(fecha)].reduce((a, c) => a + c.charCodeAt(0), 0)) % APERTURAS.length];
+  // "puede" ancla la afirmacion de riesgo sin prometer nada y mantiene el capitulo en 16 a 18 palabras.
+  const segunda = `${escenario.charAt(0).toUpperCase()}${escenario.slice(1)} puede pasar sin aviso.`;
+  const capitulos = [
+    {
+      nombre: 'Alerta',
+      plantilla: 'alert_hook',
+      voz: `${apertura} ${segunda}`,
+      pantalla: [palabras(apertura).slice(0, 4).join(' '), palabras(escenario).slice(0, 3).join(' ')],
+      chip: null,
+      ancla: [claim, 'B19'],
+      duracion_s: segundos(`${apertura} ${segunda}`),
+    },
+    {
+      nombre: 'Puente',
+      plantilla: 'bridge_rings',
+      voz: 'Imagina que esto sigue igual durante seis meses. Nadie mide el avance ni el efecto en tu operacion.',
+      pantalla: ['esto sigue igual', 'el efecto en tu operacion'],
+      chip: null,
+      ancla: [claim],
+      duracion_s: segundos('Imagina que esto sigue igual durante seis meses. Nadie mide el avance ni el efecto en tu operacion.'),
+    },
+    {
+      nombre: 'Solucion',
+      plantilla: 'product_card',
+      voz: 'Revisamos tu operacion y ordenamos los riesgos por prioridad. Tu autorizas por escrito antes de cualquier cambio.',
+      pantalla: ['ordenamos los riesgos', 'Tu autorizas por escrito'],
+      chip: null,
+      ancla: [claim, 'B19', 'B13'],
+      duracion_s: segundos('Revisamos tu operacion y ordenamos los riesgos por prioridad. Tu autorizas por escrito antes de cualquier cambio.'),
+      fichaLogo: true,
+    },
+    {
+      nombre: 'Confianza',
+      plantilla: 'trust_cards',
+      voz: 'Compromisos por escrito en cada servicio y cada plan. Firmamos un acuerdo de confidencialidad antes de revisar.',
+      pantalla: ['Compromisos por escrito', 'un acuerdo de confidencialidad'],
+      chip: null,
+      ancla: ['B12', 'B14'],
+      duracion_s: segundos('Compromisos por escrito en cada servicio y cada plan. Firmamos un acuerdo de confidencialidad antes de revisar.'),
+    },
+    {
+      nombre: 'Cierre',
+      plantilla: 'cta_button',
+      voz: CIERRE_PERMITIDO[0],
+      pantalla: [CIERRE_PERMITIDO[0].split(' ').slice(2, 4).join(' ')],
+      chip: null,
+      ancla: ['B04'],
+      duracion_s: 4.5,
+    },
+  ];
+  return {
+    id: `video_${fecha}`,
+    nombre: `Respaldo: ${escenario}`,
+    titulo: `${escenario.charAt(0).toUpperCase()}${escenario.slice(1)}: que revisar en tu operacion`,
+    tema: escenario,
+    servicio: tema.servicio,
+    escenario,
+    dominio: tema.dominio,
+    origen: tema.origen,
+    tendencia: tema.tendencia ?? null,
+    plantillaApertura: 'alert_hook',
+    precio: null,
+    fecha,
+    respaldo: true,
+    capitulos,
+    cta: { linea: CIERRE_PERMITIDO[0], ruta: rutaSegura('Diagnóstico gratuito'), duracion_s: 4.5 },
+    hashtags: ['#ciberseguridad', '#empresas', '#soporte', '#respaldo'],
+    descripciones: {},
   };
 }
 
@@ -186,6 +318,35 @@ export async function generarGuionV2({ cfg, tema, historial, fecha, intentosMax 
     }
   }
   return { ok: false, guion: null, problemas, intentos: intentosMax };
+}
+
+/**
+ * Guion del dia con red de seguridad: 3 intentos con el LLM y, si todos fallan,
+ * el guion de respaldo (mismo tema y servicio), que pasa por la misma compuerta.
+ */
+export async function guionDelDia({ cfg, tema, historial, fecha, intentosMax = 3, log: logger = log }) {
+  const resultado = await generarGuionV2({ cfg, tema, historial, fecha, intentosMax, log: logger });
+  if (resultado.ok) return resultado;
+  logger.warn(`los ${intentosMax} intentos del LLM fallaron (${resultado.problemas.slice(0, 2).join('; ')}); se usa el guion de respaldo.`);
+  const respaldo = guionDeRespaldo({ cfg, tema, fecha });
+  const gate = analizarGuion(respaldo, { claimData: loadClaims(), cfg });
+  const repeticion = evaluarContraHistorial(entradaDeGuion(respaldo, { fecha }), historial, { fecha });
+  const problemas = [...gate.problemas, ...repeticion.problemas];
+  if (problemas.length) {
+    logger.error(`el guion de respaldo tampoco paso la compuerta: ${problemas.join('; ')}`);
+    return { ok: false, guion: null, problemas: [...problemas, ...resultado.problemas], intentos: intentosMax, respaldoFallido: true };
+  }
+  logger.info(`guion de respaldo ok: ${respaldo.capitulos.length} capitulos, ${gate.metricas.duracionTotal} s, ${gate.metricas.palabrasPorFrase.promedio} palabras/frase`);
+  return {
+    ok: true,
+    guion: respaldo,
+    problemas: [],
+    intentos: intentosMax,
+    respaldo: true,
+    metricas: gate.metricas,
+    similitudMaxima: repeticion.similitudMaxima,
+    tokensPerSecond: null,
+  };
 }
 
 /** Resumen corto de frases del guion, para descripciones y metadata. */

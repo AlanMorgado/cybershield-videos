@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadClaims } from '../src/claims.mjs';
 import { analizarGuion } from '../src/tono.mjs';
-import { normalizarGuionV2, storyboardTextoV2 } from '../src/guion-v2.mjs';
+import { BANCO } from '../src/temas.mjs';
+import { guionDeRespaldo, normalizarGuionV2, storyboardTextoV2, trozoLiteral } from '../src/guion-v2.mjs';
 import { MUESTRAS } from '../src/muestras-guiones.mjs';
 
 const cfg = {
@@ -60,4 +61,24 @@ test('un guion que repite la plantilla o abusa de cifras se rechaza en la compue
   const gate = analizarGuion(guion, { claimData: loadClaims(), cfg });
   assert.equal(gate.ok, false);
   assert.ok(gate.problemas.some((p) => /repite/.test(p)));
+});
+
+test('el guion de respaldo pasa la compuerta para todos los servicios del banco', () => {
+  const claimData = loadClaims();
+  for (const entrada of BANCO) {
+    const tema = { escenario: entrada.escenarios[0], servicio: entrada.servicio, dominio: entrada.dominio, origen: 'banco', tendencia: null };
+    const guion = guionDeRespaldo({ cfg, tema, fecha: '2026-12-31' });
+    const gate = analizarGuion(guion, { claimData, cfg });
+    assert.deepEqual(gate.problemas, [], `${entrada.servicio}: ${gate.problemas.join('; ')}`);
+    assert.ok(gate.metricas.duracionTotal >= 28 && gate.metricas.duracionTotal <= 38, `${entrada.servicio}: ${gate.metricas.duracionTotal} s`);
+    assert.equal(guion.respaldo, true);
+  }
+});
+
+test('trozoLiteral convierte una pantalla inventada en pedazo literal de la voz', () => {
+  const voz = 'Revisamos tu respaldo, validamos la restauracion y te entregamos evidencia.';
+  const trozo = trozoLiteral(voz, 'recomendaciones');
+  assert.ok(voz.toLowerCase().includes(trozo.toLowerCase()), trozo);
+  const palabrasTrozo = trozo.split(/\s+/).length;
+  assert.ok(palabrasTrozo >= 2 && palabrasTrozo <= 6, trozo);
 });

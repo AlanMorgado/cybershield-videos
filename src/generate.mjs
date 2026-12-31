@@ -20,7 +20,7 @@ import { sentenceSplit } from './claims.mjs';
 import { vozCompleta } from './tono.mjs';
 import { rutaSegura, validarUtm } from './utm.mjs';
 import { producirVideoV2 } from './video-v2.mjs';
-import { generarGuionV2, historialDeEstado, registrarGuionEnEstado, storyboardTextoV2, temaDelDia } from './guion-v2.mjs';
+import { guionDelDia, historialDeEstado, registrarGuionEnEstado, storyboardTextoV2, temaDelDia } from './guion-v2.mjs';
 
 const log = createLogger('generate');
 const INDEX = 1;
@@ -99,7 +99,8 @@ export async function runGenerate({ dryRun = false, fechaSimulada = null, forceR
   const tema = await temaDelDia({ historial, fecha: now.dateStr });
   tema.ruta = rutaSegura(tema.servicio);
   const empezadoGuion = Date.now();
-  const resultado = await generarGuionV2({ cfg, tema, historial, fecha: now.dateStr });
+  const resultado = await guionDelDia({ cfg, tema, historial, fecha: now.dateStr });
+  if (resultado.respaldo) log.warn('se uso el guion de respaldo (el LLM no paso la compuerta en 3 intentos).');
   if (!resultado.ok) {
     const detalle = resultado.problemas.join('; ');
     log.error(`no se pudo generar el guion v2: ${detalle}`);
@@ -148,6 +149,7 @@ export async function runGenerate({ dryRun = false, fechaSimulada = null, forceR
     pillar: spec.pillar,
     service: tema.servicio,
     motor: 'v2',
+    respaldo: Boolean(resultado.respaldo),
     title: guion.titulo,
     youtubeTitle: guion.titulo,
     hookLine: (guion.capitulos[0]?.pantalla?.[0] ?? guion.tema).slice(0, 40),
