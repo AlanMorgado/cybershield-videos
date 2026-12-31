@@ -15,6 +15,12 @@ const log = createLogger('guion-v2');
 const PALABRAS_POR_SEGUNDO = 2.6;
 const palabras = (s) => String(s ?? '').trim().split(/\s+/).filter(Boolean);
 const limpio = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
+const norm = (s) =>
+  stripAccents(String(s ?? ''))
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
 const segundos = (texto) => Number(Math.min(6.5, Math.max(4.5, palabras(texto).length / PALABRAS_POR_SEGUNDO)).toFixed(1));
 
 /** Historial guardado en el estado (rama estado), con historial.json como semilla. */
@@ -145,14 +151,29 @@ export const CLAIM_POR_SERVICIO = {
   'Diagnóstico gratuito': 'G01',
 };
 
+/** Pedazo natural de 3 a 5 palabras que no termina en articulo ni preposicion. */
+function trozoNatural(frase, minimo = 3, maximo = 5) {
+  const lista = palabras(frase);
+  const funcionales = new Set(['el', 'la', 'de', 'en', 'un', 'una', 'a', 'y', 'que', 'sin', 'tu', 'su', 'para', 'con', 'por', 'al', 'se', 'lo', 'los', 'las']);
+  const acc = [];
+  for (let i = 0; i < lista.length; i += 1) {
+    acc.push(lista[i]);
+    const siguiente = norm(lista[i + 1] ?? '');
+    const ultima = norm(acc[acc.length - 1]);
+    if (acc.length >= minimo && !funcionales.has(ultima) && (!siguiente || funcionales.has(siguiente))) break;
+    if (acc.length >= maximo) break;
+  }
+  return acc.join(' ');
+}
+
 /** Aperturas de 8 palabras para el guion de respaldo (se rotan por dia). */
 const APERTURAS = [
   'Esto pasa en una empresa como la tuya.',
-  'Nadie reviso el acceso de aquel proveedor.',
+  'Nadie reviso nunca el acceso de aquel proveedor.',
   'Tres correos llegaron a la misma oficina hoy.',
   'La red de tu oficina abrio una puerta.',
   'Un respaldo sin prueba es solo una copia.',
-  'Esto ocurre en una operacion sin revision.',
+  'Esto ocurre dentro de una operacion sin revision.',
 ];
 
 /** Frase literal del fragmento (2 a 6 palabras) dentro de la voz: repara pantallas inventadas. */
@@ -188,7 +209,7 @@ export function guionDeRespaldo({ cfg, tema, fecha }) {
       nombre: 'Alerta',
       plantilla: 'alert_hook',
       voz: `${apertura} ${segunda}`,
-      pantalla: [palabras(apertura).slice(0, 4).join(' '), palabras(escenario).slice(0, 3).join(' ')],
+      pantalla: [trozoNatural(apertura), trozoNatural(escenario)],
       chip: null,
       ancla: [claim, 'B19'],
       duracion_s: segundos(`${apertura} ${segunda}`),
