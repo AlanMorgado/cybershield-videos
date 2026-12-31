@@ -2281,7 +2281,7 @@
       "videos": {
         "1": {
           "index": 1,
-          "status": "APROBADO",
+          "status": "PUBLICADO",
           "seriesId": "alerta",
           "series": "Servidores",
           "pillar": "Seguridad Informática",
@@ -2653,7 +2653,7 @@
               "postUrl": "https://www.youtube.com/watch?v=2Sheq4osovU"
             },
             "tiktok": {
-              "status": "PROGRAMADO",
+              "status": "PUBLICADO",
               "plannedAt": "2026-12-31T15:55:00.000Z",
               "plannedDate": "2026-12-31",
               "plannedTime": "09:55",
@@ -2662,9 +2662,10 @@
               "postId": "6b36788ab59ecac85b9316a2",
               "accountId": "6b26e3d65136f6798fc3bfdb",
               "channelName": "cybershield.ti",
-              "providerStatus": "uploading",
+              "providerStatus": "published",
               "submittedAt": "2026-12-31T15:45:16.436Z",
-              "checkedAt": "2026-12-31T15:58:45.794Z"
+              "checkedAt": "2026-12-31T16:03:57.609Z",
+              "postUrl": "https://www.tiktok.com/@cybershield.ti/video/7725497434796772614"
             }
           },
           "fileId": "BAACAgEAAxkDAAO0azZjleX6XqzXWTAQdqrs1GWuOhMAAjgJAAIdvrBFsbWI3ovQ-oY9BA",
