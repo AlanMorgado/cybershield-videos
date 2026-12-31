@@ -2632,11 +2632,17 @@
               "submittedAt": "2026-12-31T15:45:07.569Z"
             },
             "youtube": {
-              "status": "NO_SUBIDO",
+              "status": "PROGRAMADO",
               "plannedAt": "2026-12-31T15:55:00.000Z",
               "plannedDate": "2026-12-31",
               "plannedTime": "09:55",
-              "moved": false
+              "moved": false,
+              "provider": "zernio",
+              "postId": "6b3678883ed2dfafac4388ba",
+              "accountId": "6b26e2f05dae411b58385e44",
+              "channelName": "cybershieldti",
+              "providerStatus": "scheduled",
+              "submittedAt": "2026-12-31T15:45:13.412Z"
             },
             "tiktok": {
               "status": "NO_SUBIDO",
