@@ -61,6 +61,36 @@ Tiempos: `generar.yml` de hoy 12.2 min (render 231 s, total 263.7 s, video de 26
 
 No se activo ningun plan de pago ni se pidio tarjeta.
 
+## Anexo 2026-12-30 (segunda corrida): muestra visual v2 y recordatorios
+
+### Recordatorios y pendientes (nuevo horario)
+
+| Momento | Que pasa ahora |
+| --- | --- |
+| 08:00 y antes de 10:00 | **silencio**: no se avisa nada de pendientes |
+| 10:00 | un solo aviso previo con botones |
+| 11:00 a 12:00 | ventana de publicacion: **no hay recordatorios** (la vista previa ya trae botones) |
+| 12:00, 14:00, 16:00 | 3 recordatorios, uno cada 2 h, con el conteo (1/3, 2/3, 3/3) |
+| 18:00 si sigue sin publicarse | pasa solo al siguiente dia de publicacion a las 11:30 y el contador se reinicia |
+| siempre | lo aprobado, programado a futuro o publicado deja de ser pendiente: no genera avisos |
+
+Codigo: `planAviso` en `src/schedule.mjs`, `remindPending` en `src/pendientes.mjs`, `networkPendingReason` en `src/inventory.mjs`, bloque `pendientes` en `config.yaml`. Pruebas: `tests/recordatorios.test.mjs` (7).
+
+### Muestra visual v2 (entregada por Telegram, 2026-12-31 00:12 UTC)
+
+| Dato | Valor |
+| --- | --- |
+| Guion | `muestra_alerta` (alerta con contador) |
+| Plantillas | alert_hook 0 s · stat_block 6.9 s · bridge_rings 13.8 s · product_card 20.83 s · cta_button 30 s |
+| Duracion | 34.88 s · 1080x1920 · 30 fps · H.264+AAC 128k · 2.98 MB |
+| Audio | voz Gemini TTS (perfil J) · musica del catalogo · -14.15 LUFS · pico -1.67 dBTP · 13 efectos suaves a -18 dBFS |
+| QA | 0 problemas: resolucion, duracion 28 a 38 s, peso <= 18 MB, audio presente |
+| Contraste de tokens | texto/fondo 19.86 · apoyo/panel 7.04 · apoyo/fondo 7.66 · naranja/fondo 8.97 · cian/fondo 11.33 |
+| Render | 43.2 s en Actions (local 166 s) |
+| Evidencia | `run/2026-12-30/muestra-visual/hoja-fotogramas.jpg` + `muestra.json` |
+
+Codigo nuevo: `remotion/v2/` (tokens, Marco, 8 plantillas, Video, Root), `src/muestra-video.mjs`, `scripts/fetch-fuentes-v2.mjs`, `.github/workflows/muestra-video.yml`, `assets/fuentes/v2/` (Space Grotesk 700 y Space Mono 700 con sus dos OFL).
+
 ## Decisiones tomadas por mi cuenta
 
 1. `claims.json`: migracion **aditiva** (nada se borro) y `fecha_lectura` 2026-12-23 para lo previo y 2026-12-30 para la semilla §16.
