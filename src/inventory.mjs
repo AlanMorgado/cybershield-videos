@@ -1,5 +1,10 @@
 import { NETWORKS, NETWORK_STATUS, VIDEO_STATUS, emptyNetworks } from './state.mjs';
 
+/** Un video es "formato anterior" si no trae registrado el audio de marca en su metadata. */
+function isPreviousFormat(meta) {
+  return !meta?.audio?.music?.file;
+}
+
 export function providerLabel(provider) {
   if (provider === 'buffer') return 'Buffer';
   if (provider === 'zernio') return 'Zernio';

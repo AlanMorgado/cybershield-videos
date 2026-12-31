@@ -11,6 +11,7 @@ const STOP = new Set([
 ]);
 
 export const stripAccents = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const normText = (s) => stripAccents(s).toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
 
 export function tokensOf(text) {
   const out = new Set();

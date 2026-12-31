@@ -27,11 +27,6 @@ function parseArgs(argv) {
   const opts = {
     dryRun: false,
     fechaSimulada: null,
-    acceptSuggested: false,
-    fuente: null,
-    licencia: null,
-    urlLicencia: null,
-    moods: [],
     forzar: false,
     simular: 0,
     comando: null,
@@ -54,7 +49,6 @@ function parseArgs(argv) {
   for (let i = 0; i < rest.length; i += 1) {
     const arg = rest[i];
     if (arg === '--dry-run') opts.dryRun = true;
-    else if (arg === '--aceptar-sugeridos') opts.acceptSuggested = true;
     else if (arg === '--fecha-simulada') opts.fechaSimulada = valueOf(rest, ++i, arg);
     else if (arg === '--forzar') opts.forzar = true;
     else if (arg === '--simular') opts.simular = Number(valueOf(rest, ++i, arg));
@@ -67,10 +61,6 @@ function parseArgs(argv) {
     else if (arg === '--dia') opts.dia = valueOf(rest, ++i, arg);
     else if (arg === '--reset-contadores') opts.resetContadores = true;
     else if (arg === '--max') opts.max = Number(valueOf(rest, ++i, arg));
-    else if (arg === '--fuente') opts.fuente = valueOf(rest, ++i, arg);
-    else if (arg === '--licencia') opts.licencia = valueOf(rest, ++i, arg);
-    else if (arg === '--url-licencia') opts.urlLicencia = valueOf(rest, ++i, arg);
-    else if (arg === '--mood') opts.moods.push(valueOf(rest, ++i, arg));
     else if (arg === '--fecha') opts.fecha = valueOf(rest, ++i, arg);
     else if (arg === '--sin-telegram') opts.sinTelegram = true;
     else if (arg === '--registrar') opts.registrar = true;
