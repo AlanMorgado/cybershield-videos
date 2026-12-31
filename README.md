@@ -75,13 +75,13 @@ En GitHub: **Actions > Muestras de prueba (draft) > Run workflow** (corre `npm t
 
 `node scripts/migrar-claims.mjs` regenera `claims.json` al esquema de la seccion 6 (aditivo, conserva ids y textos).
 
-## Motor visual v2 (el que genera los videos diarios)
+## Motor visual hibrido (el que genera los videos diarios)
 
-- `remotion/v2/`: tokens de la seccion 4 (paleta `#020A16`, cuadricula 48 px al 3%, banda de escaneo de 240 px cada 6 s, paneles `#0B1621`, comparativa `#0F1114` / `#02131F`, naranja `#F89810` = riesgo, cian `#00D8E8` = solucion), zona segura 220/450/120/140, Space Grotesk y Space Mono vendorizadas con su OFL en `assets/fuentes/v2/`, y las 8 plantillas (`alert_hook`, `stat_block`, `bridge_rings`, `slogan_stack`, `product_card`, `split_compare`, `trust_cards`, `cta_button`). **Sin subtitulos**: el texto narrado en pantalla se omitio a proposito.
-- `src/guion-v2.mjs` + `src/prompt-v2.mjs`: tema del dia (cruce de los 5 feeds RSS con el banco de 17 servicios, o banco por cobertura), guion por capitulos con el LLM (hasta 3 intentos), compuerta de tono (`src/tono.mjs`) y anti-repeticion (`src/historial.mjs`, historial en `state.historialV2`).
-- `src/video-v2.mjs`: voz (perfil J y respaldos), mezcla a -14 LUFS con efectos suaves a -18 dBFS, render v2, QA (1080x1920, 30 fps, 28 a 38 s, <= 18 MB, LUFS) y hoja de fotogramas.
-- `src/generate.mjs`: flujo diario completo con motor v2 (lo dispara `generar.yml` a las 08:00). El v1 (escenas simuladas, grano, destello, golpes de impacto) quedo eliminado.
-- `src/muestra-video.mjs` + **Actions > Muestra visual v2 (render)**: renderiza una de las 4 muestras y la manda a Telegram sin publicar.
+- `remotion/v2/escenas.tsx`: **escenas UI simuladas** de alto contraste (panel de accesos con intentos fallidos y MFA, correo de phishing inspeccionado, mapa internet/firewall/VLAN, versiones V1 a V4 con restauracion, estado de servicios con carga, escaneo de hallazgos por severidad) y **cierre limpio** en navy con ficha de logo y boton cian a cybershieldti.net. Tokens en `remotion/v2/tokens.ts` (paleta `#020A16`, cuadricula 48 px al 3%, banda de escaneo de 240 px cada 6 s, paneles `#0B1621`, naranja `#F89810` = riesgo, cian `#00D8E8` = solucion, zona segura 220/450/120/140, Space Grotesk + Space Mono con su OFL en `assets/fuentes/v2/`).
+- **Regla anti-guion**: la voz narra; en pantalla NO se escribe el guion ni hay subtitulos. Solo escenas simuladas, estados, chips `SIMULACIÓN` / `EJEMPLO DEL SITIO` y etiquetas de 1 a 3 palabras literales de la voz (compuerta en `src/tono.mjs`).
+- `src/escenas-v2.mjs`: catalogo de escenas y recomendacion por servicio. `src/prompt-v2.mjs` + `src/guion-v2.mjs`: tema del dia (5 feeds RSS cruzados con el banco de 17 servicios; si no hay cruce, banco por cobertura), guion de 7 capitulos con el LLM (3 intentos), compuerta de tono, anti-repeticion y guion de respaldo si el LLM no cumple.
+- `src/video-v2.mjs`: voz (perfil J y respaldos), mezcla a -14 LUFS con efectos suaves a -18 dBFS, render, QA (1080x1920, 30 fps, 28 a 38 s, <= 18 MB, LUFS) y hoja de fotogramas. `src/generate.mjs`: flujo diario que dispara `generar.yml` a las 08:00.
+- Pruebas: **Actions > Generar video del dia** con `dry_run=true`, `prueba=true`, `forzar=true` (y opcionalmente `servicio` y `escenario`) manda el video real a Telegram marcado como PRUEBA sin tocar el estado. `src/muestra-video.mjs` + **Actions > Muestra visual v2 (render)** hace lo mismo con las dos muestras fijas.
 - `scripts/fetch-fuentes-v2.mjs`: baja las dos fuentes OFL y sus licencias (sin costo, sin llaves).
 
 ### Recordatorios de publicacion
