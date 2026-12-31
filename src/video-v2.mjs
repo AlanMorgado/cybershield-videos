@@ -30,6 +30,33 @@ export const ACENTO_POR_PLANTILLA = {
   cta_button: 'cyan',
 };
 
+/** Contraste WCAG entre dos colores (seccion 4: minimo 7:1 en todo texto principal). */
+export function contraste(hexA, hexB) {
+  const lum = (hex) => {
+    const n = parseInt(String(hex).replace('#', ''), 16);
+    const canal = (v) => {
+      const c = v / 255;
+      return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    };
+    return 0.2126 * canal((n >> 16) & 255) + 0.7152 * canal((n >> 8) & 255) + 0.0722 * canal(n & 255);
+  };
+  const a = lum(hexA);
+  const b = lum(hexB);
+  const [claro, oscuro] = a > b ? [a, b] : [b, a];
+  return Number(((claro + 0.05) / (oscuro + 0.05)).toFixed(2));
+}
+
+export function contrasteTokens() {
+  return {
+    texto_sobre_fondo: contraste('#FFFFFF', '#020A16'),
+    apoyo_sobre_panel: contraste('#8FA3B8', '#0B1621'),
+    apoyo_sobre_fondo: contraste('#8FA3B8', '#020A16'),
+    naranja_sobre_fondo: contraste('#F89810', '#020A16'),
+    cian_sobre_fondo: contraste('#00D8E8', '#020A16'),
+    boton_cian: contraste('#020A16', '#00D8E8'),
+  };
+}
+
 export const norm = (s) =>
   stripAccents(String(s ?? ''))
     .toLowerCase()
@@ -219,15 +246,17 @@ export async function producirVideoV2({ cfg, guion, outDir, videoName, workDir =
     closingStart: timeline.closingStart,
     log,
   });
-  if (sheet?.contrast) log.info(`contraste minimo ${sheet.contrast.minRatio} (umbral ${sheet.contrast.threshold})`);
+  const tokens = contrasteTokens();
+  const minimoToken = Math.min(...Object.values(tokens));
+  log.info(`contraste de tokens: minimo ${minimoToken} (umbral 7)`);
 
   return {
     ...salida,
     videoPath: outputLocation,
     renderSeconds,
     pesoMb,
-    validacion: { ...info, lufs: final.lufs, truePeakDb: final.truePeakDb, problemas },
+    validacion: { ...info, fps: info.fps ? Number(Number(info.fps).toFixed(2)) : null, lufs: final.lufs, truePeakDb: final.truePeakDb, problemas },
     hoja: sheet?.sheet ? path.relative(ROOT, sheet.sheet).split(path.sep).join('/') : null,
-    contraste: sheet?.contrast ?? null,
+    contrasteTokens: tokens,
   };
 }

@@ -1,0 +1,377 @@
+{
+  "date": "2026-12-31",
+  "index": 1,
+  "weekday": "thu",
+  "weekdayLabel": "JUEVES",
+  "isoWeek": 53,
+  "seriesId": "alerta",
+  "series": "Ciberseguridad empresarial",
+  "theme": "correo falso que si abrio el equipo",
+  "pillar": "Seguridad Informática",
+  "service": "Ciberseguridad empresarial",
+  "motor": "v2",
+  "title": "Correo falso que abrio tu equipo",
+  "youtubeTitle": "Correo falso que abrio tu equipo",
+  "hookLine": "correo falso",
+  "hook": "Alguien abrio un correo falso en tu empresa.",
+  "points": [
+    "Imaginas el riesgo cuando nadie revisa los accesos a tiempo.",
+    "Pero puedes ordenar la seguridad con un diagnostico inicial claro.",
+    "Revisamos tu operacion y entregamos un reporte ejecutivo con recomendaciones."
+  ],
+  "cta": "Agenda tu diagnóstico gratuito en cybershieldti.net",
+  "claims": [
+    "C02",
+    "B04",
+    "B12",
+    "B13",
+    "B18"
+  ],
+  "tagline": "Tu información, nuestra prioridad",
+  "site": "cybershieldti.net",
+  "hashtags": [
+    "#ciberseguridad",
+    "#empresas",
+    "#seguridad",
+    "#operacion",
+    "#mexico"
+  ],
+  "narration": "Alguien abrio un correo falso en tu empresa. Imaginas el riesgo cuando nadie revisa los accesos a tiempo. Pero puedes ordenar la seguridad con un diagnostico inicial claro. Revisamos tu operacion y entregamos un reporte ejecutivo con recomendaciones. Trabajamos con compromisos por escrito y control en cada cambio. Obtienes claridad tecnica sin sorpresas para tu operacion diaria. Agenda tu diagnóstico gratuito en cybershieldti.net Agenda tu diagnóstico gratuito en cybershieldti.net",
+  "descriptions": {
+    "linkedin": "Un correo falso abierto en la empresa requiere revision tecnica y orden en los accesos. Conoce nuestro servicio de ciberseguridad empresarial.\n\nAgenda tu diagnóstico gratuito: https://cybershieldti.net/servicios/ciberseguridad-empresarial?utm_source=linkedin&utm_medium=social&utm_campaign=correo-falso-que-si-abrio-el-equipo&utm_content=video_1&mx=1\n\n#ciberseguridad #empresas #seguridad #operacion #mexico",
+    "facebook": "Cuando alguien abre un correo falso en la empresa, el diagnostico experto ayuda a identificar riesgos y proteger la operacion.\n\nAgenda tu diagnóstico gratuito: https://cybershieldti.net/servicios/ciberseguridad-empresarial?utm_source=facebook&utm_medium=social&utm_campaign=correo-falso-que-si-abrio-el-equipo&utm_content=video_1&mx=1\n\n#ciberseguridad #empresas #seguridad #operacion #mexico",
+    "instagram": "Correo falso abierto en el equipo. Te ayudamos a revisar los riesgos y ordenar la seguridad de tu empresa.\n\nAgenda tu diagnóstico gratuito: https://cybershieldti.net/servicios/ciberseguridad-empresarial?utm_source=instagram&utm_medium=social&utm_campaign=correo-falso-que-si-abrio-el-equipo&utm_content=video_1&mx=1\n\n#ciberseguridad #empresas #seguridad #operacion #mexico",
+    "youtube": "Analizamos cuando se abre un correo falso en la empresa y como un diagnostico profesional protege tu operacion.\n\nAgenda tu diagnóstico gratuito: https://cybershieldti.net/servicios/ciberseguridad-empresarial?utm_source=youtube&utm_medium=social&utm_campaign=correo-falso-que-si-abrio-el-equipo&utm_content=video_1&mx=1\n\n#ciberseguridad #empresas #seguridad #operacion #mexico",
+    "tiktok": "Un correo falso abierto en tu empresa necesita revision experta. Protege tu operacion con un diagnostico claro.\n\nAgenda tu diagnóstico gratuito: https://cybershieldti.net/servicios/ciberseguridad-empresarial?utm_source=tiktok&utm_medium=social&utm_campaign=correo-falso-que-si-abrio-el-equipo&utm_content=video_1&mx=1\n\n#ciberseguridad #empresas #seguridad #operacion #mexico"
+  },
+  "links": {
+    "linkedin": "https://cybershieldti.net/servicios/ciberseguridad-empresarial?utm_source=linkedin&utm_medium=social&utm_campaign=correo-falso-que-si-abrio-el-equipo&utm_content=video_1&mx=1",
+    "facebook": "https://cybershieldti.net/servicios/ciberseguridad-empresarial?utm_source=facebook&utm_medium=social&utm_campaign=correo-falso-que-si-abrio-el-equipo&utm_content=video_1&mx=1",
+    "instagram": "https://cybershieldti.net/servicios/ciberseguridad-empresarial?utm_source=instagram&utm_medium=social&utm_campaign=correo-falso-que-si-abrio-el-equipo&utm_content=video_1&mx=1",
+    "youtube": "https://cybershieldti.net/servicios/ciberseguridad-empresarial?utm_source=youtube&utm_medium=social&utm_campaign=correo-falso-que-si-abrio-el-equipo&utm_content=video_1&mx=1",
+    "tiktok": "https://cybershieldti.net/servicios/ciberseguridad-empresarial?utm_source=tiktok&utm_medium=social&utm_campaign=correo-falso-que-si-abrio-el-equipo&utm_content=video_1&mx=1"
+  },
+  "stock": null,
+  "tema": {
+    "escenario": "correo falso que si abrio el equipo",
+    "dominio": "seguridad",
+    "origen": "tendencia",
+    "tendencia": {
+      "titulo": "Princess Cruises phishing emails use real customer booking data",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-30",
+      "enlace": "https://www.bleepingcomputer.com/news/security/princess-cruises-phishing-emails-use-real-customer-booking-data/"
+    }
+  },
+  "storyboard": {
+    "texto": "Tema: correo falso que si abrio el equipo · servicio Ciberseguridad empresarial · origen tendencia\nTendencia: Princess Cruises phishing emails use real customer booking data (BleepingComputer 2026-12-30)\n\nLo que se dice -> lo que se ve:\n0.0-4.5 s · alert_hook\n   voz: Alguien abrio un correo falso en tu empresa.\n   pantalla: \"correo falso\" · \"en tu empresa\"\n   ancla: C02\n4.5-9.0 s · bridge_rings\n   voz: Imaginas el riesgo cuando nadie revisa los accesos a tiempo.\n   pantalla: \"Imaginas el riesgo\" · \"nadie revisa los accesos\"\n   ancla: C02\n9.0-13.5 s · stat_block\n   voz: Pero puedes ordenar la seguridad con un diagnostico inicial claro.\n   pantalla: \"ordenar la seguridad\" · \"diagnostico inicial\"\n   ancla: B04, C02\n13.5-18.0 s · product_card\n   voz: Revisamos tu operacion y entregamos un reporte ejecutivo con recomendaciones.\n   pantalla: \"Revisamos tu operacion\" · \"reporte ejecutivo\"\n   ancla: C02\n18.0-22.5 s · trust_cards\n   voz: Trabajamos con compromisos por escrito y control en cada cambio.\n   pantalla: \"compromisos por escrito\" · \"control en cada cambio\"\n   ancla: B12, B13\n22.5-27.0 s · split_compare\n   voz: Obtienes claridad tecnica sin sorpresas para tu operacion diaria.\n   pantalla: \"claridad tecnica\" · \"sin sorpresas\"\n   ancla: B18, C02\n27.0-31.5 s · cta_button\n   voz: Agenda tu diagnóstico gratuito en cybershieldti.net\n   pantalla: \"diagnóstico gratuito\"\n   ancla: B04\n\nCTA: Agenda tu diagnóstico gratuito en cybershieldti.net -> /diagnostico-gratuito",
+    "escenas": [
+      {
+        "plantilla": "alert_hook",
+        "nombre": "Alerta",
+        "voz": "Alguien abrio un correo falso en tu empresa.",
+        "pantalla": [
+          "correo falso",
+          "en tu empresa"
+        ],
+        "chip": null,
+        "ancla": [
+          "C02"
+        ],
+        "duracion": 4.5
+      },
+      {
+        "plantilla": "bridge_rings",
+        "nombre": "Escalada",
+        "voz": "Imaginas el riesgo cuando nadie revisa los accesos a tiempo.",
+        "pantalla": [
+          "Imaginas el riesgo",
+          "nadie revisa los accesos"
+        ],
+        "chip": null,
+        "ancla": [
+          "C02"
+        ],
+        "duracion": 4.5
+      },
+      {
+        "plantilla": "stat_block",
+        "nombre": "Giro",
+        "voz": "Pero puedes ordenar la seguridad con un diagnostico inicial claro.",
+        "pantalla": [
+          "ordenar la seguridad",
+          "diagnostico inicial"
+        ],
+        "chip": null,
+        "ancla": [
+          "B04",
+          "C02"
+        ],
+        "duracion": 4.5
+      },
+      {
+        "plantilla": "product_card",
+        "nombre": "Solucion",
+        "voz": "Revisamos tu operacion y entregamos un reporte ejecutivo con recomendaciones.",
+        "pantalla": [
+          "Revisamos tu operacion",
+          "reporte ejecutivo"
+        ],
+        "chip": null,
+        "ancla": [
+          "C02"
+        ],
+        "duracion": 4.5
+      },
+      {
+        "plantilla": "trust_cards",
+        "nombre": "Control",
+        "voz": "Trabajamos con compromisos por escrito y control en cada cambio.",
+        "pantalla": [
+          "compromisos por escrito",
+          "control en cada cambio"
+        ],
+        "chip": null,
+        "ancla": [
+          "B12",
+          "B13"
+        ],
+        "duracion": 4.5
+      },
+      {
+        "plantilla": "split_compare",
+        "nombre": "Resultado",
+        "voz": "Obtienes claridad tecnica sin sorpresas para tu operacion diaria.",
+        "pantalla": [
+          "claridad tecnica",
+          "sin sorpresas"
+        ],
+        "chip": null,
+        "ancla": [
+          "B18",
+          "C02"
+        ],
+        "duracion": 4.5
+      },
+      {
+        "plantilla": "cta_button",
+        "nombre": "Cierre",
+        "voz": "Agenda tu diagnóstico gratuito en cybershieldti.net",
+        "pantalla": [
+          "diagnóstico gratuito"
+        ],
+        "chip": null,
+        "ancla": [
+          "B04"
+        ],
+        "duracion": 4.5
+      }
+    ]
+  },
+  "montaje": {
+    "shots": [
+      {
+        "plantilla": "alert_hook",
+        "etiqueta": "ALERTA",
+        "pantalla": [
+          "correo falso",
+          "en tu empresa"
+        ],
+        "chip": null,
+        "acento": "orange",
+        "cta": null,
+        "inicio": 0,
+        "duracion": 4.5
+      },
+      {
+        "plantilla": "bridge_rings",
+        "etiqueta": "ESCALADA",
+        "pantalla": [
+          "Imaginas el riesgo",
+          "nadie revisa los accesos"
+        ],
+        "chip": null,
+        "acento": "orange",
+        "cta": null,
+        "inicio": 4.5,
+        "duracion": 4.5
+      },
+      {
+        "plantilla": "stat_block",
+        "etiqueta": "GIRO",
+        "pantalla": [
+          "ordenar la seguridad",
+          "diagnostico inicial"
+        ],
+        "chip": null,
+        "acento": "orange",
+        "cta": null,
+        "inicio": 9,
+        "duracion": 4.5
+      },
+      {
+        "plantilla": "product_card",
+        "etiqueta": "SOLUCION",
+        "pantalla": [
+          "Revisamos tu operacion",
+          "reporte ejecutivo"
+        ],
+        "chip": null,
+        "acento": "cyan",
+        "cta": null,
+        "inicio": 13.5,
+        "duracion": 4.69
+      },
+      {
+        "plantilla": "trust_cards",
+        "etiqueta": "CONTROL",
+        "pantalla": [
+          "compromisos por escrito",
+          "control en cada cambio"
+        ],
+        "chip": null,
+        "acento": "cyan",
+        "cta": null,
+        "inicio": 18.19,
+        "duracion": 4.5
+      },
+      {
+        "plantilla": "split_compare",
+        "etiqueta": "RESULTADO",
+        "pantalla": [
+          "claridad tecnica",
+          "sin sorpresas"
+        ],
+        "chip": null,
+        "acento": "orange",
+        "cta": null,
+        "inicio": 22.69,
+        "duracion": 4.5
+      },
+      {
+        "plantilla": "cta_button",
+        "etiqueta": "CIERRE",
+        "pantalla": [
+          "diagnóstico gratuito"
+        ],
+        "chip": null,
+        "acento": "cyan",
+        "cta": "Agenda tu diagnóstico gratuito en cybershieldti.net",
+        "inicio": 27.19,
+        "duracion": 4.85
+      }
+    ],
+    "sequence": [
+      "alert_hook@0s",
+      "bridge_rings@4.5s",
+      "stat_block@9s",
+      "product_card@13.5s",
+      "trust_cards@18.19s",
+      "split_compare@22.69s",
+      "cta_button@27.19s"
+    ],
+    "distinctScenes": 7,
+    "durationSeconds": 32.04
+  },
+  "audio": {
+    "voice": "J",
+    "voiceLabel": "J: Gemini TTS (Kore) (gemini gemini-3.8-flash-lite-tts (Kore))",
+    "voiceStats": {
+      "engine": "gemini",
+      "utterances": 1,
+      "durationSeconds": 33.164,
+      "lufs": -20.6,
+      "truePeakDb": -2.32,
+      "normalizeGainDb": 0.62,
+      "postprocess": true
+    },
+    "music": {
+      "file": "assets/audio/musica/alexgrohl-corporate-technology-dreamer-112176.mp3",
+      "title": "alexgrohl-corporate-technology-dreamer-112176.mp3"
+    },
+    "sfx": 18,
+    "mix": {
+      "lufs": -14.04,
+      "truePeak": -1.7,
+      "efectosDb": -18
+    }
+  },
+  "audioFinal": {
+    "lufs": -14.04,
+    "truePeakDb": -1.69
+  },
+  "contactSheet": "out/2026-12-31/contacto.jpg",
+  "contrast": {
+    "passed": false,
+    "minRatio": 0,
+    "threshold": 4.5,
+    "frames": [
+      {
+        "t": 3,
+        "main": null,
+        "subs": null
+      },
+      {
+        "t": 8,
+        "main": null,
+        "subs": null
+      },
+      {
+        "t": 14,
+        "main": null,
+        "subs": null
+      },
+      {
+        "t": 20,
+        "main": null,
+        "subs": null
+      }
+    ]
+  },
+  "timeline": {
+    "closingStart": 27.19,
+    "taglineStart": 28.09
+  },
+  "video": "out/2026-12-31/video_1.mp4",
+  "durationSeconds": 32.085,
+  "sizeBytes": 2858915,
+  "validation": {
+    "durationSeconds": 32.085,
+    "width": 1080,
+    "height": 1920,
+    "fps": 29.999999999999996,
+    "audioCodec": "aac",
+    "hasAudio": true,
+    "lufs": -14.04,
+    "truePeakDb": -1.69,
+    "problemas": []
+  },
+  "tone": {
+    "capitulos": 7,
+    "duracionTotal": 31.5,
+    "palabrasPorFrase": {
+      "promedio": 9.5,
+      "minimo": 8,
+      "maximo": 10,
+      "total": 57
+    },
+    "adjetivosPorSustantivo": 1,
+    "coincidenciasListaProhibida": 0,
+    "afirmacionesRiesgo": 1,
+    "afirmacionesAncladas": 1,
+    "textosEnPantalla": 13,
+    "congruenciaPantalla": 13
+  },
+  "llm": {
+    "label": "gemini-3.5-flash-lite (respaldo gemini-3.5-flash-lite) en Google AI Studio",
+    "tokensPerSecond": 257.9,
+    "intentos": 1
+  },
+  "generadoEn": {
+    "guionSeconds": 3.6,
+    "renderSeconds": 42.1,
+    "totalSeconds": 72.2
+  },
+  "generatedAt": "2026-12-31T00:59:42.027Z",
+  "dryRun": true
+}

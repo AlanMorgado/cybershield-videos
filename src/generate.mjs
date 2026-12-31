@@ -183,7 +183,7 @@ export async function runGenerate({ dryRun = false, fechaSimulada = null, forceR
     },
     audioFinal: { lufs: produccion.validacion.lufs, truePeakDb: produccion.validacion.truePeakDb },
     contactSheet: produccion.hoja,
-    contrast: produccion.contraste ?? null,
+    contrast: produccion.contrasteTokens ?? null,
     timeline: { closingStart: produccion.timeline.closingStart, taglineStart: produccion.timeline.taglineStart },
     video: `out/${now.dateStr}/video_${INDEX}.mp4`,
     durationSeconds: produccion.validacion.durationSeconds,
