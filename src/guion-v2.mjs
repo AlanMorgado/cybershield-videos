@@ -189,7 +189,7 @@ export function trozoLiteral(voz, fragmento) {
     }
     if (!mejor || coinciden > mejor.coincidencias) mejor = { i, coincidencias: coinciden };
   }
-  const inicio = mejor && mejor.coincidencias > 0 ? mejor.i : 0;
+  const inicio = Math.min(mejor && mejor.coincidencias > 0 ? mejor.i : 0, Math.max(0, deVoz.length - 2));
   const largo = Math.min(4, Math.max(2, deVoz.length - inicio));
   return deVoz.slice(inicio, inicio + largo).join(' ');
 }

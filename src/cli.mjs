@@ -50,6 +50,7 @@ function parseArgs(argv) {
     registrar: false,
     muestra: null,
     sinRender: false,
+    prueba: false,
   };
   let sub = null;
   for (let i = 0; i < rest.length; i += 1) {
@@ -77,6 +78,7 @@ function parseArgs(argv) {
     else if (arg === '--registrar') opts.registrar = true;
     else if (arg === '--muestra') opts.muestra = valueOf(rest, ++i, arg);
     else if (arg === '--sin-render') opts.sinRender = true;
+    else if (arg === '--prueba') opts.prueba = true;
     else if (!arg.startsWith('--') && command === 'audio' && sub === null) sub = arg;
     else throw new Error(`Argumento no reconocido: ${arg}`);
   }

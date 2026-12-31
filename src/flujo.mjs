@@ -190,6 +190,34 @@ async function sendStoryboard(ctx, meta) {
   }
 }
 
+/** Envia una prueba del video a Telegram: no toca el estado ni publica, solo ensena el resultado. */
+async function enviarPrueba(ctx, meta) {
+  const caption = [
+    `PRUEBA (no se publica) · ${meta.weekdayLabel ?? ''} ${meta.date}`.trim(),
+    meta.youtubeTitle,
+    `${Number(meta.durationSeconds ?? 0).toFixed(1)} s · ${meta.capitulos ?? 0}${meta.montaje?.shots?.length ? ` capítulos (${meta.montaje.shots.length})` : ''}`,
+    `Audio: ${meta.audioFinal?.lufs ?? 'n/d'} LUFS · pico ${meta.audioFinal?.truePeakDb ?? 'n/d'} dBTP`,
+    meta.tone ? `Tono: ${meta.tone.palabrasPorFrase.promedio} palabras/frase · lista prohibida ${meta.tone.coincidenciasListaProhibida}` : null,
+    `Guion: ${meta.respaldo ? 'respaldo (el LLM no pasó la compuerta)' : 'LLM'}`,
+  ]
+    .filter(Boolean)
+    .join('\n')
+    .slice(0, 1024);
+  try {
+    await sendVideo(ctx.chatId, abs(meta.video), {
+      caption,
+      duration: meta.durationSeconds,
+      width: ctx.cfg.video.width,
+      height: ctx.cfg.video.height,
+    });
+    await sendContactSheet(ctx, ctx.now.dateStr);
+    await sendStoryboard(ctx, meta);
+    log.info('prueba enviada a Telegram (sin cambiar el estado).');
+  } catch (err) {
+    log.warn(`no se pudo enviar la prueba a Telegram: ${err.message}`);
+  }
+}
+
 async function sendApproval(ctx, meta) {
   const video = ctx.state.days?.[ctx.now.dateStr]?.videos?.[String(INDEX)];
   if (!video) throw new Error('No hay video para enviar a aprobación.');
@@ -574,7 +602,7 @@ async function checkDeadline(ctx) {
   void ctx;
 }
 
-export async function runGenerar({ dryRun = false, fechaSimulada = null, forzar = false, musica = null } = {}) {
+export async function runGenerar({ dryRun = false, fechaSimulada = null, forzar = false, musica = null, prueba = false } = {}) {
   const cfg = loadConfig();
   const stateFile = stateFileFor(fechaSimulada);
   const ctx = makeCtx({ cfg, stateFile, fechaSimulada, dryRun });
@@ -619,7 +647,8 @@ export async function runGenerar({ dryRun = false, fechaSimulada = null, forzar 
     return null;
   }
   if (dryRun) {
-    log.info('[dry-run] sin Telegram ni cambios de estado.');
+    if (prueba) await enviarPrueba(ctx, meta);
+    log.info(`[dry-run] sin cambios de estado${prueba ? ' (prueba enviada a Telegram)' : ''}.`);
     return meta;
   }
   ctx.state = readState(stateFile);

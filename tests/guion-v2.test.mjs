@@ -81,4 +81,8 @@ test('trozoLiteral convierte una pantalla inventada en pedazo literal de la voz'
   assert.ok(voz.toLowerCase().includes(trozo.toLowerCase()), trozo);
   const palabrasTrozo = trozo.split(/\s+/).length;
   assert.ok(palabrasTrozo >= 2 && palabrasTrozo <= 6, trozo);
+  // La coincidencia en la ultima palabra tampoco puede dejar un fragmento de 1 palabra.
+  const corto = trozoLiteral('Revisamos tu respaldo y evidencia', 'evidencia');
+  assert.equal(corto.split(/\s+/).length >= 2, true, corto);
+  assert.ok('Revisamos tu respaldo y evidencia'.toLowerCase().includes(corto.toLowerCase()), corto);
 });
