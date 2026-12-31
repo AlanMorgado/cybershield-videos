@@ -2281,7 +2281,7 @@
       "videos": {
         "1": {
           "index": 1,
-          "status": "PENDIENTE_APROBACION",
+          "status": "APROBADO",
           "seriesId": "alerta",
           "series": "Servidores",
           "pillar": "Seguridad Informática",
@@ -2593,19 +2593,39 @@
           "music": "alexgrohl-corporate-technology-dreamer-112176.mp3",
           "networks": {
             "linkedin": {
-              "status": "NO_SUBIDO"
+              "status": "NO_SUBIDO",
+              "plannedAt": "2026-12-31T15:55:00.000Z",
+              "plannedDate": "2026-12-31",
+              "plannedTime": "09:55",
+              "moved": false
             },
             "facebook": {
-              "status": "NO_SUBIDO"
+              "status": "NO_SUBIDO",
+              "plannedAt": "2026-12-31T15:55:00.000Z",
+              "plannedDate": "2026-12-31",
+              "plannedTime": "09:55",
+              "moved": false
             },
             "instagram": {
-              "status": "NO_SUBIDO"
+              "status": "NO_SUBIDO",
+              "plannedAt": "2026-12-31T15:55:00.000Z",
+              "plannedDate": "2026-12-31",
+              "plannedTime": "09:55",
+              "moved": false
             },
             "youtube": {
-              "status": "NO_SUBIDO"
+              "status": "NO_SUBIDO",
+              "plannedAt": "2026-12-31T15:55:00.000Z",
+              "plannedDate": "2026-12-31",
+              "plannedTime": "09:55",
+              "moved": false
             },
             "tiktok": {
-              "status": "NO_SUBIDO"
+              "status": "NO_SUBIDO",
+              "plannedAt": "2026-12-31T15:55:00.000Z",
+              "plannedDate": "2026-12-31",
+              "plannedTime": "09:55",
+              "moved": false
             }
           },
           "fileId": "BAACAgEAAxkDAAO0azZjleX6XqzXWTAQdqrs1GWuOhMAAjgJAAIdvrBFsbWI3ovQ-oY9BA",
@@ -2614,6 +2634,11 @@
             "chatId": "9182694273",
             "sentAt": "2026-12-31T14:15:50.107Z",
             "reminderMessageIds": []
+          },
+          "decision": {
+            "action": "aprobar",
+            "at": "2026-12-31T15:44:56.321Z",
+            "targetDate": "2026-12-31"
           }
         }
       },
