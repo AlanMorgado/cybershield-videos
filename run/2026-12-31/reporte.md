@@ -56,6 +56,48 @@ Evidencia: `run/2026-12-31/prueba-iam-mfa-phishing.jpg` y `run/2026-12-31/prueba
 
 Proyeccion mensual: 30 videos x ~5 min (gen + bot del dia) = **~150 min/mes** de generacion; el bot de long polling suma ~43,000 min/mes si corriera 24 h. En repo publico los minutos son ilimitados; **si el repo vuelve a privado hay que bajar `bot.minutes`** (alerta > 600 min/mes).
 
+## 6 bis. Correccion del cierre, del audio y auditoria del repositorio (commit cc6428a)
+
+### 1. CTA repetido y audio cortado (causa raiz)
+
+`src/video-v2.mjs` (voz) y `src/tono.mjs` (`vozCompleta`) armaban la narracion como
+`[...voces de los capitulos, guion.cta.linea]`, pero el ultimo capitulo (`cta_cierre`) YA es el CTA.
+El CTA se decia dos veces: la voz quedaba mas larga que el video y se cortaba al final.
+
+- Corregido: la voz es exactamente lo que dicen los capitulos (`prepararVoz`), y `vozCompleta` / `historial.entradaDeGuion` ya no agregan el CTA otra vez.
+- Red de seguridad nueva en `producirVideoV2`: si la voz termina despues que el video, se alarga el hold final (`audio termina en X s y el video en Y s` en el log).
+- Prueba nueva: `el CTA se dice una sola vez y el cierre puede llevar la frase de marca`.
+
+### 2. Cierre con frase de marca (y rotacion)
+
+- `src/tono.mjs`: `FRASES_CIERRE` (`Tu información, nuestra prioridad.`, `Cobertura en todo México.`, `Más de 7 años protegiendo la información.`) y `lineaCierre(cta, cfg, fecha)` que agrega UNA frase al final del CTA y rota por fecha entre la frase del sitio (`config.brand.tagline`) y la cobertura.
+- La compuerta exige: el capitulo de cierre empieza con el CTA, no lo repite y solo admite una frase de esa lista.
+- **Decision conservadora**: no se usa "somos tu mejor opción": es una promesa superlativo que no esta en `claims.json`, y la seccion 6 prohibe afirmaciones no respaldadas.
+- Verificado en la ultima prueba: cierre dicho = "Agenda tu diagnóstico gratuito en cybershieldti.net. Cobertura en todo México." (CTA 1 vez, video 34.82 s, -14.04 LUFS).
+
+### 3. Auditoria del repositorio (codigo muerto eliminado)
+
+| Archivo | Eliminado |
+| --- | --- |
+| `remotion/grain.ts`, `remotion/text.ts`, `remotion/efectos/` | restos del motor v1 (grano, subtitulos viejos, bucles de efectos) |
+| `remotion/v2/Marco.tsx`, `tokens.ts`, `escenas.tsx` | `Titular`, `Divisor`, `mono()`, `TIPO.titular/cifra/apoyo/subtitulo`, `FONT_TITLE`, `compareSin/compareCon`, `ESCENAS_RENDER` |
+| `src/claims.mjs` | `FACT_MARKERS`, `hasFactMarker`, `esHipotetica`, `validateScriptClaims`, `groundScriptClaims` (validacion del guion v1) |
+| `src/inventory.mjs` | `scanOut`, `isDayBusy`, `formatCreatedAt` y los imports de `fs/path/abs` |
+| `src/dates.mjs`, `src/schedule.mjs`, `src/state.mjs`, `src/audio/catalog.mjs`, `src/escenas-v2.mjs`, `src/lexicon.mjs` | `todayInTz`, `futureDayPlan`, `getVideo`, `MOODS`, `escenaInfo`, `isKnownAcronym` |
+| `src/flujo.mjs`, `src/contact.mjs`, `src/speech.mjs`, `src/cli.mjs` | import sin uso `ensureVideoFile`, `abs`, `ES_STOP`, `checkDeadline`, opciones del CLI del catalogo de audio (`--mood`, `--fuente`, `--licencia`, `--aceptar-sugeridos`) |
+
+Se conservaron a proposito: `guardarClaimsSiValido` (guarda contra un fetch bloqueado), `isPreviousFormat` (etiqueta de pendientes viejos) y `normText` (lo usa `tokensOf`). Todo lo demas del flujo diario, publicacion, pendientes, bot y recordatorios queda intacto.
+
+### 4. Encoding
+
+`config.yaml` y `src/pendientes.mjs` tenian mojibake (la frase de marca con acentos rotos y los emojis de los botones del bot). Reparados: `config.yaml` vuelve a decir `Tu información, nuestra prioridad` y los botones 📤 🗓 🗑 estan enteros. Barrido completo del repo: sin caracteres rotos.
+
+### 5. Verificacion
+
+- `npm test` en la nube (run 52902613144): **41/41**.
+- Pruebas a Telegram tras el arreglo (dry-run + prueba): 52900683568 (CTA 1 vez, 33.45 s), 52901813787 (cierre con frase de marca, 35.44 s), 52902839801 (cierre "Cobertura en todo México.", 34.82 s, -14.04 LUFS, pico -1.65 dBTP).
+- `publish_mode` sigue en `schedule`; pendientes: 0.
+
 ## 7. Que sigue
 
 1. Manana 31/12 a las 08:00 corre el diario con este motor; a las 10:00 llega el aviso previo y la ventana de publicacion es 11:00 a 12:00.
