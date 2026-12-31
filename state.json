@@ -2639,6 +2639,12 @@
             "action": "aprobar",
             "at": "2026-12-31T15:44:56.321Z",
             "targetDate": "2026-12-31"
+          },
+          "bufferAsset": {
+            "id": "6b36787c4d8747557a19feb0",
+            "status": "ready",
+            "source": "out/2026-12-31/video_1.mp4",
+            "uploadedAt": "2026-12-31T15:45:02.309Z"
           }
         }
       },
