@@ -49,6 +49,15 @@ test('rechaza cifras fuera de claims.json', () => {
   assert.ok(r.problemas.some((p) => /fuera de claims/.test(p)));
 });
 
+test('un contador (stat_block) sin cifra se rechaza', () => {
+  const guion = clonar(MUESTRAS[0]);
+  guion.capitulos[1].voz = 'El tablero de ejemplo marca datos en riesgo. Es un dato de ejemplo, no un resultado medido.';
+  guion.capitulos[1].pantalla = ['datos en riesgo', 'dato de ejemplo'];
+  guion.capitulos[1].chip = null;
+  const r = analizarGuion(guion, { claimData, cfg: {} });
+  assert.ok(r.problemas.some((p) => /stat_block sin cifra/.test(p)), r.problemas.join(' | '));
+});
+
 test('exige chip EJEMPLO DEL SITIO cuando la cifra es de tipo ejemplo', () => {
   const guion = clonar(MUESTRAS[0]);
   guion.capitulos[1].chip = null;

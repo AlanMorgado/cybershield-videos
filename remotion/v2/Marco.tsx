@@ -108,11 +108,14 @@ export const Chip: FC<{ texto: string }> = ({ texto }) => (
   </div>
 );
 
-/** Titular de 2 lineas maximo: la ultima linea siempre va en el color de acento. */
+/** Titular de 2 lineas maximo: la ultima linea siempre va en el color de acento.
+ *  Si una linea pasa de 16 caracteres, se encoge para no salir de la zona segura. */
 export const Titular: FC<{ lineas: string[]; acento: string; escala?: number }> = ({ lineas, acento, escala = 1 }) => {
   const recorte = lineas.slice(0, 2);
+  const largo = Math.max(...recorte.map((l) => l.length), 1);
+  const ajuste = largo > 16 ? Math.max(0.72, 16 / largo) : 1;
   return (
-    <div style={{ ...TIPO.titular, fontSize: TIPO.titular.fontSize * escala, color: T.text }}>
+    <div style={{ ...TIPO.titular, fontSize: TIPO.titular.fontSize * escala * ajuste, color: T.text, overflowWrap: 'anywhere' }}>
       {recorte.map((linea, i) => (
         <div key={i} style={{ color: i === recorte.length - 1 ? acento : T.text }}>
           {linea}

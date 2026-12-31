@@ -72,6 +72,7 @@ export function buildSystemPromptV2() {
     '- Cada capitulo narrativo lleva UNA o DOS frases de 8 a 13 palabras (entre 8 y 20 palabras por capitulo).',
     '- La primera frase del capitulo 1 tiene EXACTAMENTE 8 palabras (nunca 9, nunca 10): es el gancho y dura 3 segundos.',
     '- Una plantilla distinta por capitulo; usa estas seis en el orden que quieras (alert_hook siempre primero): alert_hook, bridge_rings, stat_block, split_compare, product_card, trust_cards. Maximo dos tarjetas (product_card y trust_cards) y maximo un stat_block.',
+    '- stat_block es un CONTADOR: solo puedes usarlo si en ese capitulo dices una cifra de claims.json (por ejemplo 2,000 usuarios, 7 años, 1 día hábil, 8 horas hábiles, 1,284 riesgos detenidos). Si el tema no tiene cifra en claims.json, NO uses stat_block: usa slogan_stack en su lugar.',
     '- Capitulo 1 alert_hook: un hecho concreto o una pregunta, sin adjetivos.',
     '- Capitulos 2 a 6: escalada, giro ("pero hay una forma de..."), como se resuelve y resultado.',
     '- Ultimo capitulo cta_button: solo la linea de cierre, tal cual, sin agregar frases.',

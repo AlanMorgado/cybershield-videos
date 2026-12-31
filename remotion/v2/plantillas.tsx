@@ -91,17 +91,20 @@ const AlertaHook: FC<{ d: CapDatos }> = ({ d }) => {
   );
 };
 
-/** 2. Contador con leyenda y chip obligatorio. */
+/** 2. Contador con leyenda y chip obligatorio. La cifra se encoge si es larga para no salir de la zona segura. */
 const StatBlock: FC<{ d: CapDatos }> = ({ d }) => {
   const acento = acentoDe(d.acento);
   const { cifra, leyenda } = partirCifra(d.pantalla[0] ?? '');
+  const escala = cifra.length > 7 ? Math.max(0.5, 7 / cifra.length) : 1;
   return (
     <Caja>
       <Entrada>
         <Etiqueta texto={d.etiqueta || 'DATO'} acento={acento} icono="escudo" />
       </Entrada>
       <Entrada delayFrames={5}>
-        <div style={{ ...TIPO.cifra, color: acento, fontVariantNumeric: 'tabular-nums' }}>{cifra}</div>
+        <div style={{ ...TIPO.cifra, fontSize: TIPO.cifra.fontSize * escala, color: acento, fontVariantNumeric: 'tabular-nums' }}>
+          {cifra}
+        </div>
       </Entrada>
       <Entrada delayFrames={9}>
         <Divisor acento={acento} />

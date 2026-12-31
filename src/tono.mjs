@@ -81,6 +81,10 @@ export function esSubcadenaDeVoz(fragmento, lineaVoz) {
 /** Cifras del capitulo: en claims.json, con chip correcto, 1 cada dos frases y maximo 2. */
 function revisarCifras(capitulo, claimData, problemas) {
   const frases = sentenceSplit(capitulo.voz);
+  // El contador solo tiene sentido con una cifra de claims.json en su linea de voz.
+  if (capitulo.plantilla === 'stat_block' && !cifrasDe(capitulo.voz).length) {
+    problemas.push('stat_block sin cifra: usa una cifra de claims.json en ese capitulo o cambia la plantilla (split_compare)');
+  }
   let anteriorConCifra = false;
   let total = 0;
   const ejemplosUsados = new Set();
