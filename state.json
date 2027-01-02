@@ -2704,7 +2704,7 @@
       "videos": {
         "1": {
           "index": 1,
-          "status": "GENERADO",
+          "status": "PENDIENTE_APROBACION",
           "seriesId": "mito_realidad",
           "series": "Red Asistida",
           "pillar": "Seguridad Informática",
@@ -3072,6 +3072,13 @@
             "tiktok": {
               "status": "NO_SUBIDO"
             }
+          },
+          "fileId": "BAACAgEAAxkDAAO8azkGqHz7PZf1VUOtLBRcQxnDiGMAArcLAAJlUNBFz9Bj4taHmgs9BA",
+          "approval": {
+            "messageId": 188,
+            "chatId": "9182694273",
+            "sentAt": "2027-01-02T14:16:09.202Z",
+            "reminderMessageIds": []
           }
         }
       },
