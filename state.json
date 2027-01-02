@@ -2699,9 +2699,390 @@
         "pillar": "Seguridad Informática",
         "pillarIndex": null
       }
+    },
+    "2027-01-02": {
+      "videos": {
+        "1": {
+          "index": 1,
+          "status": "GENERADO",
+          "seriesId": "mito_realidad",
+          "series": "Red Asistida",
+          "pillar": "Seguridad Informática",
+          "title": "Ordena tu red y detecta puntos debiles sin sorpresas",
+          "video": "out/2027-01-02/video_1.mp4",
+          "metadata": "out/2027-01-02/video_1.json",
+          "meta": {
+            "date": "2027-01-02",
+            "index": 1,
+            "weekday": "sat",
+            "weekdayLabel": "SABADO",
+            "isoWeek": 53,
+            "seriesId": "mito_realidad",
+            "series": "Red Asistida",
+            "theme": "red sin inventario de equipos",
+            "pillar": "Seguridad Informática",
+            "service": "Red Asistida",
+            "motor": "v2",
+            "respaldo": false,
+            "title": "Ordena tu red y detecta puntos debiles sin sorpresas",
+            "youtubeTitle": "Ordena tu red y detecta puntos debiles sin sorpresas",
+            "hookLine": "red",
+            "hook": "Tu red opera hoy sin inventario de equipos.",
+            "points": [
+              "Imagina conectar nuevos dispositivos sin conocer los accesos activos.",
+              "Un correo sospechoso puede vulnerar tu infraestructura actual.",
+              "Revisamos cada punto debil con criterio humano y orden."
+            ],
+            "cta": "Agenda tu diagnóstico gratuito en cybershieldti.net",
+            "claims": [
+              "R02",
+              "R09",
+              "R01",
+              "R04",
+              "B04"
+            ],
+            "tagline": "Tu información, nuestra prioridad",
+            "site": "cybershieldti.net",
+            "hashtags": [
+              "#ciberseguridad",
+              "#empresas",
+              "#redes",
+              "#soporte",
+              "#mexico"
+            ],
+            "narration": "Tu red opera hoy sin inventario de equipos. Imagina conectar nuevos dispositivos sin conocer los accesos activos. Un correo sospechoso puede vulnerar tu infraestructura actual. Revisamos cada punto debil con criterio humano y orden. Tu autorizas por escrito cada cambio necesario en servidores. Recibes un reporte claro con hallazgos priorizados y solucion. Agenda tu diagnóstico gratuito en cybershieldti.net. Tu información, nuestra prioridad.",
+            "descriptions": {
+              "linkedin": "Descubre como ordenar la red de tu empresa y proteger tu operacion sin compras innecesarias de equipo. Realizamos un diagnostico inicial sin costo para evaluar tu infraestructura.\n\nAgenda tu diagnóstico gratuito: https://cybershieldti.net/red-asistida?utm_source=linkedin&utm_medium=social&utm_campaign=red-sin-inventario-de-equipos&utm_content=video_1&mx=1\n\n#ciberseguridad #empresas #redes #soporte #mexico",
+              "facebook": "Si tu negocio opera sin inventario de equipos en la red, podemos ayudarte a revisar puntos debiles y ordenar los accesos con autorizacion por escrito.\n\nAgenda tu diagnóstico gratuito: https://cybershieldti.net/red-asistida?utm_source=facebook&utm_medium=social&utm_campaign=red-sin-inventario-de-equipos&utm_content=video_1&mx=1\n\n#ciberseguridad #empresas #redes #soporte #mexico",
+              "instagram": "Ordena tu red corporativa y conoce el estado real de tus equipos con un diagnostico experto y reportes claros para la toma de decisiones.\n\nAgenda tu diagnóstico gratuito: https://cybershieldti.net/red-asistida?utm_source=instagram&utm_medium=social&utm_campaign=red-sin-inventario-de-equipos&utm_content=video_1&mx=1\n\n#ciberseguridad #empresas #redes #soporte #mexico",
+              "youtube": "Analizamos tu red empresarial para detectar puntos debiles, ordenar dispositivos y proteger la operacion mediante revisiones expertas sin tocar nada sin tu autorizacion.\n\nAgenda tu diagnóstico gratuito: https://cybershieldti.net/red-asistida?utm_source=youtube&utm_medium=social&utm_campaign=red-sin-inventario-de-equipos&utm_content=video_1&mx=1\n\n#ciberseguridad #empresas #redes #soporte #mexico",
+              "tiktok": "Tu red opera sin inventario y eso genera riesgos ocultos. Te ayudamos a revisar accesos y priorizar mejoras con total control por escrito.\n\nAgenda tu diagnóstico gratuito: https://cybershieldti.net/red-asistida?utm_source=tiktok&utm_medium=social&utm_campaign=red-sin-inventario-de-equipos&utm_content=video_1&mx=1\n\n#ciberseguridad #empresas #redes #soporte #mexico"
+            },
+            "links": {
+              "linkedin": "https://cybershieldti.net/red-asistida?utm_source=linkedin&utm_medium=social&utm_campaign=red-sin-inventario-de-equipos&utm_content=video_1&mx=1",
+              "facebook": "https://cybershieldti.net/red-asistida?utm_source=facebook&utm_medium=social&utm_campaign=red-sin-inventario-de-equipos&utm_content=video_1&mx=1",
+              "instagram": "https://cybershieldti.net/red-asistida?utm_source=instagram&utm_medium=social&utm_campaign=red-sin-inventario-de-equipos&utm_content=video_1&mx=1",
+              "youtube": "https://cybershieldti.net/red-asistida?utm_source=youtube&utm_medium=social&utm_campaign=red-sin-inventario-de-equipos&utm_content=video_1&mx=1",
+              "tiktok": "https://cybershieldti.net/red-asistida?utm_source=tiktok&utm_medium=social&utm_campaign=red-sin-inventario-de-equipos&utm_content=video_1&mx=1"
+            },
+            "stock": null,
+            "tema": {
+              "escenario": "red sin inventario de equipos",
+              "dominio": "consultoria",
+              "origen": "tendencia",
+              "tendencia": {
+                "titulo": "AI-Powered Autonomous Pentesting in 2027: Why Proof of Exploit Beats Vulnerability Count",
+                "fuente": "The Hacker News",
+                "fecha": "2027-01-01",
+                "enlace": "https://thehackernews.com/2027/01/ai-powered-autonomous-pentesting-in.html"
+              }
+            },
+            "storyboard": {
+              "texto": "Tema: red sin inventario de equipos · servicio Red Asistida · origen tendencia\nTendencia: AI-Powered Autonomous Pentesting in 2027: Why Proof of Exploit Beats Vulnerability Count (The Hacker News 2027-01-01)\n\nLo que se dice -> lo que se ve (escena simulada y etiquetas, sin guion en pantalla):\n0.0-4.5 s · red_mapa [chip SIMULACIÓN]\n   voz: Tu red opera hoy sin inventario de equipos.\n   etiquetas: \"red\" · \"inventario\"\n   ancla: R02\n4.5-9.0 s · accesos_mfa [chip SIMULACIÓN]\n   voz: Imagina conectar nuevos dispositivos sin conocer los accesos activos.\n   etiquetas: \"accesos\"\n   ancla: R09\n9.0-13.5 s · phishing_correo [chip SIMULACIÓN]\n   voz: Un correo sospechoso puede vulnerar tu infraestructura actual.\n   etiquetas: \"correo\"\n   ancla: R09\n13.5-18.0 s · respaldo_restauracion [chip SIMULACIÓN]\n   voz: Revisamos cada punto debil con criterio humano y orden.\n   etiquetas: \"punto debil\"\n   ancla: R01\n18.0-22.5 s · servidor_estado [chip SIMULACIÓN]\n   voz: Tu autorizas por escrito cada cambio necesario en servidores.\n   etiquetas: \"servidores\"\n   ancla: R04\n22.5-27.0 s · escaneo_vulnerabilidades [chip SIMULACIÓN]\n   voz: Recibes un reporte claro con hallazgos priorizados y solucion.\n   etiquetas: \"hallazgos\"\n   ancla: R02\n27.0-32.0 s · cta_cierre\n   voz: Agenda tu diagnóstico gratuito en cybershieldti.net. Tu información, nuestra prioridad.\n   etiquetas: \"diagnóstico gratuito\"\n   ancla: B04\n\nCTA: Agenda tu diagnóstico gratuito en cybershieldti.net -> /diagnostico-gratuito",
+              "escenas": [
+                {
+                  "escena": "red_mapa",
+                  "nombre": "Inicio",
+                  "voz": "Tu red opera hoy sin inventario de equipos.",
+                  "etiquetas": [
+                    "red",
+                    "inventario"
+                  ],
+                  "chip": "SIMULACIÓN",
+                  "ancla": [
+                    "R02"
+                  ],
+                  "duracion": 4.5
+                },
+                {
+                  "escena": "accesos_mfa",
+                  "nombre": "Problema",
+                  "voz": "Imagina conectar nuevos dispositivos sin conocer los accesos activos.",
+                  "etiquetas": [
+                    "accesos"
+                  ],
+                  "chip": "SIMULACIÓN",
+                  "ancla": [
+                    "R09"
+                  ],
+                  "duracion": 4.5
+                },
+                {
+                  "escena": "phishing_correo",
+                  "nombre": "Riesgo",
+                  "voz": "Un correo sospechoso puede vulnerar tu infraestructura actual.",
+                  "etiquetas": [
+                    "correo"
+                  ],
+                  "chip": "SIMULACIÓN",
+                  "ancla": [
+                    "R09"
+                  ],
+                  "duracion": 4.5
+                },
+                {
+                  "escena": "respaldo_restauracion",
+                  "nombre": "Solucion",
+                  "voz": "Revisamos cada punto debil con criterio humano y orden.",
+                  "etiquetas": [
+                    "punto debil"
+                  ],
+                  "chip": "SIMULACIÓN",
+                  "ancla": [
+                    "R01"
+                  ],
+                  "duracion": 4.5
+                },
+                {
+                  "escena": "servidor_estado",
+                  "nombre": "Control",
+                  "voz": "Tu autorizas por escrito cada cambio necesario en servidores.",
+                  "etiquetas": [
+                    "servidores"
+                  ],
+                  "chip": "SIMULACIÓN",
+                  "ancla": [
+                    "R04"
+                  ],
+                  "duracion": 4.5
+                },
+                {
+                  "escena": "escaneo_vulnerabilidades",
+                  "nombre": "Hallazgos",
+                  "voz": "Recibes un reporte claro con hallazgos priorizados y solucion.",
+                  "etiquetas": [
+                    "hallazgos"
+                  ],
+                  "chip": "SIMULACIÓN",
+                  "ancla": [
+                    "R02"
+                  ],
+                  "duracion": 4.5
+                },
+                {
+                  "escena": "cta_cierre",
+                  "nombre": "Cierre",
+                  "voz": "Agenda tu diagnóstico gratuito en cybershieldti.net. Tu información, nuestra prioridad.",
+                  "etiquetas": [
+                    "diagnóstico gratuito"
+                  ],
+                  "chip": null,
+                  "ancla": [
+                    "B04"
+                  ],
+                  "duracion": 5
+                }
+              ]
+            },
+            "montaje": {
+              "shots": [
+                {
+                  "escena": "red_mapa",
+                  "etiquetas": [
+                    "red",
+                    "inventario"
+                  ],
+                  "chip": "SIMULACIÓN",
+                  "acento": "orange",
+                  "cta": null,
+                  "inicio": 0,
+                  "duracion": 4.5
+                },
+                {
+                  "escena": "accesos_mfa",
+                  "etiquetas": [
+                    "accesos"
+                  ],
+                  "chip": "SIMULACIÓN",
+                  "acento": "orange",
+                  "cta": null,
+                  "inicio": 4.5,
+                  "duracion": 4.5
+                },
+                {
+                  "escena": "phishing_correo",
+                  "etiquetas": [
+                    "correo"
+                  ],
+                  "chip": "SIMULACIÓN",
+                  "acento": "orange",
+                  "cta": null,
+                  "inicio": 9,
+                  "duracion": 4.5
+                },
+                {
+                  "escena": "respaldo_restauracion",
+                  "etiquetas": [
+                    "punto debil"
+                  ],
+                  "chip": "SIMULACIÓN",
+                  "acento": "cyan",
+                  "cta": null,
+                  "inicio": 13.5,
+                  "duracion": 4.5
+                },
+                {
+                  "escena": "servidor_estado",
+                  "etiquetas": [
+                    "servidores"
+                  ],
+                  "chip": "SIMULACIÓN",
+                  "acento": "cyan",
+                  "cta": null,
+                  "inicio": 18,
+                  "duracion": 4.5
+                },
+                {
+                  "escena": "escaneo_vulnerabilidades",
+                  "etiquetas": [
+                    "hallazgos"
+                  ],
+                  "chip": "SIMULACIÓN",
+                  "acento": "cyan",
+                  "cta": null,
+                  "inicio": 22.5,
+                  "duracion": 4.5
+                },
+                {
+                  "escena": "cta_cierre",
+                  "etiquetas": [
+                    "diagnóstico gratuito"
+                  ],
+                  "chip": null,
+                  "acento": "cyan",
+                  "cta": "Agenda tu diagnóstico gratuito en cybershieldti.net",
+                  "inicio": 27,
+                  "duracion": 7
+                }
+              ],
+              "sequence": [
+                "red_mapa@0s",
+                "accesos_mfa@4.5s",
+                "phishing_correo@9s",
+                "respaldo_restauracion@13.5s",
+                "servidor_estado@18s",
+                "escaneo_vulnerabilidades@22.5s",
+                "cta_cierre@27s"
+              ],
+              "distinctScenes": 7,
+              "durationSeconds": 34
+            },
+            "audio": {
+              "voice": "J",
+              "voiceLabel": "J: Gemini TTS (Kore) (gemini gemini-3.8-flash-lite-tts (Kore))",
+              "voiceStats": {
+                "engine": "gemini",
+                "utterances": 1,
+                "durationSeconds": 33.089,
+                "lufs": -20.83,
+                "truePeakDb": -3.98,
+                "normalizeGainDb": 2.28,
+                "postprocess": true
+              },
+              "music": {
+                "file": "assets/audio/musica/alexgrohl-corporate-technology-dreamer-112176.mp3",
+                "title": "alexgrohl-corporate-technology-dreamer-112176.mp3"
+              },
+              "sfx": 21,
+              "mix": {
+                "lufs": -14.09,
+                "truePeak": -1.7,
+                "efectosDb": -18
+              }
+            },
+            "audioFinal": {
+              "lufs": -14.17,
+              "truePeakDb": -1.66
+            },
+            "contactSheet": "out/2027-01-02/contacto.jpg",
+            "contrast": {
+              "texto_sobre_fondo": 19.86,
+              "apoyo_sobre_panel": 7.04,
+              "apoyo_sobre_fondo": 7.66,
+              "naranja_sobre_fondo": 8.97,
+              "cian_sobre_fondo": 11.33,
+              "boton_cian": 11.33
+            },
+            "timeline": {
+              "closingStart": 27,
+              "taglineStart": 27.9
+            },
+            "video": "out/2027-01-02/video_1.mp4",
+            "durationSeconds": 34.005,
+            "sizeBytes": 2887716,
+            "validation": {
+              "durationSeconds": 34.005,
+              "width": 1080,
+              "height": 1920,
+              "fps": 30,
+              "audioCodec": "aac",
+              "hasAudio": true,
+              "lufs": -14.17,
+              "truePeakDb": -1.66,
+              "problemas": []
+            },
+            "tone": {
+              "capitulos": 7,
+              "duracionTotal": 32,
+              "palabrasPorFrase": {
+                "promedio": 8.67,
+                "minimo": 8,
+                "maximo": 9,
+                "total": 52
+              },
+              "adjetivosPorSustantivo": 1,
+              "coincidenciasListaProhibida": 0,
+              "afirmacionesRiesgo": 0,
+              "afirmacionesAncladas": 0,
+              "textosEnPantalla": 8,
+              "congruenciaPantalla": 8
+            },
+            "llm": {
+              "label": "gemini-3.5-flash-lite (respaldo gemini-3.5-flash-lite) en Google AI Studio",
+              "tokensPerSecond": 143,
+              "intentos": 3
+            },
+            "generadoEn": {
+              "guionSeconds": 15.1,
+              "renderSeconds": 44.3,
+              "totalSeconds": 83.1
+            },
+            "generatedAt": "2027-01-02T14:16:05.150Z",
+            "dryRun": false
+          },
+          "sizeBytes": 2887716,
+          "durationSeconds": 34.005,
+          "generatedAt": "2027-01-02T14:16:05.150Z",
+          "updatedAt": "2027-01-02T14:16:05.150Z",
+          "regenerations": 0,
+          "music": "alexgrohl-corporate-technology-dreamer-112176.mp3",
+          "networks": {
+            "linkedin": {
+              "status": "NO_SUBIDO"
+            },
+            "facebook": {
+              "status": "NO_SUBIDO"
+            },
+            "instagram": {
+              "status": "NO_SUBIDO"
+            },
+            "youtube": {
+              "status": "NO_SUBIDO"
+            },
+            "tiktok": {
+              "status": "NO_SUBIDO"
+            }
+          }
+        }
+      },
+      "plan": {
+        "seriesId": "mito_realidad",
+        "pillar": "Seguridad Informática",
+        "pillarIndex": 0
+      }
     }
   },
-  "saturdayPillarIndex": 0,
+  "saturdayPillarIndex": 1,
   "musicLastUsed": [
     "bykenneth-cyber-eclipse-353492.mp3",
     "icedavidbeats-dark-trap-beat-for-gaming-modern-powerful-amp-intense-612691.mp3",
@@ -2709,6 +3090,7 @@
     "amadozapana-corporate-pop-inspiration-314789.mp3",
     "fran-ruiz-ways-501150.mp3",
     "alex-morgan-synthwave-music-neon-drive-horizon-578508.mp3",
+    "alexgrohl-corporate-technology-dreamer-112176.mp3",
     "alexgrohl-corporate-technology-dreamer-112176.mp3"
   ],
   "telegramOffset": 869161244,
@@ -2807,6 +3189,41 @@
         "cta_cierre:Cierre"
       ],
       "apertura": "respaldo_restauracion",
+      "resultado": "generado"
+    },
+    {
+      "fecha": "2027-01-02",
+      "id": "video_2027-01-02",
+      "tema": "red sin inventario de equipos",
+      "servicio": "Red Asistida",
+      "escenario": "red sin inventario de equipos",
+      "gancho": "Tu red opera hoy sin inventario de equipos.",
+      "frasesClave": [
+        "Tu red opera hoy sin inventario de equipos.",
+        "Imagina conectar nuevos dispositivos sin conocer los accesos activos.",
+        "Un correo sospechoso puede vulnerar tu infraestructura actual.",
+        "Revisamos cada punto debil con criterio humano y orden."
+      ],
+      "texto": "Tu red opera hoy sin inventario de equipos. Imagina conectar nuevos dispositivos sin conocer los accesos activos. Un correo sospechoso puede vulnerar tu infraestructura actual. Revisamos cada punto debil con criterio humano y orden. Tu autorizas por escrito cada cambio necesario en servidores. Recibes un reporte claro con hallazgos priorizados y solucion. Agenda tu diagnóstico gratuito en cybershieldti.net. Tu información, nuestra prioridad.",
+      "escenas": [
+        "red_mapa",
+        "accesos_mfa",
+        "phishing_correo",
+        "respaldo_restauracion",
+        "servidor_estado",
+        "escaneo_vulnerabilidades",
+        "cta_cierre"
+      ],
+      "secuenciaEscenas": [
+        "red_mapa:Inicio",
+        "accesos_mfa:Problema",
+        "phishing_correo:Riesgo",
+        "respaldo_restauracion:Solucion",
+        "servidor_estado:Control",
+        "escaneo_vulnerabilidades:Hallazgos",
+        "cta_cierre:Cierre"
+      ],
+      "apertura": "red_mapa",
       "resultado": "generado"
     }
   ]
